@@ -1,0 +1,18 @@
+{
+    "configurations": [
+        {
+            "name": "Linux",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "/home/miaomiao/software/geant4/geant4-install/include/**",
+                "/home/miaomiao/software/root6/root-build/include/**"
+            ],
+            "defines": [],
+            "compilerPath": "/usr/bin/gcc",
+            "cStandard": "c11",
+            "cppStandard": "gnu++11",
+            "intelliSenseMode": "clang-x64"
+        }
+    ],
+    "version": 4
+}
