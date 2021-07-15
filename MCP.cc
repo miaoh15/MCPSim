@@ -51,8 +51,8 @@ int main(int argc,char** argv)
 
   // Physics list
   G4VModularPhysicsList* physicsList = new QGSP_BERT_HP;
-  MCPPhysicsConstructor* fConstructor = new MCPPhysicsConstructor();
-  physicsList->RegisterPhysics(fConstructor);
+  //MCPPhysicsConstructor* fConstructor = new MCPPhysicsConstructor();
+  //physicsList->RegisterPhysics(fConstructor);
   //physicsList->SetVerboseLevel(0);
   runManager->SetUserInitialization(physicsList);
     

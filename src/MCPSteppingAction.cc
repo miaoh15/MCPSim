@@ -30,13 +30,13 @@ MCPSteppingAction::~MCPSteppingAction()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void MCPSteppingAction::UserSteppingAction(const G4Step*)
+void MCPSteppingAction::UserSteppingAction(const G4Step* step)
 {
     /*const MCPDetectorConstruction* detectorConstruction
       = static_cast<const MCPDetectorConstruction*>
         (G4RunManager::GetRunManager()->GetUserDetectorConstruction());*/
 
-  //G4Track* track = step->GetTrack();
+  G4Track* track = step->GetTrack();
 
   /*if(step->GetPreStepPoint()->GetTouchableHandle()->GetVolume()->GetLogicalVolume()->GetName()=="target"
   &&step->GetPostStepPoint()->GetTouchableHandle()->GetVolume()->GetLogicalVolume()->GetName()=="World"){
@@ -46,6 +46,10 @@ void MCPSteppingAction::UserSteppingAction(const G4Step*)
     momentumY = (track->GetMomentum()).getY();
     momentumZ = (track->GetMomentum()).getZ();
   }*/
+  if(step->GetPreStepPoint()->GetTouchableHandle()->GetVolume()->GetLogicalVolume()->GetName()=="MCP"&&
+  step->GetPostStepPoint()->GetTouchableHandle()->GetVolume()->GetLogicalVolume()->GetName()=="MCP"){
+    track->SetTrackStatus(fKillTrackAndSecondaries);
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

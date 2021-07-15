@@ -10,6 +10,7 @@
 
 class G4ParticleGun;
 class G4Event;
+class TRandom;
 
 /// The primary generator action class with particle gun.
 ///
@@ -30,6 +31,7 @@ class MCPPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
   
   private:
     G4ParticleGun*  fParticleGun; // pointer a to G4 gun class
+    TRandom* random;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
