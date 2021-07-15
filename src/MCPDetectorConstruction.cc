@@ -14,6 +14,8 @@
 #include "G4ThreeVector.hh"
 #include "G4RotationMatrix.hh"
 
+#include "G4VisAttributes.hh"
+
 #include "G4ElectricField.hh"
 #include "G4UniformElectricField.hh"
 #include "G4FieldManager.hh"
@@ -99,16 +101,10 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
                       checkOverlaps);        //overlaps checking
                      
   //     
-  // Target
+  // MCP
   //  
-  G4VSolid* MCPS_pre = new G4Tubs("MCP", 0., MCP_radius, MCP_thickness/2, 0., 2*Pi);
 
-  G4VSolid* holeS = new G4Tubs("hole", 0., hole_radius, hole_length/2, 0., 2*Pi);
-
-  CLHEP::HepRotationX RotX = CLHEP::HepRotationX(CLHEP::pi*hole_rotate/180);
-  G4RotationMatrix* Rot = new G4RotationMatrix(RotX);
-  G4ThreeVector trans(0,0,0);
-  G4SubtractionSolid* MCPS = new G4SubtractionSolid("MCP", MCPS_pre, holeS, Rot, trans);
+  G4VSolid* MCPS = new G4Tubs("MCP", 0., MCP_radius, MCP_thickness/2, 0., 2*Pi);
 
   G4LogicalVolume* MCPLV =                         
     new G4LogicalVolume(MCPS,            //its solid
@@ -124,13 +120,59 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
                     0,                       //copy number
                     checkOverlaps);          //overlaps checking
 
+  //
+  // Hole
+  //
+
+  G4double Cut_thickness = (world_length-MCP_thickness)/2;
+  G4double rotate = CLHEP::pi*hole_rotate/180;
+
+  G4VSolid* MCP_Cut = new G4Tubs("MCP_Cut", 0., MCP_radius*2, Cut_thickness/2, 0., 2*Pi);
+
+  G4VSolid* holeS_pre = new G4Tubs("hole_pre", 0., hole_radius, hole_length/2, 0., 2*Pi);
+
+  CLHEP::HepRotationX RotX_plus = CLHEP::HepRotationX(rotate);
+  CLHEP::HepRotationX RotX_minus  = CLHEP::HepRotationX(-rotate);
+  G4RotationMatrix* Rot_minus = new G4RotationMatrix(RotX_minus);
+  G4RotationMatrix* Rot_plus  = new G4RotationMatrix(RotX_plus);
+  G4SubtractionSolid* holeS_cut1 = new G4SubtractionSolid("hole_cut1", holeS_pre, MCP_Cut, Rot_minus, 
+                              G4ThreeVector(0.,0.,((Cut_thickness+MCP_thickness)/2)/cos(rotate)));
+  G4SubtractionSolid* holeS = new G4SubtractionSolid("hole", holeS_cut1, MCP_Cut, Rot_minus, 
+                              G4ThreeVector(0.,0.,-((Cut_thickness+MCP_thickness)/2)/cos(rotate)));
+  
+  G4LogicalVolume* holeLV =                         
+    new G4LogicalVolume(holeS,            //its solid
+                        Galactic,             //its material
+                        "hole");         //its name  
+  
+  new G4PVPlacement(Rot_plus,                       //no rotation
+                    G4ThreeVector(),         //at (0,0,0)
+                    holeLV,                //its logical volume
+                    "hole",              //its name
+                    MCPLV,              //its mother  volume
+                    false,                   //no boolean operation
+                    0,                       //copy number
+                    checkOverlaps);          //overlaps checking
+
+
   //always return the physical World
   //
+
+  G4VisAttributes* MCP_visAttributes = new G4VisAttributes;
+  MCP_visAttributes->SetVisibility(true);
+  MCP_visAttributes->SetColor(1., 1., 0., 0.5);
+  MCPLV->SetVisAttributes(MCP_visAttributes);
+
+  G4VisAttributes* hole_visAttributes = new G4VisAttributes;
+  hole_visAttributes->SetVisibility(true);
+  hole_visAttributes->SetColor(0.2, 0.8, 0., 0.7);
+  holeLV->SetVisAttributes(hole_visAttributes);
 
   return worldPV;
 }
 
 void MCPDetectorConstruction::ConstructSDandField(){
+
   G4double electric = 500/0.38*(volt/mm);
   G4ElectricField* eleField = new G4UniformElectricField(G4ThreeVector(0, electric*sin(CLHEP::pi*6/180), electric*cos(CLHEP::pi*6/180)));
 
@@ -142,7 +184,6 @@ void MCPDetectorConstruction::ConstructSDandField(){
   auto fIntgrDriver = new G4IntegrationDriver<G4DormandPrince745>(1e-3*mm, fStepper, 8);
   G4ChordFinder* fChordFinder = new G4ChordFinder(fIntgrDriver);
   globalFieldMgr->SetChordFinder(fChordFinder);
-
 
 }
 
