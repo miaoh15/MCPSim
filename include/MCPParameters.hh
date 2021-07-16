@@ -29,19 +29,18 @@ class MCPParameters
 
     // Particle Gun
     const G4String m_particle = "e-";
-    const G4double m_energy = 7*keV;
+    const G4double m_energy = 7000*eV;
 
     // Parameters for PDF
-    const G4double m_ERLoverLambda = 1.;
-    const G4double m_EREp = 7000*eV;
+    const G4double m_LoverLambda = 1.;
+    const G4double m_Ep = m_energy;
     /* Elastic reflected electron */
     const G4double m_ERSigma = 2.0*eV;
     /* Rediffesed electron */
     const G4double m_RDq = 0.5;
     /* True secondary electron */
-    vector<G4double> m_TSRho;
-    vector<G4double> m_TSKappa;
-    vector<G4double> m_TSInitSpec;
+    G4double m_TSRho = 5.;
+    G4double m_TSKappa = 25*eV;
 
 };
 

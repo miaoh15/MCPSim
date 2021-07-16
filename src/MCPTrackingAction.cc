@@ -1,6 +1,7 @@
 #include "MCPTrackingAction.hh"
 #include "MCPAnalysis.hh"
 #include "MCPEventAction.hh"
+#include "MCPSecEleYield.hh"
 
 #include "G4RunManager.hh"
 #include "G4Run.hh"

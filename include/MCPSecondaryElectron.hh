@@ -8,7 +8,7 @@
 #include "TRandom.h"
 #include "TLorentzVector.h"
 
-#include "MCPCHCrossSection.hh"
+#include "MCPSecEleYield.hh"
 
 class MCPSecondaryElectron : public G4VDiscreteProcess
 {
@@ -37,7 +37,7 @@ class MCPSecondaryElectron : public G4VDiscreteProcess
     G4double ComputeDCS(G4double p, G4double Theta, G4double sqrt_S);
 
     G4ParticleTable* particleTable;
-    G4ParticleDefinition* proton, *anti_proton;
+    G4ParticleDefinition* electron;
     G4VParticleChange fParticleChange;
     G4Track* Secondary1;
     G4String p_name;
@@ -46,7 +46,7 @@ class MCPSecondaryElectron : public G4VDiscreteProcess
     
     private:
 
-    MCPCHCrossSection* fCHCrossSection;
+    MCPSecEleYield* fSecEleYield;
     TF1* FermiMomentum;
     TLorentzVector target;
     G4double fSqrt_S;

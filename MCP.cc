@@ -3,7 +3,6 @@
 
 #include "MCPDetectorConstruction.hh"
 #include "MCPActionInitialization.hh"
-#include "MCPAntiprotonProduction.hh"
 #include "MCPPhysicsConstructor.hh"
 #include "QGSP_BERT_HP.hh"
 

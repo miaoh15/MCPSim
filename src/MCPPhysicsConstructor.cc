@@ -1,6 +1,5 @@
 #include "MCPPhysicsConstructor.hh"
-#include "MCPAntiprotonProduction.hh"
-#include "MCPAPProduction.hh"
+#include "MCPSecondaryElectron.hh"
 
 #include "globals.hh"
 #include "G4SystemOfUnits.hh"
@@ -33,7 +32,7 @@ void MCPPhysicsConstructor::ConstructProcess(){
     G4ParticleDefinition* particle = G4ParticleTable::GetParticleTable()->FindParticle("proton");
     G4ProcessManager* pManager = particle->GetProcessManager();
     //MCPAntiprotonProduction* APP = new MCPAntiprotonProduction();
-    MCPAPProduction* APP = new MCPAPProduction();
-    pManager->AddDiscreteProcess(APP);
+    MCPSecondaryElectron* SE = new MCPSecondaryElectron();
+    pManager->AddDiscreteProcess(SE);
 }
 
