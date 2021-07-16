@@ -1,4 +1,4 @@
-#include "MCPAPProduction.hh"
+#include "MCPSecondaryElectron.hh"
 #include "MCPDetectorConstruction.hh"
 #include "MCPCHCrossSection.hh"
 #include "MCPAnalysis.hh"
@@ -13,7 +13,7 @@
 using namespace std;
 using namespace CLHEP;
 
-MCPAPProduction::MCPAPProduction( const G4String& name, G4ProcessType aType)
+MCPSecondaryElectron::MCPSecondaryElectron( const G4String& name, G4ProcessType aType)
     : G4VDiscreteProcess(name,aType){
     particleTable = G4ParticleTable::GetParticleTable();
     proton = particleTable->FindParticle("proton");
@@ -51,10 +51,10 @@ MCPAPProduction::MCPAPProduction( const G4String& name, G4ProcessType aType)
     }
 }
 
-MCPAPProduction::~MCPAPProduction(){
+MCPSecondaryElectron::~MCPSecondaryElectron(){
 }
 
-G4VParticleChange* MCPAPProduction::PostStepDoIt(const G4Track& trackData,
+G4VParticleChange* MCPSecondaryElectron::PostStepDoIt(const G4Track& trackData,
     const G4Step& aStep){
         fParticleChange.Initialize(trackData);
 
@@ -72,7 +72,7 @@ G4VParticleChange* MCPAPProduction::PostStepDoIt(const G4Track& trackData,
         return &fParticleChange;
     }
 
-G4bool MCPAPProduction::CheckCondition(const G4Step& aStep){
+G4bool MCPSecondaryElectron::CheckCondition(const G4Step& aStep){
     G4bool condition = false;
     if(aStep.GetTrack()->GetParticleDefinition()->GetPDGEncoding()==2212){
         condition = true;
@@ -80,7 +80,7 @@ G4bool MCPAPProduction::CheckCondition(const G4Step& aStep){
     return condition;
 }
 
-G4double MCPAPProduction::GetMeanFreePath(const G4Track& track, G4double, G4ForceCondition* condition){
+G4double MCPSecondaryElectron::GetMeanFreePath(const G4Track& track, G4double, G4ForceCondition* condition){
     *condition = Forced;
     
     Double_t Mproton = proton->GetPDGMass()/GeV;
@@ -124,11 +124,11 @@ G4double MCPAPProduction::GetMeanFreePath(const G4Track& track, G4double, G4Forc
     return MeanFreePath;
 }
 
-void MCPAPProduction::PrepareSecondary(const G4Track& track){
+void MCPSecondaryElectron::PrepareSecondary(const G4Track& track){
     Secondary1 = new G4Track(DP1,track.GetGlobalTime(),track.GetPosition());
 }
 
-void MCPAPProduction::GetDatas(const G4Step* aStep){
+void MCPSecondaryElectron::GetDatas(const G4Step* aStep){
 
     G4Track* track = aStep->GetTrack();
     const G4DynamicParticle* DynamicParticle = track->GetDynamicParticle();
@@ -171,7 +171,7 @@ void MCPAPProduction::GetDatas(const G4Step* aStep){
     DP1 = new G4DynamicParticle(anti_proton,Antiproton);
 }
 
-G4double MCPAPProduction::GetMaxDCS(G4double sqrt_S_now){
+G4double MCPSecondaryElectron::GetMaxDCS(G4double sqrt_S_now){
     if(sqrt_S_now<3.7525) return 0.;
 
     G4double upper_limit = 0., lower_limit = 0., upper_MCS = 0., lower_MCS = 0.;
@@ -196,7 +196,7 @@ G4double MCPAPProduction::GetMaxDCS(G4double sqrt_S_now){
     return MicroCrossSection;
 }
 
-G4double MCPAPProduction::ComputeDCS(G4double p, G4double Theta, G4double Ecms){
+G4double MCPSecondaryElectron::ComputeDCS(G4double p, G4double Theta, G4double Ecms){
 
     //Fundamental parameters
     G4double pt = p*sin(Theta);

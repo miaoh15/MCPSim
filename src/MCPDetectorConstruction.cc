@@ -2,6 +2,7 @@
 /// \brief Implementation of the MCPDetectorConstruction class
 
 #include "MCPDetectorConstruction.hh"
+#include "MCPParameters.hh"
 
 #include "G4RunManager.hh"
 #include "G4NistManager.hh"
@@ -35,6 +36,7 @@ static const double     Pi  = 3.14159265358979323846;
 MCPDetectorConstruction::MCPDetectorConstruction()
 : G4VUserDetectorConstruction()
 { 
+  parameters = new MCPParameters;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -47,15 +49,15 @@ MCPDetectorConstruction::~MCPDetectorConstruction()
 G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 {  
   // Get nist material manager
-  G4NistManager* nist = G4NistManager::Instance();
+  //G4NistManager* nist = G4NistManager::Instance();
   
   // Target parameters
   //
-  G4double MCP_thickness = 0.38*mm;
-  G4double MCP_radius = 3e-2*mm;
-  G4double hole_radius = 3e-3*mm;
-  G4double hole_length = 1*mm;
-  G4double hole_rotate = 6.;
+  G4double MCP_thickness = parameters->m_MCP_thickness;
+  G4double MCP_radius = parameters->m_MCP_radius;
+  G4double hole_radius = parameters->m_hole_radius;
+  G4double hole_length = parameters->m_hole_length;
+  G4double hole_rotate = parameters->m_hole_rotate;
 
   G4String name,symbol;
   G4double a;  // mass of a mole;
@@ -80,8 +82,8 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
   //     
   // World
   //
-  G4double world_length = 2*mm;
-  G4double world_radius = 0.1*m;;
+  G4double world_length = parameters->m_world_length;
+  G4double world_radius = parameters->m_world_radius;
   
   G4VSolid* worldS = new G4Tubs("world", 0., world_radius, world_length/2, 0., 2*Pi);
       

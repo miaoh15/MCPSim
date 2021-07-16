@@ -4,6 +4,8 @@
 #ifndef MCPPrimaryGeneratorAction_h
 #define MCPPrimaryGeneratorAction_h 1
 
+#include "MCPParameters.hh"
+
 #include "G4VUserPrimaryGeneratorAction.hh"
 #include "G4ParticleGun.hh"
 #include "globals.hh"
@@ -11,6 +13,7 @@
 class G4ParticleGun;
 class G4Event;
 class TRandom;
+class MCPParameters;
 
 /// The primary generator action class with particle gun.
 ///
@@ -32,6 +35,7 @@ class MCPPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
   private:
     G4ParticleGun*  fParticleGun; // pointer a to G4 gun class
     TRandom* random;
+    MCPParameters* parameters;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

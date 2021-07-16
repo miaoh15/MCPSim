@@ -11,6 +11,7 @@ class G4VPhysicalVolume;
 class G4LogicalVolume;
 class G4MagInt_Driver;
 class G4ChordFinder;
+class MCPParameters;
 
 /// Detector construction class to define materials and geometry.
 
@@ -22,6 +23,9 @@ class MCPDetectorConstruction : public G4VUserDetectorConstruction
 
     virtual G4VPhysicalVolume* Construct();
     virtual void ConstructSDandField();
+  
+  private:
+    MCPParameters* parameters;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
