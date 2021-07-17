@@ -9,6 +9,9 @@
 #include "TLorentzVector.h"
 
 #include "MCPSecEleYield.hh"
+#include "MCPDetectorConstruction.hh"
+#include "MCPParameters.hh"
+#include "MCPSecEleSpectrum.hh"
 
 class MCPSecondaryElectron : public G4VDiscreteProcess
 {
@@ -32,28 +35,40 @@ class MCPSecondaryElectron : public G4VDiscreteProcess
 
     void PrepareSecondary(const G4Track&);
 
-    G4double GetMaxDCS(G4double sqrt_S_now);
-
-    G4double ComputeDCS(G4double p, G4double Theta, G4double sqrt_S);
+    G4ThreeVector GetNormalDirection(G4ThreeVector position);
 
     G4ParticleTable* particleTable;
     G4ParticleDefinition* electron;
     G4VParticleChange fParticleChange;
-    G4Track* Secondary1;
+    G4Track* Secondary_tmp;
+    vector<G4Track*> Secondary;
     G4String p_name;
-    G4DynamicParticle* DP1;
+    G4DynamicParticle* DP_tmp;
+    vector<G4DynamicParticle*> DP;
     TRandom* random;
     
     private:
 
     MCPSecEleYield* fSecEleYield;
-    TF1* FermiMomentum;
-    TLorentzVector target;
-    G4double fSqrt_S;
-    const G4double Mx = 2.814, sqrt_St = 3.752, Et = 6.566, Tt = 5.628;
-    vector<G4double> MaxDCSStore;
-    vector<G4double> sqrt_S;
-    TVector3 v_lab;
+    MCPSecEleSpectrum* fSecEleSpectrum;
+    const MCPDetectorConstruction* fDetConstruction;
+    MCPParameters* parameters;
+    G4int NSecEle;
+    enum SecEleType {ER, RD, TS};
+    SecEleType type;
+
+    G4int TrackID = -1;
+
+    G4String LastMaterial = "Galactic";
+    G4String NowMaterial = "Galactic";
+
+    G4double error = 3e-8*mm;
+    G4double Distance;
+
+    TF1* PolarDis;
+    TF1* ERSEY;
+    TF1* RDSEY;
+    TF1* TSSEY;
 };
 
 #endif

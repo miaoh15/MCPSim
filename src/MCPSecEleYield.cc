@@ -6,9 +6,9 @@ using namespace std;
 MCPSecEleYield::MCPSecEleYield(/*G4ParticleDefinition* particle*/)
 {
     if(1/*particle->GetParticleName()=="e-"*/){
-        ifstream ER("/home/miaomiao/work/MCP_Simulation/data/Elastic.txt");
-        ifstream RD("/home/miaomiao/work/MCP_Simulation/data/Rediff.txt");
-        ifstream TS("/home/miaomiao/work/MCP_Simulation/data/True.txt");
+        ifstream ER("/home/miaomiao/work/MCP_Simulation/data/SEY/Elastic.txt");
+        ifstream RD("/home/miaomiao/work/MCP_Simulation/data/SEY/Rediff.txt");
+        ifstream TS("/home/miaomiao/work/MCP_Simulation/data/SEY/True.txt");
 
         G4double tmp;
 
@@ -101,7 +101,8 @@ G4double MCPSecEleYield::GetYieldRD(G4double ini_energy){
         }
     }
 
-    yield = exp(log(lower_yield)+(log(upper_yield)-log(lower_yield))*((energy-lower_limit)/(upper_limit-lower_limit)));
+    //yield = exp(log(lower_yield)+(log(upper_yield)-log(lower_yield))*((energy-lower_limit)/(upper_limit-lower_limit)));
+    yield = (lower_yield+(upper_yield-lower_yield)*((energy-lower_limit)/(upper_limit-lower_limit)));
 
     return yield; 
 }
@@ -130,6 +131,6 @@ G4double MCPSecEleYield::GetYieldTS(G4double ini_energy){
     return yield;
 }
 
-G4double MCPSecEleYield::GetTotalYield(G4double energy){
+G4double MCPSecEleYield::GetTotalInitYield(G4double energy){
     return GetYieldER(energy)+GetYieldRD(energy)+GetYieldTS(energy);
 }

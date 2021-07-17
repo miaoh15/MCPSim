@@ -5,6 +5,7 @@
 #include "MCPActionInitialization.hh"
 #include "MCPPhysicsConstructor.hh"
 #include "QGSP_BERT_HP.hh"
+#include "FTFP_BERT.hh"
 
 #ifdef G4MULTITHREADED
 #include "G4MTRunManager.hh"
@@ -49,9 +50,9 @@ int main(int argc,char** argv)
   runManager->SetUserInitialization(new MCPDetectorConstruction());
 
   // Physics list
-  G4VModularPhysicsList* physicsList = new QGSP_BERT_HP;
-  //MCPPhysicsConstructor* fConstructor = new MCPPhysicsConstructor();
-  //physicsList->RegisterPhysics(fConstructor);
+  G4VModularPhysicsList* physicsList = new FTFP_BERT;
+  MCPPhysicsConstructor* fConstructor = new MCPPhysicsConstructor();
+  physicsList->RegisterPhysics(fConstructor);
   //physicsList->SetVerboseLevel(0);
   runManager->SetUserInitialization(physicsList);
     

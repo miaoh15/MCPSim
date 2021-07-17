@@ -46,10 +46,12 @@ void MCPSteppingAction::UserSteppingAction(const G4Step* step)
     momentumY = (track->GetMomentum()).getY();
     momentumZ = (track->GetMomentum()).getZ();
   }*/
-  if(step->GetPreStepPoint()->GetTouchableHandle()->GetVolume()->GetLogicalVolume()->GetName()=="MCP"&&
+  /*if(step->GetPreStepPoint()->GetTouchableHandle()->GetVolume()->GetLogicalVolume()->GetName()=="MCP"&&
   step->GetPostStepPoint()->GetTouchableHandle()->GetVolume()->GetLogicalVolume()->GetName()=="MCP"){
     track->SetTrackStatus(fKillTrackAndSecondaries);
-  }
+  }*/
+
+  //cout<<"Material: "<<step->GetPostStepPoint()->GetPhysicalVolume()->GetLogicalVolume()->GetMaterial()->GetName()<<endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

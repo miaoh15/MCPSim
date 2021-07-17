@@ -8,6 +8,12 @@
         "ComputeCrossSection.C": "cpp",
         "iosfwd": "cpp",
         "array": "cpp",
-        "vector": "cpp"
+        "vector": "cpp",
+        "deque": "cpp",
+        "string": "cpp",
+        "iostream": "cpp",
+        "cmath": "cpp",
+        "complex": "cpp",
+        "ostream": "cpp"
     }
 }

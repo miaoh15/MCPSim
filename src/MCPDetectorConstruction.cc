@@ -31,12 +31,16 @@
 
 static const double     Pi  = 3.14159265358979323846;
 
+using namespace CLHEP;
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 MCPDetectorConstruction::MCPDetectorConstruction()
 : G4VUserDetectorConstruction()
 { 
   parameters = new MCPParameters;
+  AxisDirection = G4ThreeVector(0.,0.,parameters->m_MCP_thickness);
+  AxisDirection.rotateX(-CLHEP::pi*parameters->m_hole_rotate/180);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -156,7 +160,6 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
                     0,                       //copy number
                     checkOverlaps);          //overlaps checking
 
-
   //always return the physical World
   //
 
@@ -176,7 +179,7 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 void MCPDetectorConstruction::ConstructSDandField(){
 
   G4double electric = 500/0.38*(volt/mm);
-  G4ElectricField* eleField = new G4UniformElectricField(G4ThreeVector(0, electric*sin(CLHEP::pi*6/180), electric*cos(CLHEP::pi*6/180)));
+  G4ElectricField* eleField = new G4UniformElectricField(G4ThreeVector(0, electric*sin(CLHEP::pi*6/180), -electric*cos(CLHEP::pi*6/180)));
 
   G4FieldManager* globalFieldMgr = G4TransportationManager::GetTransportationManager()->GetFieldManager();
   G4EqMagElectricField* fEquation = new G4EqMagElectricField(eleField);
@@ -186,6 +189,8 @@ void MCPDetectorConstruction::ConstructSDandField(){
   auto fIntgrDriver = new G4IntegrationDriver<G4DormandPrince745>(1e-3*mm, fStepper, 8);
   G4ChordFinder* fChordFinder = new G4ChordFinder(fIntgrDriver);
   globalFieldMgr->SetChordFinder(fChordFinder);
+
+  globalFieldMgr->GetChordFinder()->SetDeltaChord(1e-11*mm);
 
 }
 

@@ -24,8 +24,8 @@ class MCPParameters
     const G4double m_hole_length = 1*mm;
     const G4double m_hole_rotate = 6.; //Unit: degree
 
-    const G4double m_world_length = 2*mm;
-    const G4double m_world_radius = 0.1*m;
+    const G4double m_world_length = 1.*mm;
+    const G4double m_world_radius = 0.1*mm;
 
     // Particle Gun
     const G4String m_particle = "e-";
@@ -41,6 +41,9 @@ class MCPParameters
     /* True secondary electron */
     G4double m_TSRho = 5.;
     G4double m_TSKappa = 25*eV;
+
+    // Parameters for polar distribution
+    const G4double m_c = 1.;
 
 };
 

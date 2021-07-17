@@ -17,7 +17,7 @@ class MCPSecEleYield
     G4double GetYieldER(G4double energy);
     G4double GetYieldRD(G4double energy);
     G4double GetYieldTS(G4double energy);
-    G4double GetTotalYield(G4double energy);
+    G4double GetTotalInitYield(G4double energy);
 
     private:
 

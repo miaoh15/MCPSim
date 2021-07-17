@@ -29,10 +29,10 @@ void MCPPhysicsConstructor::ConstructParticle(){
 }
 
 void MCPPhysicsConstructor::ConstructProcess(){
-    G4ParticleDefinition* particle = G4ParticleTable::GetParticleTable()->FindParticle("proton");
+    G4ParticleDefinition* particle = G4ParticleTable::GetParticleTable()->FindParticle("e-");
     G4ProcessManager* pManager = particle->GetProcessManager();
-    //MCPAntiprotonProduction* APP = new MCPAntiprotonProduction();
     MCPSecondaryElectron* SE = new MCPSecondaryElectron();
+    cout<<"For test -2"<<endl;
     pManager->AddDiscreteProcess(SE);
 }
 

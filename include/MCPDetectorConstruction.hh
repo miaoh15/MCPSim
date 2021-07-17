@@ -5,6 +5,7 @@
 #define MCPDetectorConstruction_h 1
 
 #include "G4VUserDetectorConstruction.hh"
+#include "G4ThreeVector.hh"
 #include "globals.hh"
 
 class G4VPhysicalVolume;
@@ -23,6 +24,7 @@ class MCPDetectorConstruction : public G4VUserDetectorConstruction
 
     virtual G4VPhysicalVolume* Construct();
     virtual void ConstructSDandField();
+    G4ThreeVector AxisDirection;
   
   private:
     MCPParameters* parameters;
