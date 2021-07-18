@@ -178,7 +178,7 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 
 void MCPDetectorConstruction::ConstructSDandField(){
 
-  G4double electric = 500/0.38*(volt/mm);
+  G4double electric = 1000/0.38*(volt/mm);
   G4ElectricField* eleField = new G4UniformElectricField(G4ThreeVector(0, electric*sin(CLHEP::pi*6/180), -electric*cos(CLHEP::pi*6/180)));
 
   G4FieldManager* globalFieldMgr = G4TransportationManager::GetTransportationManager()->GetFieldManager();

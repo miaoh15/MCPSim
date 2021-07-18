@@ -73,8 +73,12 @@ G4double MCPSecEleSpectrum::GetSecEnergyER(G4double ini_energy){
 
     G4double SecEnergy = 11000.;
 
-    while(SecEnergy > energy ){ SecEnergy = m_ERSpectrum->GetRandom(); }
+    while(SecEnergy > energy ){ SecEnergy = m_ERSpectrum->GetRandom();
+    //cout<<"SecEnergyER: "<<SecEnergy<<endl;
+    //cout<<"energyER: "<<energy<<endl; 
+    }
 
+    //return (SecEnergy+996)*CLHEP::eV;
     return SecEnergy*CLHEP::eV;
 }
 
@@ -86,6 +90,7 @@ G4double MCPSecEleSpectrum::GetSecEnergyRD(G4double ini_energy){
 
     while(SecEnergy > energy){ SecEnergy = m_RDSpectrum->GetRandom(); }
 
+    //return (SecEnergy+996.)*CLHEP::eV;
     return SecEnergy*CLHEP::eV;
 }
 
@@ -97,5 +102,6 @@ G4double MCPSecEleSpectrum::GetSecEnergyTS(G4double ini_energy){
 
     while(SecEnergy > energy){ SecEnergy = m_TSSpectrum->GetRandom(); }
 
+    //return (SecEnergy+996)*CLHEP::eV;
     return SecEnergy*CLHEP::eV;
 }

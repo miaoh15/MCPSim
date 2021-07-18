@@ -37,6 +37,7 @@ MCPPrimaryGeneratorAction::MCPPrimaryGeneratorAction()
   fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0.,0.,1.));
   fParticleGun->SetParticleEnergy(parameters->m_energy);
   random = new TRandom();
+  random->SetSeed(clock());
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
