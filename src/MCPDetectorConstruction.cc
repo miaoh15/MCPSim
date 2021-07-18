@@ -178,7 +178,9 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 
 void MCPDetectorConstruction::ConstructSDandField(){
 
-  G4double electric = 1000/0.38*(volt/mm);
+  if(parameters->m_ElectricField){
+
+  G4double electric = parameters->m_Strength;
   G4ElectricField* eleField = new G4UniformElectricField(G4ThreeVector(0, electric*sin(CLHEP::pi*6/180), -electric*cos(CLHEP::pi*6/180)));
 
   G4FieldManager* globalFieldMgr = G4TransportationManager::GetTransportationManager()->GetFieldManager();
@@ -191,6 +193,8 @@ void MCPDetectorConstruction::ConstructSDandField(){
   globalFieldMgr->SetChordFinder(fChordFinder);
 
   globalFieldMgr->GetChordFinder()->SetDeltaChord(1e-11*mm);
+
+  }
 
 }
 

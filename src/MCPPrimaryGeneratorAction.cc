@@ -57,7 +57,9 @@ void MCPPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   G4double x, y;
   random->Circle(x,y,R);
 
-  fParticleGun->SetParticlePosition(G4ThreeVector(x*mm,(-(parameters->m_MCP_thickness/2)*tan(CLHEP::pi*parameters->m_hole_rotate/180)+y)*mm,-0.5*mm));
+  cout<<"position: "<<x/m<<","<<(-(parameters->m_MCP_thickness/2)*tan(CLHEP::pi*parameters->m_hole_rotate/180)+y)/m<<","<<parameters->m_positionZ/m<<endl;
+
+  fParticleGun->SetParticlePosition(G4ThreeVector(x,-(parameters->m_MCP_thickness/2)*tan(CLHEP::pi*parameters->m_hole_rotate/180)+y,parameters->m_positionZ));
 
   fParticleGun->GeneratePrimaryVertex(anEvent);
 }

@@ -54,6 +54,7 @@ void MCPSteppingAction::UserSteppingAction(const G4Step* step)
   //cout<<"Material: "<<step->GetPostStepPoint()->GetPhysicalVolume()->GetLogicalVolume()->GetMaterial()->GetName()<<endl;
   //cout<<"Step Length: "<<step->GetStepLength()<<endl;
   //cout<<"Step Status: "<<step->GetPostStepPoint()->GetStepStatus()<<endl;
+  cout<<"Energy deposited: "<<step->GetTotalEnergyDeposit()/CLHEP::eV<<endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

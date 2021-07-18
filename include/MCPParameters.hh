@@ -18,26 +18,39 @@ class MCPParameters
     ~MCPParameters();
 
     // Geometry
+
+    /* Geometry */
     const G4double m_MCP_thickness = 0.38*mm;
     const G4double m_MCP_radius = 3e-2*mm;
     const G4double m_hole_radius = 3e-3*mm;
     const G4double m_hole_length = 1*mm;
     const G4double m_hole_rotate = 6.; //Unit: degree
 
+    /* World */
     const G4double m_world_length = 1.*mm;
     const G4double m_world_radius = 0.1*mm;
+
+    /* Electric Field */
+    const G4bool   m_ElectricField = true;
+    const G4double m_Strength = 1000/0.38*(volt/mm);
 
     // Particle Gun
     const G4String m_particle = "e-";
     const G4double m_energy = 7000*eV;
+    const G4double m_positionZ = -m_world_length/2;
 
-    // Parameters for PDF
+    // Parameters for SEY
+
+    /* General */
     const G4double m_LoverLambda = 1.;
     const G4double m_Ep = m_energy;
+
     /* Elastic reflected electron */
     const G4double m_ERSigma = 2.0*eV;
+
     /* Rediffesed electron */
     const G4double m_RDq = 0.5;
+    
     /* True secondary electron */
     G4double m_TSRho = 5.;
     G4double m_TSKappa = 25*eV;

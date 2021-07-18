@@ -200,8 +200,8 @@ G4double MCPSecondaryElectron::GetMeanFreePath(const G4Track& track, G4double, G
 
     NowMaterial = track.GetStep()->GetPostStepPoint()->GetPhysicalVolume()->GetLogicalVolume()->GetMaterial()->GetName();
 
-    //cout<<"LastMaterial: "<<LastMaterial<<endl;
-    //cout<<"NowMaterial: "<<NowMaterial<<endl;
+    cout<<"LastMaterial: "<<LastMaterial<<endl;
+    cout<<"NowMaterial: "<<NowMaterial<<endl;
 
     if(NowMaterial=="Emmision_Material"){
         if(LastMaterial=="Galactic") MeanFreePath = 0*mm;
