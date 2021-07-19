@@ -4,6 +4,10 @@
 #include "MCPDetectorConstruction.hh"
 #include "MCPActionInitialization.hh"
 #include "MCPPhysicsConstructor.hh"
+#include "MCPPhysicsList.hh"
+
+#include "G4EmStandardPhysics_option3.hh"
+#include "G4EmStandardPhysics_option4.hh"
 #include "QGSP_BERT_HP.hh"
 #include "FTFP_BERT.hh"
 
@@ -50,7 +54,9 @@ int main(int argc,char** argv)
   runManager->SetUserInitialization(new MCPDetectorConstruction());
 
   // Physics list
-  G4VModularPhysicsList* physicsList = new FTFP_BERT;
+  //G4VModularPhysicsList* physicsList = new FTFP_BERT;
+  //physicsList->ReplacePhysics(new G4EmStandardPhysics_option4());
+  G4VModularPhysicsList* physicsList = new MCPPhysicsList;
   MCPPhysicsConstructor* fConstructor = new MCPPhysicsConstructor();
   physicsList->RegisterPhysics(fConstructor);
   //physicsList->SetVerboseLevel(0);

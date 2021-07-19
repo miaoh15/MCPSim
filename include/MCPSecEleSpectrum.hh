@@ -5,7 +5,10 @@
 #include "G4Material.hh"
 #include "G4ParticleDefinition.hh"
 
+#include "MCPParameters.hh"
+
 #include "TH1D.h"
+#include "TF1.h"
 
 using namespace std;
 
@@ -34,6 +37,12 @@ class MCPSecEleSpectrum
     TH1D* m_ERSpectrum;
     TH1D* m_RDSpectrum;
     TH1D* m_TSSpectrum;
+
+    TF1* ERSpectrum;
+    TF1* RDSpectrum;
+    TF1* TSSpectrum;
+
+    MCPParameters* parameters;
 };
 
 #endif

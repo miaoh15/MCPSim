@@ -146,7 +146,7 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
   G4SubtractionSolid* holeS = new G4SubtractionSolid("hole", holeS_cut1, MCP_Cut, Rot_minus, 
                               G4ThreeVector(0.,0.,-((Cut_thickness+MCP_thickness)/2)/cos(rotate)));
   
-  G4LogicalVolume* holeLV =                         
+  holeLV =                         
     new G4LogicalVolume(holeS,            //its solid
                         Galactic,             //its material
                         "hole");         //its name  
@@ -183,16 +183,20 @@ void MCPDetectorConstruction::ConstructSDandField(){
   G4double electric = parameters->m_Strength;
   G4ElectricField* eleField = new G4UniformElectricField(G4ThreeVector(0, electric*sin(CLHEP::pi*6/180), -electric*cos(CLHEP::pi*6/180)));
 
-  G4FieldManager* globalFieldMgr = G4TransportationManager::GetTransportationManager()->GetFieldManager();
+  //G4FieldManager* globalFieldMgr = G4TransportationManager::GetTransportationManager()->GetFieldManager();
+  G4FieldManager* localFieldMgr = new G4FieldManager(eleField);
+  holeLV->SetFieldManager(localFieldMgr, true);
   G4EqMagElectricField* fEquation = new G4EqMagElectricField(eleField);
   G4DormandPrince745* fStepper = new G4DormandPrince745(fEquation, 8);
-  globalFieldMgr->SetDetectorField(eleField);
+  //globalFieldMgr->SetDetectorField(eleField);
 
   auto fIntgrDriver = new G4IntegrationDriver<G4DormandPrince745>(1e-3*mm, fStepper, 8);
   G4ChordFinder* fChordFinder = new G4ChordFinder(fIntgrDriver);
-  globalFieldMgr->SetChordFinder(fChordFinder);
+  //globalFieldMgr->SetChordFinder(fChordFinder);
+  localFieldMgr->SetChordFinder(fChordFinder);
 
-  globalFieldMgr->GetChordFinder()->SetDeltaChord(1e-11*mm);
+  //globalFieldMgr->GetChordFinder()->SetDeltaChord(1e-7*mm);
+  localFieldMgr->GetChordFinder()->SetDeltaChord(1e-7*mm);
 
   }
 

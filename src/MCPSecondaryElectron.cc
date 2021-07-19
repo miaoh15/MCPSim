@@ -26,15 +26,10 @@ MCPSecondaryElectron::MCPSecondaryElectron( const G4String& name, G4ProcessType 
     double c = parameters->m_c;
     PolarDis->SetParameters(1., 1.);
 
-    ERSEY = new TF1("ERSEY", "exp(-[0])*pow([0], x)/TMath::Gamma(x+1)*[1]", 0., 10.);
-    RDSEY = new TF1("RDSEY", "exp(-[0])*pow([0], x)/TMath::Gamma(x+1)*[1]", 0., 10.);
-    TSSEY = new TF1("TSSEY", "exp(-[0])*pow([0], x)/TMath::Gamma(x+1)*[1]", 0., 10.);
-
     const MCPDetectorConstruction* detectorConstruction = new MCPDetectorConstruction();
     fDetConstruction = detectorConstruction;
 
     parameters = new MCPParameters();
-    cout<<"For test -1"<<endl;
 }
 
 MCPSecondaryElectron::~MCPSecondaryElectron(){
@@ -42,6 +37,8 @@ MCPSecondaryElectron::~MCPSecondaryElectron(){
 
 G4VParticleChange* MCPSecondaryElectron::PostStepDoIt(const G4Track& track, const G4Step& step){
     fParticleChange.Initialize(track);
+
+    //cout<<"Process condition: "<<CheckCondition(step)<<endl;
 
     if(CheckCondition(step)){
         GetDatas(&step);
@@ -54,14 +51,14 @@ G4VParticleChange* MCPSecondaryElectron::PostStepDoIt(const G4Track& track, cons
         }
     }
     else{
-        fParticleChange.ProposeTrackStatus(track.GetTrackStatus());
+        fParticleChange.ProposeTrackStatus(/*track.GetTrackStatus()*/fStopAndKill);
     }
     return &fParticleChange;
 }
 
 G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
 
-    cout<<"status Condition: "<<step.GetPostStepPoint()->GetStepStatus()<<endl;
+    cout<<"Step Status: "<<step.GetPostStepPoint()->GetStepStatus()<<endl;
     G4bool condition = false;
     G4Track* track = step.GetTrack();
     if(track->GetTrackID()!=1){
@@ -82,6 +79,8 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
                 else return false;
             }
             else return false;
+    }
+    else return false;
             if(condition){
                     G4ThreeVector position = step.GetPostStepPoint()->GetPosition();
                     G4ThreeVector momentum = track->GetMomentum();
@@ -89,12 +88,13 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
 
                     G4double energy = track->GetKineticEnergy();
                     G4double coefficient = exp(-parameters->m_LoverLambda*(1-cos(theta)));
-                    //cout<<"coefficient: "<<coefficient<<endl;
                     G4double ERInitYield = coefficient*fSecEleYield->GetYieldER(energy);
-                    //cout<<"ERInitYield: "<<ERInitYield<<endl;
                     G4double RDInitYield = coefficient*fSecEleYield->GetYieldRD(energy);
-                    //cout<<"RDInitYield: "<<RDInitYield<<endl;
                     G4double TSInitYield = coefficient*fSecEleYield->GetYieldTS(energy);
+
+                    //cout<<"coefficient: "<<coefficient<<endl;
+                    //cout<<"ERInitYield: "<<ERInitYield<<endl;
+                    //cout<<"RDInitYield: "<<RDInitYield<<endl;
                     //cout<<"TSInitYield: "<<TSInitYield<<endl;
 
                     G4double ERYieldD = -1.;
@@ -104,7 +104,6 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
                         ERYieldD = 0.;
                     }
                     else{
-                        ERSEY->SetParameters(ERInitYield, 1.);
                         while(ERYieldD<0.){
                             ERYieldD = random->Gaus(ERInitYield, ERInitYield);
                             cout<<"ERYieldD: "<<ERYieldD<<endl;
@@ -115,7 +114,6 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
                         RDYieldD = 0.;
                     }
                     else{
-                        RDSEY->SetParameters(RDInitYield, 1.);
                         while(RDYieldD<0.){
                             RDYieldD = random->Gaus(RDInitYield, RDInitYield);
                             cout<<"RDYieldD: "<<RDYieldD<<endl;
@@ -126,28 +124,22 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
                         TSYieldD = 0.;
                     }
                     else{
-                        TSSEY->SetParameters(TSInitYield, 1.);
                         while(TSYieldD<0.){
                             TSYieldD = random->Gaus(TSInitYield, TSInitYield);
                             cout<<"TSYieldD: "<<TSYieldD<<endl;
                         }
                     }
 
-                    TSYieldD = 2.;
-
-                    //cout<<"ERYieldD: "<<ERYieldD<<endl;
-                    //cout<<"RDYieldD: "<<RDYieldD<<endl;
-                    //cout<<"TSYieldD: "<<TSYieldD<<endl;
+                    //TSYieldD = 2.;
 
                     SecEleType gen = ERYieldD>RDYieldD?ER:RD;
                     G4double tmp = ERYieldD>RDYieldD?ERYieldD:RDYieldD;
                     gen = tmp>TSYieldD?gen:TS;
 
-                    //cout<<"gen: "<<gen<<endl;
-
                     NSecEle = 0;
                     if(gen == ER){
                         NSecEle = random->Poisson(ERInitYield);
+                        NSecEle = 2;
                         if(NSecEle == 0) return false;
                         else {
                             condition = true;
@@ -156,6 +148,7 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
                     }
                     else if(gen == RD){
                         NSecEle = random->Poisson(RDInitYield);
+                        NSecEle = 2;
                         if(NSecEle == 0) return false;
                         else {
                             condition = true;
@@ -163,9 +156,8 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
                         }
                     }
                     else if(gen == TS){
-                        //NSecEle = random->Poisson(TSInitYield);
+                        NSecEle = random->Poisson(TSInitYield);
                         NSecEle = 2;
-                        //cout<<"NSecEle: "<<NSecEle<<endl;
                         if(NSecEle == 0) return false;
                         else {
                             condition = true;
@@ -173,15 +165,14 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
                         }
                     }
                     else return false;
-                    //cout<<"NSecEle: "<<NSecEle<<endl;
             //}
             //else return false;
-        }
-        else return false;
-    }
-    else return false;
+            }
+            else return false;
+    //}
+    //else return false;
 
-    //cout<<"Bingo !!!"<<endl;
+    cout<<"NSecEle: "<<NSecEle<<endl;
 
     return condition;
 }
@@ -205,10 +196,10 @@ G4double MCPSecondaryElectron::GetMeanFreePath(const G4Track& track, G4double, G
 
     if(NowMaterial=="Emmision_Material"){
         if(LastMaterial=="Galactic") MeanFreePath = 0*mm;
-        else if(LastMaterial=="Emmision_Material"){
+        /*else if(LastMaterial=="Emmision_Material"){
             if(track.GetCreatorProcess()->GetProcessName()=="SecondaryElectron") MeanFreePath = 0*mm;
             else MeanFreePath = 1e20*mm;
-        }
+        }*/
         else MeanFreePath = 1e20*mm;
     }
     else MeanFreePath = 1e20*mm;
@@ -262,13 +253,10 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
     G4double EleMass = electron->GetPDGMass();
 
     //while(TotalEnergy>energy){
-        //cout<<"lalala"<<endl;
-        //cout<<"type: "<<type<<endl;
-        //cout<<"NSecEle: "<<NSecEle<<endl;
         DP.clear();
         TotalEnergy = 0.;
+        cout<<"type: "<<type<<endl;
         if(type == ER){
-            //cout<<"energySec: "<<energy<<endl;
             for(int i=0; i<NSecEle; i++){
                 G4double SecEnergy = fSecEleSpectrum->GetSecEnergyER(energy);
                 G4double InvEnergy = SecEnergy+EleMass;
@@ -276,12 +264,11 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
                 G4double theta = PolarDis->GetRandom();
                 G4double phi = random->Uniform(0., 2*pi);
                 G4ThreeVector Mom(SecMom*sin(theta)*cos(phi), SecMom*sin(theta)*sin(phi), SecMom*cos(theta));
-                Mom.rotateUz(-GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit());
+                Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit());
                 G4LorentzVector Electron(Mom, InvEnergy);
                 DP_tmp = new G4DynamicParticle(electron, Electron);
                 TotalEnergy += SecEnergy;
                 DP.push_back(DP_tmp);
-                //cout<<"You are here !!!"<<endl;
             }
         }
         else if(type == RD){
@@ -292,7 +279,7 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
                 G4double theta = PolarDis->GetRandom();
                 G4double phi = random->Uniform(0., 2*pi);
                 G4ThreeVector Mom(SecMom*sin(theta)*cos(phi), SecMom*sin(theta)*sin(phi), SecMom*cos(theta));
-                Mom.rotateUz(-GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit());
+                Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit());
                 G4LorentzVector Electron(Mom, InvEnergy);
                 DP_tmp = new G4DynamicParticle(electron, Electron);
                 TotalEnergy += SecEnergy;
@@ -312,11 +299,9 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
                 DP_tmp = new G4DynamicParticle(electron, Electron);
                 TotalEnergy += SecEnergy;
                 DP.push_back(DP_tmp);
-                //cout<<"Bingo !!!"<<endl;
             }
         }
         else cout<<"Fatal Error: type has not been got properly !!!"<<endl;
-        //cout<<"TotalEnergy: "<<TotalEnergy/keV<<endl;
     //}
 }
 

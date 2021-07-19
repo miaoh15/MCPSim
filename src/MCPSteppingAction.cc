@@ -21,7 +21,9 @@
 MCPSteppingAction::MCPSteppingAction(MCPEventAction* eventAction)
 : G4UserSteppingAction(),
   fEventAction(eventAction)
-{}
+{
+  parameters = new MCPParameters();
+}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -38,23 +40,13 @@ void MCPSteppingAction::UserSteppingAction(const G4Step* step)
 
   G4Track* track = step->GetTrack();
 
-  /*if(step->GetPreStepPoint()->GetTouchableHandle()->GetVolume()->GetLogicalVolume()->GetName()=="target"
-  &&step->GetPostStepPoint()->GetTouchableHandle()->GetVolume()->GetLogicalVolume()->GetName()=="World"){
-    pdg = track->GetParticleDefinition()->GetPDGEncoding();
-    trackID = track->GetTrackID();
-    momentumX = (track->GetMomentum()).getX();
-    momentumY = (track->GetMomentum()).getY();
-    momentumZ = (track->GetMomentum()).getZ();
-  }*/
-  /*if(step->GetPreStepPoint()->GetTouchableHandle()->GetVolume()->GetLogicalVolume()->GetName()=="MCP"&&
-  step->GetPostStepPoint()->GetTouchableHandle()->GetVolume()->GetLogicalVolume()->GetName()=="MCP"){
-    track->SetTrackStatus(fKillTrackAndSecondaries);
-  }*/
+  cout<<"Step Length: "<<step->GetStepLength()<<endl;
+  //cout<<"Energy deposited: "<<step->GetTotalEnergyDeposit()/CLHEP::eV<<endl;
+  cout<<"Step Energy: "<<step->GetTrack()->GetKineticEnergy()/eV<<endl;
 
-  //cout<<"Material: "<<step->GetPostStepPoint()->GetPhysicalVolume()->GetLogicalVolume()->GetMaterial()->GetName()<<endl;
-  //cout<<"Step Length: "<<step->GetStepLength()<<endl;
-  //cout<<"Step Status: "<<step->GetPostStepPoint()->GetStepStatus()<<endl;
-  cout<<"Energy deposited: "<<step->GetTotalEnergyDeposit()/CLHEP::eV<<endl;
+  if(step->GetTrack()->GetTrackID() > parameters->m_MaxTracks){
+    step->GetTrack()->SetTrackStatus(fStopAndKill);
+  }
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

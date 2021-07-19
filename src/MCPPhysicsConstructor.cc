@@ -32,7 +32,6 @@ void MCPPhysicsConstructor::ConstructProcess(){
     G4ParticleDefinition* particle = G4ParticleTable::GetParticleTable()->FindParticle("e-");
     G4ProcessManager* pManager = particle->GetProcessManager();
     MCPSecondaryElectron* SE = new MCPSecondaryElectron();
-    cout<<"For test -2"<<endl;
     pManager->AddDiscreteProcess(SE);
 }
 

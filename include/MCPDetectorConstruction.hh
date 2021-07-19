@@ -28,6 +28,8 @@ class MCPDetectorConstruction : public G4VUserDetectorConstruction
   
   private:
     MCPParameters* parameters;
+
+    G4LogicalVolume* holeLV;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

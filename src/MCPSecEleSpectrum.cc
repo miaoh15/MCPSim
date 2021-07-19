@@ -5,8 +5,16 @@ using namespace std;
 
 MCPSecEleSpectrum::MCPSecEleSpectrum(/*G4ParticleDefinition* particle*/)
 {
-    if(1/*particle->GetParticleName()=="e-"*/){
-        ifstream ER("/home/miaomiao/work/MCP_Simulation/data/PDF/Elastic.txt");
+    parameters = new MCPParameters();
+
+    ERSpectrum = new TF1("ERSpectrum", "TMath::Gaus(x, [0], [1])*(2/TMath::Erf([0]/(sqrt(2)*[1])))", 0, 10000);
+    RDSpectrum = new TF1("RDSpectrum", "(([1]+1)*pow(x, [1]))/pow([0],[1]+1)", 0, 10000);
+    TSSpectrum = new TF1("TSSpectrum", "pow(x, [0]-1)*exp(-x/[1])", 0, 10000);
+
+    TSSpectrum->SetParameters(parameters->m_TSRho, parameters->m_TSKappa);
+
+    //if(1/*particle->GetParticleName()=="e-"*/){
+    /*    ifstream ER("/home/miaomiao/work/MCP_Simulation/data/PDF/Elastic.txt");
         ifstream RD("/home/miaomiao/work/MCP_Simulation/data/PDF/Rediff.txt");
         ifstream TS("/home/miaomiao/work/MCP_Simulation/data/PDF/True.txt");
 
@@ -61,7 +69,7 @@ MCPSecEleSpectrum::MCPSecEleSpectrum(/*G4ParticleDefinition* particle*/)
 
     for(int i=0; i<m_EREnergy.size(); i++){ m_ERSpectrum->Fill(m_EREnergy.at(i), m_ERYield.at(i)); }
     for(int i=0; i<m_RDEnergy.size(); i++){ m_RDSpectrum->Fill(m_RDEnergy.at(i), m_RDYield.at(i)); }
-    for(int i=0; i<m_TSEnergy.size(); i++){ m_TSSpectrum->Fill(m_TSEnergy.at(i), m_TSYield.at(i)); }
+    for(int i=0; i<m_TSEnergy.size(); i++){ m_TSSpectrum->Fill(m_TSEnergy.at(i), m_TSYield.at(i)); }*/
 
 }
 
@@ -71,14 +79,16 @@ G4double MCPSecEleSpectrum::GetSecEnergyER(G4double ini_energy){
 
     G4double energy = ini_energy/CLHEP::eV;
 
+    ERSpectrum->SetParameters(energy, parameters->m_ERSigma);
+    ERSpectrum->SetRange(0, energy);
+
     G4double SecEnergy = 11000.;
 
-    while(SecEnergy > energy ){ SecEnergy = m_ERSpectrum->GetRandom();
-    //cout<<"SecEnergyER: "<<SecEnergy<<endl;
-    //cout<<"energyER: "<<energy<<endl; 
+    while(SecEnergy > energy ){ 
+        SecEnergy = ERSpectrum->GetRandom();
+        //SecEnergy = m_ERSpectrum->GetRandom();
     }
 
-    //return (SecEnergy+996)*CLHEP::eV;
     return SecEnergy*CLHEP::eV;
 }
 
@@ -86,11 +96,16 @@ G4double MCPSecEleSpectrum::GetSecEnergyRD(G4double ini_energy){
 
     G4double energy = ini_energy/CLHEP::eV;
 
+    RDSpectrum->SetParameters(energy, parameters->m_RDq);
+    RDSpectrum->SetRange(0, energy);
+
     G4double SecEnergy = 11000.;
 
-    while(SecEnergy > energy){ SecEnergy = m_RDSpectrum->GetRandom(); }
+    while(SecEnergy > energy){ 
+        SecEnergy = RDSpectrum->GetRandom();
+        //SecEnergy = m_RDSpectrum->GetRandom(); 
+    }
 
-    //return (SecEnergy+996.)*CLHEP::eV;
     return SecEnergy*CLHEP::eV;
 }
 
@@ -98,10 +113,14 @@ G4double MCPSecEleSpectrum::GetSecEnergyTS(G4double ini_energy){
 
     G4double energy = ini_energy/CLHEP::eV;
 
+    TSSpectrum->SetRange(0., energy);
+
     G4double SecEnergy = 11000.;
 
-    while(SecEnergy > energy){ SecEnergy = m_TSSpectrum->GetRandom(); }
+    while(SecEnergy > energy){ 
+        SecEnergy = TSSpectrum->GetRandom();
+        //SecEnergy = m_TSSpectrum->GetRandom(); 
+    }
 
-    //return (SecEnergy+996)*CLHEP::eV;
     return SecEnergy*CLHEP::eV;
 }

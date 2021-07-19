@@ -4,6 +4,8 @@
 #ifndef MCPSteppingAction_h
 #define MCPSteppingAction_h 1
 
+#include "MCPParameters.hh"
+
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"
 
@@ -28,6 +30,8 @@ class MCPSteppingAction : public G4UserSteppingAction
   private:
     MCPEventAction*  fEventAction;
     MCPHistoManager* fHistoManager;
+
+    MCPParameters* parameters;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

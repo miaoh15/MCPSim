@@ -77,7 +77,8 @@ G4double MCPSecEleYield::GetYieldER(G4double ini_energy){
         }
     }
 
-    yield = exp(log(lower_yield)+(log(upper_yield)-log(lower_yield))*((energy-lower_limit)/(upper_limit-lower_limit)));
+    //yield = exp(log(lower_yield)+(log(upper_yield)-log(lower_yield))*((energy-lower_limit)/(upper_limit-lower_limit)));
+    yield = (lower_yield+(upper_yield-lower_yield)*((energy-lower_limit)/(upper_limit-lower_limit)));
 
     return yield;
 }
@@ -126,7 +127,8 @@ G4double MCPSecEleYield::GetYieldTS(G4double ini_energy){
         }
     }
 
-    yield = exp(log(lower_yield)+(log(upper_yield)-log(lower_yield))*((energy-lower_limit)/(upper_limit-lower_limit)));
+    //yield = exp(log(lower_yield)+(log(upper_yield)-log(lower_yield))*((energy-lower_limit)/(upper_limit-lower_limit)));
+    yield = (lower_yield+(upper_yield-lower_yield)*((energy-lower_limit)/(upper_limit-lower_limit)));
 
     return yield;
 }

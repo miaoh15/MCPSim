@@ -32,12 +32,16 @@ class MCPParameters
 
     /* Electric Field */
     const G4bool   m_ElectricField = true;
-    const G4double m_Strength = 1000/0.38*(volt/mm);
+    const G4double m_Strength = 500/0.38*(volt/mm);
+
+    // Physics
+    const G4bool m_EMProcess = true;
+    const G4int m_EMOption = -1;
 
     // Particle Gun
     const G4String m_particle = "e-";
     const G4double m_energy = 7000*eV;
-    const G4double m_positionZ = -m_world_length/2;
+    const G4double m_positionZ = -m_MCP_thickness/2;
 
     // Parameters for SEY
 
@@ -46,17 +50,20 @@ class MCPParameters
     const G4double m_Ep = m_energy;
 
     /* Elastic reflected electron */
-    const G4double m_ERSigma = 2.0*eV;
+    const G4double m_ERSigma = 2.0;
 
     /* Rediffesed electron */
     const G4double m_RDq = 0.5;
-    
+
     /* True secondary electron */
-    G4double m_TSRho = 5.;
-    G4double m_TSKappa = 25*eV;
+    G4double m_TSRho = 2.;
+    G4double m_TSKappa = 3.;
 
     // Parameters for polar distribution
     const G4double m_c = 1.;
+
+    // Simulation Settings
+    const G4int m_MaxTracks = 5000;
 
 };
 
