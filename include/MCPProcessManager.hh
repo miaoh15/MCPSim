@@ -19,7 +19,7 @@ class MCPProcessManager{
     void BeginOfRunAction();
     void EndOfRunAction();
     void PreUserTrackingAction(const G4Track* track);
-    void PostUserTrackingAction();
+    void PostUserTrackingAction(const G4Track* track);
     void BeginOfEventAction();
     void EndOfEventAction();
 

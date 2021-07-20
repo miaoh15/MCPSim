@@ -5,6 +5,8 @@
 #include "G4Track.hh"
 #include "G4VProcess.hh"
 
+#include "Custom.hh"
+
 #include <vector>
 #include <string>
 
@@ -25,14 +27,20 @@ class MCPHistoManager{
     void ClearVector();
     void SetBranch();
     void Fill();
-    void SetBranch(std::string name, std::vector<double>* pVecD);
+    /*void SetBranch(std::string name, std::vector<double>* pVecD);
     void SetBranch(std::string name, std::vector<int>* pVecI);
-    void SetBranch(std::string name, std::vector<string>* pVecS);
+    void SetBranch(std::string name, std::vector<string>* pVecS);*/
     void OpenFile(std::string name);
     void CreateTree(std::string name);
     void Write();
     void Close();
+
+    template<typename ItemType>
+    void SetBranch(std::string name, ItemType& item);
+
+    // For record information
     void SetValuePre(const G4Track* track);
+    void SetValuePost(const G4Track* track);
 
   private:
 
@@ -41,16 +49,29 @@ class MCPHistoManager{
     TFile* fTestRooFile;
     TTree*   fTestTree;
 
-    vector<int> TrackID;
-    vector<int> ParentID;
-    vector<int> Pdg;
-    vector<double> Px;
+    vint TrackID;
+    vdbl ParentID;
+    vint Pdg;
+    vFV P;
+    vFV Pos;
+    /*vector<double> Px;
     vector<double> Py;
     vector<double> Pz;
     vector<double> Posx;
     vector<double> Posy;
-    vector<double> Posz;
-    vector<string> CreatorProcess;
+    vector<double> Posz;*/
+    vstr CreatorProcess;
+    vFV P_e;
+    vFV Pos_e;
+    vdbl ERSEY;
+    vdbl RDSEY;
+    vdbl TSSEY;
+
 };
+
+template<typename ItemType>
+void MCPHistoManager::SetBranch(std::string name, ItemType& item){
+  fTestTree->Branch(name.c_str(), &item);
+}
 
 #endif

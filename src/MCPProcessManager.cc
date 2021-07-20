@@ -33,6 +33,10 @@ void MCPProcessManager::PreUserTrackingAction(const G4Track* track){
     fHistoManager->SetValuePre(track);
 }
 
+void MCPProcessManager::PostUserTrackingAction(const G4Track* track){
+    fHistoManager->SetValuePost(track);
+}
+
 MCPProcessManager* MCPProcessManager::GetProcessManager(){
     if(!fProcessManager){
         fProcessManager = new MCPProcessManager;

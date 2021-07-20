@@ -31,5 +31,6 @@ void MCPTrackingAction::PreUserTrackingAction(const G4Track* track){
     cout<<"Energy: "<<track->GetKineticEnergy()/eV<<endl;
 }
 
-void MCPTrackingAction::PostUserTrackingAction(const G4Track* /*track*/){
+void MCPTrackingAction::PostUserTrackingAction(const G4Track* track){
+    fProcessManager->PostUserTrackingAction(track);
 }

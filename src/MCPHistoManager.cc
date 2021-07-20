@@ -27,7 +27,7 @@ void MCPHistoManager::Fill(){
   fTestTree->Fill();
 }
 
-void MCPHistoManager::SetBranch(string name, vector<double>* pVecD){
+/*void MCPHistoManager::SetBranch(string name, vector<double>* pVecD){
   fTestTree->Branch(name.c_str(), pVecD);
 }
 
@@ -37,7 +37,7 @@ void MCPHistoManager::SetBranch(string name, vector<int>* pVecI){
 
 void MCPHistoManager::SetBranch(string name, vector<string>* pVecS){
   fTestTree->Branch(name.c_str(), pVecS);
-}
+}*/
 
 void MCPHistoManager::OpenFile(string name){
   fTestRooFile = new TFile(name.c_str(), "RECREATE");
@@ -52,25 +52,40 @@ void MCPHistoManager::ClearVector(){
   ParentID.clear();
   CreatorProcess.clear();
   Pdg.clear();
-  Px.clear();
+  /*Px.clear();
   Py.clear();
   Pz.clear();
   Posx.clear();
   Posy.clear();
-  Posz.clear();
+  Posz.clear();*/
+  P.clear();
+  Pos.clear();
+  P_e.clear();
+  Pos_e.clear();
+  ERSEY.clear();
+  RDSEY.clear();
+  TSSEY.clear();
 }
 
 void MCPHistoManager::SetBranch(){
-    fHistoManager->SetBranch("TrackID", &TrackID);
-    fHistoManager->SetBranch("ParentID", &ParentID);
-    fHistoManager->SetBranch("CreatorProcess", &CreatorProcess);
-    fHistoManager->SetBranch("Pdg", &Pdg);
-    fHistoManager->SetBranch("Px", &Px);
+    fHistoManager->SetBranch("TrackID", TrackID);
+    fHistoManager->SetBranch("ParentID", ParentID);
+    fHistoManager->SetBranch("CreatorProcess", CreatorProcess);
+    fHistoManager->SetBranch("Pdg", Pdg);
+    /*fHistoManager->SetBranch("Px", &Px);
     fHistoManager->SetBranch("Py", &Py);
     fHistoManager->SetBranch("Pz", &Pz);
     fHistoManager->SetBranch("Posx", &Posx);
     fHistoManager->SetBranch("Posy", &Posy);
     fHistoManager->SetBranch("Posz", &Posz);
+    fHistoManager->SetBranch("Px_p", &Px_p);*/
+    fHistoManager->SetBranch("P", P);
+    fHistoManager->SetBranch("Pos", Pos);
+    fHistoManager->SetBranch("P_e", P_e);
+    fHistoManager->SetBranch("Pos_e", Pos_e);
+    fHistoManager->SetBranch("ERSEY", ERSEY);
+    fHistoManager->SetBranch("RDSEY", RDSEY);
+    fHistoManager->SetBranch("TSSEY", TSSEY);
 }
 
 void MCPHistoManager::Write(){
@@ -91,20 +106,41 @@ void MCPHistoManager::SetValuePre(const G4Track* track){
   Pdg.push_back(track->GetParticleDefinition()->GetPDGEncoding());
 
   const G4ThreeVector momentumD = track->GetVertexMomentumDirection();
-  G4double m = track->GetDefinition()->GetPDGMass()/GeV;
-  const G4double kinEnergy = track->GetVertexKineticEnergy();
-  G4double E = kinEnergy/GeV+m;
+  G4double m = track->GetDefinition()->GetPDGMass()/eV;
+  const G4double kinEnergy = track->GetVertexKineticEnergy()/eV;
+  G4double E = kinEnergy+m;
   G4double R = sqrt(E*E-m*m)/momentumD.getR();
   G4ThreeVector momentum = G4ThreeVector(momentumD.getX()*R, momentumD.getY()*R, momentumD.getZ()*R);
 
-  Px.push_back(momentum.getX());
+  FV momentum4 = FV(momentum.getX(), momentum.getY(), momentum.getZ(), E);
+  P.push_back(momentum4);
+
+  /*Px.push_back(momentum.getX());
   Py.push_back(momentum.getY());
-  Pz.push_back(momentum.getZ());
+  Pz.push_back(momentum.getZ());*/
 
   const G4ThreeVector position = track->GetVertexPosition();
-  Posx.push_back(position.getX());
+  FV position3 = FV(position.getX(), position.getY(), position.getZ(), track->GetGlobalTime());
+  Pos.push_back(position3);
+  /*Posx.push_back(position.getX());
   Posy.push_back(position.getY());
-  Posz.push_back(position.getZ());
+  Posz.push_back(position.getZ());*/
+}
+
+void MCPHistoManager::SetValuePost(const G4Track* track){
+
+  const G4ThreeVector momentum = track->GetMomentum();
+
+  const G4double kinEnergy = track->GetKineticEnergy()/eV;
+  G4double m = track->GetDefinition()->GetPDGMass()/eV;
+  G4double E = m+kinEnergy;
+
+  FV momentum4 = FV(momentum.getX()/eV, momentum.getY()/eV, momentum.getZ()/eV, E);
+  P_e.push_back(momentum4);
+
+  const G4ThreeVector position = track->GetVertexPosition();
+  FV position3 = FV(position.getX(), position.getY(), position.getZ(), track->GetGlobalTime());
+  Pos_e.push_back(position3);
 }
 
 MCPHistoManager* MCPHistoManager::GetHistoManager(){
