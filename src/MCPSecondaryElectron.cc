@@ -139,7 +139,7 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
                     NSecEle = 0;
                     if(gen == ER){
                         NSecEle = random->Poisson(ERInitYield);
-                        NSecEle = 2;
+                        //NSecEle = 2;
                         if(NSecEle == 0) return false;
                         else {
                             condition = true;
@@ -148,7 +148,7 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
                     }
                     else if(gen == RD){
                         NSecEle = random->Poisson(RDInitYield);
-                        NSecEle = 2;
+                        //NSecEle = 2;
                         if(NSecEle == 0) return false;
                         else {
                             condition = true;
@@ -157,7 +157,7 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
                     }
                     else if(gen == TS){
                         NSecEle = random->Poisson(TSInitYield);
-                        NSecEle = 2;
+                        //NSecEle = 2;
                         if(NSecEle == 0) return false;
                         else {
                             condition = true;

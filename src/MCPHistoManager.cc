@@ -60,6 +60,8 @@ void MCPHistoManager::ClearVector(){
   Posz.clear();*/
   P.clear();
   Pos.clear();
+  kEnergy.clear();
+  kEnergy_e.clear();
   P_e.clear();
   Pos_e.clear();
   ERSEY.clear();
@@ -81,6 +83,8 @@ void MCPHistoManager::SetBranch(){
     fHistoManager->SetBranch("Px_p", &Px_p);*/
     fHistoManager->SetBranch("P", P);
     fHistoManager->SetBranch("Pos", Pos);
+    fHistoManager->SetBranch("kEnergy", kEnergy);
+    fHistoManager->SetBranch("kEnergy_e", kEnergy_e);
     fHistoManager->SetBranch("P_e", P_e);
     fHistoManager->SetBranch("Pos_e", Pos_e);
     fHistoManager->SetBranch("ERSEY", ERSEY);
@@ -97,6 +101,9 @@ void MCPHistoManager::Close(){
 }
 
 void MCPHistoManager::SetValuePre(const G4Track* track){
+
+  if(track->GetTrackID() == 1) return;
+
   TrackID.push_back(track->GetTrackID());
   ParentID.push_back(track->GetParentID());
 
@@ -108,6 +115,7 @@ void MCPHistoManager::SetValuePre(const G4Track* track){
   const G4ThreeVector momentumD = track->GetVertexMomentumDirection();
   G4double m = track->GetDefinition()->GetPDGMass()/eV;
   const G4double kinEnergy = track->GetVertexKineticEnergy()/eV;
+  kEnergy.push_back(kinEnergy);
   G4double E = kinEnergy+m;
   G4double R = sqrt(E*E-m*m)/momentumD.getR();
   G4ThreeVector momentum = G4ThreeVector(momentumD.getX()*R, momentumD.getY()*R, momentumD.getZ()*R);
@@ -129,9 +137,12 @@ void MCPHistoManager::SetValuePre(const G4Track* track){
 
 void MCPHistoManager::SetValuePost(const G4Track* track){
 
+  if(track->GetTrackID() == 1) return;
+
   const G4ThreeVector momentum = track->GetMomentum();
 
   const G4double kinEnergy = track->GetKineticEnergy()/eV;
+  kEnergy_e.push_back(kinEnergy);
   G4double m = track->GetDefinition()->GetPDGMass()/eV;
   G4double E = m+kinEnergy;
 
@@ -141,6 +152,12 @@ void MCPHistoManager::SetValuePost(const G4Track* track){
   const G4ThreeVector position = track->GetVertexPosition();
   FV position3 = FV(position.getX(), position.getY(), position.getZ(), track->GetGlobalTime());
   Pos_e.push_back(position3);
+}
+
+void MCPHistoManager::FillSEY(G4double _ERSEY, G4double _RDSEY, G4double _TSSEY){
+  ERSEY.push_back(_ERSEY);
+  RDSEY.push_back(_RDSEY);
+  TSSEY.push_back(_TSSEY);
 }
 
 MCPHistoManager* MCPHistoManager::GetHistoManager(){

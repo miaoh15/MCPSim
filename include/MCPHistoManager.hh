@@ -42,6 +42,9 @@ class MCPHistoManager{
     void SetValuePre(const G4Track* track);
     void SetValuePost(const G4Track* track);
 
+    // Record SEY
+    void FillSEY(G4double _ERSEY, G4double _RDSEY, G4double _TSSEY);
+
   private:
 
     static MCPHistoManager* fHistoManager;
@@ -54,6 +57,7 @@ class MCPHistoManager{
     vint Pdg;
     vFV P;
     vFV Pos;
+    vdbl kEnergy;
     /*vector<double> Px;
     vector<double> Py;
     vector<double> Pz;
@@ -63,6 +67,7 @@ class MCPHistoManager{
     vstr CreatorProcess;
     vFV P_e;
     vFV Pos_e;
+    vdbl kEnergy_e;
     vdbl ERSEY;
     vdbl RDSEY;
     vdbl TSSEY;

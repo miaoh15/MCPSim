@@ -37,6 +37,10 @@ void MCPProcessManager::PostUserTrackingAction(const G4Track* track){
     fHistoManager->SetValuePost(track);
 }
 
+void MCPProcessManager::FillSEY(G4double ERSEY, G4double RDSEY, G4double TSSEY){
+    fHistoManager->FillSEY(ERSEY, RDSEY, TSSEY);
+}
+
 MCPProcessManager* MCPProcessManager::GetProcessManager(){
     if(!fProcessManager){
         fProcessManager = new MCPProcessManager;

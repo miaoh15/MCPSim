@@ -40,7 +40,7 @@ class MCPParameters
 
     // Particle Gun
     const G4String m_particle = "e-";
-    const G4double m_energy = 7000*eV;
+    const G4double m_energy = 100*eV;
     const G4double m_positionZ = -m_MCP_thickness/2;
 
     // Parameters for SEY

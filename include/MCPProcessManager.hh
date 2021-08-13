@@ -2,6 +2,7 @@
 #define MCPProcessManager_h 1
 
 #include "MCPHistoManager.hh"
+
 #include "globals.hh"
 
 #include "G4Track.hh"
@@ -22,6 +23,8 @@ class MCPProcessManager{
     void PostUserTrackingAction(const G4Track* track);
     void BeginOfEventAction();
     void EndOfEventAction();
+
+    void FillSEY(G4double ERSEY, G4double RDSEY, G4double TSSEY);
 
     private:
     MCPHistoManager* fHistoManager;
