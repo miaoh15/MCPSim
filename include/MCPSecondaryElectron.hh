@@ -12,6 +12,7 @@
 #include "MCPDetectorConstruction.hh"
 #include "MCPParameters.hh"
 #include "MCPSecEleSpectrum.hh"
+#include "MCPHistoManager.hh"
 
 class MCPSecondaryElectron : public G4VDiscreteProcess
 {
@@ -69,6 +70,8 @@ class MCPSecondaryElectron : public G4VDiscreteProcess
     TF1* ERSEY;
     TF1* RDSEY;
     TF1* TSSEY;
+
+    MCPHistoManager* fHistoManager;
 };
 
 #endif

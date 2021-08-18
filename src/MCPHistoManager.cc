@@ -27,18 +27,6 @@ void MCPHistoManager::Fill(){
   fTestTree->Fill();
 }
 
-/*void MCPHistoManager::SetBranch(string name, vector<double>* pVecD){
-  fTestTree->Branch(name.c_str(), pVecD);
-}
-
-void MCPHistoManager::SetBranch(string name, vector<int>* pVecI){
-  fTestTree->Branch(name.c_str(), pVecI);
-}
-
-void MCPHistoManager::SetBranch(string name, vector<string>* pVecS){
-  fTestTree->Branch(name.c_str(), pVecS);
-}*/
-
 void MCPHistoManager::OpenFile(string name){
   fTestRooFile = new TFile(name.c_str(), "RECREATE");
 }
@@ -52,12 +40,6 @@ void MCPHistoManager::ClearVector(){
   ParentID.clear();
   CreatorProcess.clear();
   Pdg.clear();
-  /*Px.clear();
-  Py.clear();
-  Pz.clear();
-  Posx.clear();
-  Posy.clear();
-  Posz.clear();*/
   P.clear();
   Pos.clear();
   kEnergy.clear();
@@ -67,6 +49,11 @@ void MCPHistoManager::ClearVector(){
   ERSEY.clear();
   RDSEY.clear();
   TSSEY.clear();
+  theta_in.clear();
+  theta_out.clear();
+  P_Uz.clear();
+  Pos_Uz.clear();
+  z.clear();
 }
 
 void MCPHistoManager::SetBranch(){
@@ -74,13 +61,6 @@ void MCPHistoManager::SetBranch(){
     fHistoManager->SetBranch("ParentID", ParentID);
     fHistoManager->SetBranch("CreatorProcess", CreatorProcess);
     fHistoManager->SetBranch("Pdg", Pdg);
-    /*fHistoManager->SetBranch("Px", &Px);
-    fHistoManager->SetBranch("Py", &Py);
-    fHistoManager->SetBranch("Pz", &Pz);
-    fHistoManager->SetBranch("Posx", &Posx);
-    fHistoManager->SetBranch("Posy", &Posy);
-    fHistoManager->SetBranch("Posz", &Posz);
-    fHistoManager->SetBranch("Px_p", &Px_p);*/
     fHistoManager->SetBranch("P", P);
     fHistoManager->SetBranch("Pos", Pos);
     fHistoManager->SetBranch("kEnergy", kEnergy);
@@ -90,6 +70,11 @@ void MCPHistoManager::SetBranch(){
     fHistoManager->SetBranch("ERSEY", ERSEY);
     fHistoManager->SetBranch("RDSEY", RDSEY);
     fHistoManager->SetBranch("TSSEY", TSSEY);
+    fHistoManager->SetBranch("Theta_in", theta_in);
+    fHistoManager->SetBranch("Theta_out", theta_out);
+    fHistoManager->SetBranch("P_Uz", P_Uz);
+    fHistoManager->SetBranch("Pos_Uz", Pos_Uz);
+    fHistoManager->SetBranch("Z", z);
 }
 
 void MCPHistoManager::Write(){
@@ -123,16 +108,9 @@ void MCPHistoManager::SetValuePre(const G4Track* track){
   FV momentum4 = FV(momentum.getX(), momentum.getY(), momentum.getZ(), E);
   P.push_back(momentum4);
 
-  /*Px.push_back(momentum.getX());
-  Py.push_back(momentum.getY());
-  Pz.push_back(momentum.getZ());*/
-
   const G4ThreeVector position = track->GetVertexPosition();
   FV position3 = FV(position.getX(), position.getY(), position.getZ(), track->GetGlobalTime());
   Pos.push_back(position3);
-  /*Posx.push_back(position.getX());
-  Posy.push_back(position.getY());
-  Posz.push_back(position.getZ());*/
 }
 
 void MCPHistoManager::SetValuePost(const G4Track* track){
@@ -158,6 +136,14 @@ void MCPHistoManager::FillSEY(G4double _ERSEY, G4double _RDSEY, G4double _TSSEY)
   ERSEY.push_back(_ERSEY);
   RDSEY.push_back(_RDSEY);
   TSSEY.push_back(_TSSEY);
+}
+
+void MCPHistoManager::FillAngle(G4double _angle){
+  theta_out.push_back(_angle);
+}
+
+void MCPHistoManager::FillZ(G4double _z){
+  z.push_back(_z);
 }
 
 MCPHistoManager* MCPHistoManager::GetHistoManager(){

@@ -45,6 +45,9 @@ class MCPHistoManager{
     // Record SEY
     void FillSEY(G4double _ERSEY, G4double _RDSEY, G4double _TSSEY);
 
+    void FillAngle(G4double _angle);
+    void FillZ(G4double _z);
+
   private:
 
     static MCPHistoManager* fHistoManager;
@@ -71,6 +74,11 @@ class MCPHistoManager{
     vdbl ERSEY;
     vdbl RDSEY;
     vdbl TSSEY;
+    vdbl theta_out;
+    vdbl theta_in;
+    vFV P_Uz;
+    vFV Pos_Uz;
+    vdbl z;
 
 };
 
