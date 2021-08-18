@@ -27,9 +27,6 @@ class MCPHistoManager{
     void ClearVector();
     void SetBranch();
     void Fill();
-    /*void SetBranch(std::string name, std::vector<double>* pVecD);
-    void SetBranch(std::string name, std::vector<int>* pVecI);
-    void SetBranch(std::string name, std::vector<string>* pVecS);*/
     void OpenFile(std::string name);
     void CreateTree(std::string name);
     void Write();
@@ -61,12 +58,6 @@ class MCPHistoManager{
     vFV P;
     vFV Pos;
     vdbl kEnergy;
-    /*vector<double> Px;
-    vector<double> Py;
-    vector<double> Pz;
-    vector<double> Posx;
-    vector<double> Posy;
-    vector<double> Posz;*/
     vstr CreatorProcess;
     vFV P_e;
     vFV Pos_e;
