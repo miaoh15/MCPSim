@@ -268,11 +268,6 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
                 G4ThreeVector Mom(SecMom*sin(theta)*cos(phi), SecMom*sin(theta)*sin(phi), SecMom*cos(theta));
                 Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit());
 
-                G4ThreeVector _Mom = Mom;
-                //fHistoManager->FillAngle(_Mom.angle(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit()));
-                _Mom.rotateX(CLHEP::pi*parameters->m_hole_rotate/180);
-                fHistoManager->FillZ(_Mom.z());
-
                 G4LorentzVector Electron(Mom, InvEnergy);
                 DP_tmp = new G4DynamicParticle(electron, Electron);
                 TotalEnergy += SecEnergy;
@@ -289,11 +284,6 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
                 G4ThreeVector Mom(SecMom*sin(theta)*cos(phi), SecMom*sin(theta)*sin(phi), SecMom*cos(theta));
                 Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit());
 
-                G4ThreeVector _Mom = Mom;
-                //fHistoManager->FillAngle(_Mom.angle(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit()));
-                _Mom.rotateX(CLHEP::pi*parameters->m_hole_rotate/180);
-                fHistoManager->FillZ(_Mom.z());
-
                 G4LorentzVector Electron(Mom, InvEnergy);
                 DP_tmp = new G4DynamicParticle(electron, Electron);
                 TotalEnergy += SecEnergy;
@@ -309,11 +299,6 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
                 G4double phi = random->Uniform(0., 2*pi);
                 G4ThreeVector Mom(SecMom*sin(theta)*cos(phi), SecMom*sin(theta)*sin(phi), SecMom*cos(theta));
                 Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit());
-
-                G4ThreeVector _Mom = Mom;
-                //fHistoManager->FillAngle(_Mom.angle(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit()));
-                _Mom.rotateX(CLHEP::pi*parameters->m_hole_rotate/180);
-                fHistoManager->FillZ(_Mom.z());
 
                 G4LorentzVector Electron(Mom, InvEnergy);
                 DP_tmp = new G4DynamicParticle(electron, Electron);

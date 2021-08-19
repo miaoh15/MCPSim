@@ -1,4 +1,5 @@
 #include "MCPHistoManager.hh"
+#include "MCPParameters.hh"
 
 #include "globals.hh"
 #include "G4UnitsTable.hh"
@@ -17,6 +18,8 @@ MCPHistoManager* MCPHistoManager::fHistoManager = 0;
 MCPHistoManager::MCPHistoManager()
  {
    fHistoManager = this;
+
+   parameters = new MCPParameters();
  }
 
 MCPHistoManager::~MCPHistoManager()
@@ -53,7 +56,8 @@ void MCPHistoManager::ClearVector(){
   theta_out.clear();
   P_Uz.clear();
   Pos_Uz.clear();
-  z.clear();
+  P_e_Uz.clear();
+  Pos_e_Uz.clear();
 }
 
 void MCPHistoManager::SetBranch(){
@@ -74,7 +78,8 @@ void MCPHistoManager::SetBranch(){
     fHistoManager->SetBranch("Theta_out", theta_out);
     fHistoManager->SetBranch("P_Uz", P_Uz);
     fHistoManager->SetBranch("Pos_Uz", Pos_Uz);
-    fHistoManager->SetBranch("Z", z);
+    fHistoManager->SetBranch("P_e_Uz", P_e_Uz);
+    fHistoManager->SetBranch("Pos_e_Uz", Pos_e_Uz);
 }
 
 void MCPHistoManager::Write(){
@@ -87,7 +92,7 @@ void MCPHistoManager::Close(){
 
 void MCPHistoManager::SetValuePre(const G4Track* track){
 
-  if(track->GetTrackID() == 1) return;
+  //if(track->GetTrackID() == 1) return;
 
   TrackID.push_back(track->GetTrackID());
   ParentID.push_back(track->GetParentID());
@@ -108,14 +113,24 @@ void MCPHistoManager::SetValuePre(const G4Track* track){
   FV momentum4 = FV(momentum.getX(), momentum.getY(), momentum.getZ(), E);
   P.push_back(momentum4);
 
+  G4ThreeVector momentum_Uz = momentum;
+  momentum_Uz.rotateX(CLHEP::pi*parameters->m_hole_rotate/180);
+  FV momentum4_Uz = FV(momentum_Uz.getX(), momentum_Uz.getY(), momentum_Uz.getZ(), E);
+  P_Uz.push_back(momentum4_Uz);
+
   const G4ThreeVector position = track->GetVertexPosition();
-  FV position3 = FV(position.getX(), position.getY(), position.getZ(), track->GetGlobalTime());
+  FV position3 = FV(position.getX(), position.getY(), position.getZ(), track->GetGlobalTime()/ns);
   Pos.push_back(position3);
+
+  G4ThreeVector position_Uz = position;
+  position_Uz.rotateX(CLHEP::pi*parameters->m_hole_rotate/180);
+  FV position3_Uz = FV(position_Uz.getX(), position_Uz.getY(), position_Uz.getZ(), track->GetGlobalTime()/ns);
+  Pos_Uz.push_back(position3_Uz);
 }
 
 void MCPHistoManager::SetValuePost(const G4Track* track){
 
-  if(track->GetTrackID() == 1) return;
+  //if(track->GetTrackID() == 1) return;
 
   const G4ThreeVector momentum = track->GetMomentum();
 
@@ -127,9 +142,19 @@ void MCPHistoManager::SetValuePost(const G4Track* track){
   FV momentum4 = FV(momentum.getX()/eV, momentum.getY()/eV, momentum.getZ()/eV, E);
   P_e.push_back(momentum4);
 
-  const G4ThreeVector position = track->GetVertexPosition();
-  FV position3 = FV(position.getX(), position.getY(), position.getZ(), track->GetGlobalTime());
+  G4ThreeVector momentum_Uz = momentum;
+  momentum_Uz.rotateX(CLHEP::pi*parameters->m_hole_rotate/180);
+  FV momentum4_Uz = FV(momentum_Uz.getX()/eV, momentum_Uz.getY()/eV, momentum_Uz.getZ()/eV, E);
+  P_e_Uz.push_back(momentum4_Uz);
+
+  const G4ThreeVector position = track->GetPosition();
+  FV position3 = FV(position.getX(), position.getY(), position.getZ(), track->GetGlobalTime()/ns);
   Pos_e.push_back(position3);
+
+  G4ThreeVector position_Uz = position;
+  position_Uz.rotateX(CLHEP::pi*parameters->m_hole_rotate/180);
+  FV position3_Uz = FV(position_Uz.getX(), position_Uz.getY(), position_Uz.getZ(), track->GetGlobalTime()/ns);
+  Pos_e_Uz.push_back(position3_Uz);
 }
 
 void MCPHistoManager::FillSEY(G4double _ERSEY, G4double _RDSEY, G4double _TSSEY){
@@ -142,8 +167,8 @@ void MCPHistoManager::FillAngle(G4double _angle){
   theta_out.push_back(_angle);
 }
 
-void MCPHistoManager::FillZ(G4double _z){
-  z.push_back(_z);
+void MCPHistoManager::FillAngleIn(G4double _angle){
+  theta_in.push_back(_angle);
 }
 
 MCPHistoManager* MCPHistoManager::GetHistoManager(){

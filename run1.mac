@@ -25,4 +25,4 @@
 #/gun/energy 210 MeV
 #/tracking/verbose 2
 #
-/run/beamOn 10
+/run/beamOn 100000

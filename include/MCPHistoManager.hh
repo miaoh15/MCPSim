@@ -17,6 +17,7 @@ using namespace std;
 class TFile;
 class TTree;
 class TVector3;
+class MCPParameters;
 
 class MCPHistoManager{
     public:
@@ -43,7 +44,7 @@ class MCPHistoManager{
     void FillSEY(G4double _ERSEY, G4double _RDSEY, G4double _TSSEY);
 
     void FillAngle(G4double _angle);
-    void FillZ(G4double _z);
+    void FillAngleIn(G4double _angle);
 
   private:
 
@@ -52,8 +53,10 @@ class MCPHistoManager{
     TFile* fTestRooFile;
     TTree*   fTestTree;
 
+    MCPParameters* parameters;
+
     vint TrackID;
-    vdbl ParentID;
+    vint ParentID;
     vint Pdg;
     vFV P;
     vFV Pos;
@@ -69,7 +72,8 @@ class MCPHistoManager{
     vdbl theta_in;
     vFV P_Uz;
     vFV Pos_Uz;
-    vdbl z;
+    vFV P_e_Uz;
+    vFV Pos_e_Uz;
 
 };
 

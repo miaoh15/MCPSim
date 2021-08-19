@@ -25,6 +25,7 @@ class MCPTrackingAction : public G4UserTrackingAction {
     private:
         MCPRunAction* fRunAction;
         MCPProcessManager* fProcessManager;
+        MCPHistoManager* fHistoManager;
 
         MCPSecEleYield* fSecEleYield;
         const MCPDetectorConstruction* fDetConstruction;

@@ -41,6 +41,7 @@ MCPDetectorConstruction::MCPDetectorConstruction()
   parameters = new MCPParameters;
   AxisDirection = G4ThreeVector(0.,0.,parameters->m_MCP_thickness);
   AxisDirection.rotateX(-CLHEP::pi*parameters->m_hole_rotate/180);
+  cout<<"AxisDirection: "<<AxisDirection.y()<<","<<AxisDirection.z()<<endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -14,6 +14,7 @@ MCPTrackingAction::MCPTrackingAction(MCPRunAction* runAction)
 : fRunAction(runAction)
 {
     fProcessManager = MCPProcessManager::GetProcessManager();
+    fHistoManager = MCPHistoManager::GetHistoManager();
 
     fSecEleYield = new MCPSecEleYield();
 
@@ -29,7 +30,12 @@ void MCPTrackingAction::PreUserTrackingAction(const G4Track* track){
 
     cout<<"*****************Track*********************"<<endl;
 
+    //if (track->GetTrackID() == 1) return;
+
     fProcessManager->PreUserTrackingAction(track);
+
+    G4ThreeVector x0 = track->GetVertexPosition();
+    fHistoManager->FillAngle(track->GetVertexMomentumDirection().angle(GetNormalDirection(x0)));
 
     if(track->GetCreatorProcess() != NULL) {
         cout<<"Process: "<<track->GetCreatorProcess()->GetProcessName()<<endl;
@@ -39,7 +45,13 @@ void MCPTrackingAction::PreUserTrackingAction(const G4Track* track){
 }
 
 void MCPTrackingAction::PostUserTrackingAction(const G4Track* track){
+
+    //if(track->GetTrackID() == 1) return;
+    
     fProcessManager->PostUserTrackingAction(track);
+
+    G4ThreeVector x0 = track->GetPosition();
+    fHistoManager->FillAngleIn(track->GetMomentum().angle(GetNormalDirection(x0)));
 
     if(track->GetTrackID()!=1){
 
