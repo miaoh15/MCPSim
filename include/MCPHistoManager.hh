@@ -2,8 +2,9 @@
 #define MCPHistoManager_h 1
 
 #include "globals.hh"
-#include "G4Track.hh"
 #include "G4VProcess.hh"
+#include "G4Track.hh"
+#include "G4DynamicParticle.hh"
 
 #include "Custom.hh"
 
@@ -46,6 +47,11 @@ class MCPHistoManager{
     void FillAngle(G4double _angle);
     void FillAngleIn(G4double _angle);
 
+    // Protect memory
+/*    void FillSec(G4Track* track);
+    void FillDP(G4DynamicParticle* DP);
+    void ReleaseMem();*/
+
   private:
 
     static MCPHistoManager* fHistoManager;
@@ -74,6 +80,9 @@ class MCPHistoManager{
     vFV Pos_Uz;
     vFV P_e_Uz;
     vFV Pos_e_Uz;
+
+/*    std::vector<G4Track*> SecondaryStore;
+    std::vector<G4DynamicParticle*> DPStore;*/
 
 };
 

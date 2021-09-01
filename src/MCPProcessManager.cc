@@ -22,6 +22,7 @@ void MCPProcessManager::EndOfRunAction(){
 }
 
 void MCPProcessManager::BeginOfEventAction(){
+    //fHistoManager->ReleaseMem();
     fHistoManager->ClearVector();
 }
 

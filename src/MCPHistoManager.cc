@@ -58,6 +58,8 @@ void MCPHistoManager::ClearVector(){
   Pos_Uz.clear();
   P_e_Uz.clear();
   Pos_e_Uz.clear();
+//  SecondaryStore.clear();
+//  DPStore.clear();
 }
 
 void MCPHistoManager::SetBranch(){
@@ -170,6 +172,24 @@ void MCPHistoManager::FillAngle(G4double _angle){
 void MCPHistoManager::FillAngleIn(G4double _angle){
   theta_in.push_back(_angle);
 }
+
+/*void MCPHistoManager::FillSec(G4Track* track){
+  SecondaryStore.push_back(track);
+}
+
+void MCPHistoManager::FillDP(G4DynamicParticle* DP){
+  DPStore.push_back(DP);
+}
+
+void MCPHistoManager::ReleaseMem(){
+  for(int i=0; i<SecondaryStore.size(); i++){
+    delete SecondaryStore.at(i);
+  }
+
+  for(int i=0; i<DPStore.size(); i++){
+    delete DPStore.at(i);
+  }
+}*/
 
 MCPHistoManager* MCPHistoManager::GetHistoManager(){
   if(!fHistoManager){
