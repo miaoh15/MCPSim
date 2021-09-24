@@ -5,6 +5,7 @@
 #define MCPSteppingAction_h 1
 
 #include "MCPParameters.hh"
+#include "MCPProcessManager.hh"
 
 #include "G4UserSteppingAction.hh"
 #include "globals.hh"
@@ -21,17 +22,14 @@ class MCPHistoManager;
 class MCPSteppingAction : public G4UserSteppingAction
 {
   public:
-    MCPSteppingAction(MCPEventAction* eventAction);
+    MCPSteppingAction();
     virtual ~MCPSteppingAction();
 
     // method from the base class
     virtual void UserSteppingAction(const G4Step*);
 
   private:
-    MCPEventAction*  fEventAction;
-    MCPHistoManager* fHistoManager;
-
-    MCPParameters* parameters;
+    MCPProcessManager* fProcessManager;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

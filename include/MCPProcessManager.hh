@@ -2,6 +2,7 @@
 #define MCPProcessManager_h 1
 
 #include "MCPHistoManager.hh"
+#include "MCPParameters.hh"
 
 #include "globals.hh"
 
@@ -17,17 +18,19 @@ class MCPProcessManager{
     ~MCPProcessManager();
 
     static MCPProcessManager* GetProcessManager();
-    void BeginOfRunAction();
+    void BeginOfRunAction(const G4Run* aRun);
     void EndOfRunAction();
     void PreUserTrackingAction(const G4Track* track);
     void PostUserTrackingAction(const G4Track* track);
     void BeginOfEventAction();
     void EndOfEventAction();
+    void UserSteppingAction(const G4Step* );
 
     void FillSEY(G4double ERSEY, G4double RDSEY, G4double TSSEY);
 
     private:
     MCPHistoManager* fHistoManager;
+    MCPParameters* parameters;
     static MCPProcessManager* fProcessManager;
 };
 

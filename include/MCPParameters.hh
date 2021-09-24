@@ -68,6 +68,11 @@ class MCPParameters
     // Verbose level
     G4int Verbose;
 
+    // Yield file
+    G4String ERYield;
+    G4String RDYield;
+    G4String TSYield;
+
     private:
 
     static MCPParameters* fParameters;

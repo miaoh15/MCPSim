@@ -4,6 +4,7 @@
 #include "globals.hh"
 #include "G4Material.hh"
 #include "G4ParticleDefinition.hh"
+#include "MCPParameters.hh"
 
 using namespace std;
 
@@ -29,6 +30,8 @@ class MCPSecEleYield
 
     vector<G4double> m_TSEnergy;
     vector<G4double> m_TSYield;
+
+    MCPParameters* parameters;
 };
 
 #endif

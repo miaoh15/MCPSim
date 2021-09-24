@@ -58,10 +58,15 @@ MCPParameters::MCPParameters()
     m_c = 1.;
 
     // Simulation Settings
-    m_MaxTracks = 1e7;
+    m_MaxTracks = 5000;
 
     // Verbose level
     Verbose = 0; // 0-No 1-Run 2-Event 3-Track 4-Step
+
+    // Yield file
+    ERYield = "/home/miaomiao/work/MCP_Simulation/data/SEY/Elastic.txt";
+    RDYield = "/home/miaomiao/work/MCP_Simulation/data/SEY/Rediff.txt";
+    TSYield = "/home/miaomiao/work/MCP_Simulation/data/SEY/True.txt";
 }
 
 MCPParameters::~MCPParameters(){

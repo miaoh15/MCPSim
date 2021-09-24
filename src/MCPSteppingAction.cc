@@ -19,11 +19,10 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-MCPSteppingAction::MCPSteppingAction(MCPEventAction* eventAction)
-: G4UserSteppingAction(),
-  fEventAction(eventAction)
+MCPSteppingAction::MCPSteppingAction()
+: G4UserSteppingAction()
 {
-  parameters = MCPParameters::GetParameters();
+  fProcessManager = MCPProcessManager::GetProcessManager();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -35,21 +34,7 @@ MCPSteppingAction::~MCPSteppingAction()
 
 void MCPSteppingAction::UserSteppingAction(const G4Step* step)
 {
-    /*const MCPDetectorConstruction* detectorConstruction
-      = static_cast<const MCPDetectorConstruction*>
-        (G4RunManager::GetRunManager()->GetUserDetectorConstruction());*/
-
-  G4Track* track = step->GetTrack();
-
-  if(parameters->Verbose>=4){
-    cout<<"Step Length: "<<step->GetStepLength()<<endl;
-    //cout<<"Energy deposited: "<<step->GetTotalEnergyDeposit()/CLHEP::eV<<endl;
-    cout<<"Step Energy: "<<track->GetKineticEnergy()/eV<<endl;
-  }
-  
-  if(step->GetTrack()->GetTrackID() > parameters->m_MaxTracks){
-    track->SetTrackStatus(fStopAndKill);
-  }
+  fProcessManager->UserSteppingAction(step);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -5,10 +5,12 @@ using namespace std;
 
 MCPSecEleYield::MCPSecEleYield(/*G4ParticleDefinition* particle*/)
 {
+    parameters = MCPParameters::GetParameters();
+
     if(1/*particle->GetParticleName()=="e-"*/){
-        ifstream ER("/home/miaomiao/work/MCP_Simulation/data/SEY/Elastic.txt");
-        ifstream RD("/home/miaomiao/work/MCP_Simulation/data/SEY/Rediff.txt");
-        ifstream TS("/home/miaomiao/work/MCP_Simulation/data/SEY/True.txt");
+        ifstream ER(parameters->ERYield);
+        ifstream RD(parameters->RDYield);
+        ifstream TS(parameters->TSYield);
 
         G4double tmp;
 

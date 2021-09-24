@@ -11,9 +11,8 @@
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-MCPEventAction::MCPEventAction(MCPRunAction* runAction)
-: G4UserEventAction(),
-  fRunAction(runAction)
+MCPEventAction::MCPEventAction()
+: G4UserEventAction()
 {
     fProcessManager = MCPProcessManager::GetProcessManager();
 } 

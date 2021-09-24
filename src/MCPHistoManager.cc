@@ -1,5 +1,7 @@
 #include "MCPHistoManager.hh"
 #include "MCPParameters.hh"
+#include "MCPSecondaryElectron.hh"
+#include "MCPSecEleYield.hh"
 
 #include "globals.hh"
 #include "G4UnitsTable.hh"
@@ -18,6 +20,9 @@ MCPHistoManager* MCPHistoManager::fHistoManager = 0;
 MCPHistoManager::MCPHistoManager()
  {
    fHistoManager = this;
+
+   fSecEleYield = new MCPSecEleYield();
+   fSecondaryElectron = new MCPSecondaryElectron();
 
    parameters = MCPParameters::GetParameters();
  }
@@ -128,6 +133,9 @@ void MCPHistoManager::SetValuePre(const G4Track* track){
   position_Uz.rotateX(CLHEP::pi*parameters->m_hole_rotate/180);
   FV position3_Uz = FV(position_Uz.getX(), position_Uz.getY(), position_Uz.getZ(), track->GetGlobalTime()/ns);
   Pos_Uz.push_back(position3_Uz);
+
+  G4ThreeVector x0 = track->GetVertexPosition();
+  fHistoManager->FillAngle(track->GetVertexMomentumDirection().angle(fSecondaryElectron->GetNormalDirection(x0)));
 }
 
 void MCPHistoManager::SetValuePost(const G4Track* track){
@@ -157,6 +165,21 @@ void MCPHistoManager::SetValuePost(const G4Track* track){
   position_Uz.rotateX(CLHEP::pi*parameters->m_hole_rotate/180);
   FV position3_Uz = FV(position_Uz.getX(), position_Uz.getY(), position_Uz.getZ(), track->GetGlobalTime()/ns);
   Pos_e_Uz.push_back(position3_Uz);
+
+    G4ThreeVector x0 = track->GetPosition();
+    FillAngleIn(track->GetMomentum().angle(fSecondaryElectron->GetNormalDirection(x0)));
+
+    if(track->GetTrackID()!=1){
+        G4double theta = momentum.angle(-fSecondaryElectron->GetNormalDirection(position));
+
+        G4double energy = track->GetKineticEnergy();
+        G4double coefficient = exp(-parameters->m_LoverLambda*(1-cos(theta)));
+        G4double ERInitYield = coefficient*fSecEleYield->GetYieldER(energy);
+        G4double RDInitYield = coefficient*fSecEleYield->GetYieldRD(energy);
+        G4double TSInitYield = coefficient*fSecEleYield->GetYieldTS(energy);
+
+        FillSEY(ERInitYield, RDInitYield, TSInitYield);
+    }
 }
 
 void MCPHistoManager::FillSEY(G4double _ERSEY, G4double _RDSEY, G4double _TSSEY){
