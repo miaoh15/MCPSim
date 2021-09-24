@@ -5,9 +5,7 @@
 #define MCPParameters_h 1
 
 #include "globals.hh"
-#include "G4SystemOfUnits.hh"
 
-using namespace CLHEP;
 using namespace std;
 
 class MCPParameters
@@ -17,54 +15,62 @@ class MCPParameters
     MCPParameters();
     ~MCPParameters();
 
+    static MCPParameters* GetParameters();
+
     // Geometry
 
     /* Geometry */
-    const G4double m_MCP_thickness = 0.38*mm;
-    const G4double m_MCP_radius = 3e-2*mm;
-    const G4double m_hole_radius = 3e-3*mm;
-    const G4double m_hole_length = 1*mm;
-    const G4double m_hole_rotate = 6.; //Unit: degree
+    G4double m_MCP_thickness;
+    G4double m_MCP_radius;
+    G4double m_hole_radius;
+    G4double m_hole_length;
+    G4double m_hole_rotate; //Unit: degree
 
     /* World */
-    const G4double m_world_length = 1.*mm;
-    const G4double m_world_radius = 0.1*mm;
+    G4double m_world_length;
+    G4double m_world_radius;
 
     /* Electric Field */
-    const G4bool   m_ElectricField = true;
-    const G4double m_Strength = 500/0.38*(volt/mm);
+    G4bool   m_ElectricField;
+    G4double m_Strength;
 
     // Physics
-    const G4bool m_EMProcess = true;
-    const G4int m_EMOption = -1;
+    G4bool m_EMProcess;
+    G4int m_EMOption;
 
     // Particle Gun
-    const G4String m_particle = "e-";
-    const G4double m_energy = 100*eV;
-    const G4double m_positionZ = -m_MCP_thickness/2;
+    G4String m_particle;
+    G4double m_energy;
+    G4double m_positionZ;
 
     // Parameters for SEY
 
     /* General */
-    const G4double m_LoverLambda = 1.;
-    const G4double m_Ep = m_energy;
+    G4double m_LoverLambda;
+    G4double m_Ep;
 
     /* Elastic reflected electron */
-    const G4double m_ERSigma = 2.0;
+    G4double m_ERSigma;
 
     /* Rediffesed electron */
-    const G4double m_RDq = 0.5;
+    G4double m_RDq;
 
     /* True secondary electron */
-    G4double m_TSRho = 2.;
-    G4double m_TSKappa = 3.;
+    G4double m_TSRho;
+    G4double m_TSKappa;
 
     // Parameters for polar distribution
-    const G4double m_c = 1.;
+    G4double m_c;
 
     // Simulation Settings
-    const G4int m_MaxTracks = 5000;
+    G4int m_MaxTracks;
 
+    // Verbose level
+    G4int Verbose;
+
+    private:
+
+    static MCPParameters* fParameters;
 };
 
 #endif

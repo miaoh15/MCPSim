@@ -11,7 +11,6 @@
 #include "G4ParticleGun.hh"
 #include "G4ParticleTable.hh"
 #include "G4ParticleDefinition.hh"
-#include "G4SystemOfUnits.hh"
 #include "Randomize.hh"
 
 #include "TF1.h"
@@ -23,7 +22,7 @@ MCPPrimaryGeneratorAction::MCPPrimaryGeneratorAction()
 : G4VUserPrimaryGeneratorAction(),
   fParticleGun(0)
 {
-  parameters = new MCPParameters;
+  parameters = MCPParameters::GetParameters();
 
   G4int n_particle = 1;
   fParticleGun  = new G4ParticleGun(n_particle);

@@ -50,13 +50,14 @@ MCPRunAction::~MCPRunAction()
 
 void MCPRunAction::BeginOfRunAction(const G4Run* aRun)
 { 
-G4cout << "### Run " << aRun->GetRunID() << " start." << G4endl;
+  G4cout << "### Run " << aRun->GetRunID() << " start." << G4endl;
 
-fProcessManager->BeginOfRunAction();
+  fProcessManager->BeginOfRunAction();
+  G4Random::setTheSeed(clock());
 
-G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-G4String fileName = "MCP_data";
-analysisManager->OpenFile(fileName);
+  G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
+  G4String fileName = "MCP_data";
+  analysisManager->OpenFile(fileName);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

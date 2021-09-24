@@ -19,7 +19,7 @@ MCPHistoManager::MCPHistoManager()
  {
    fHistoManager = this;
 
-   parameters = new MCPParameters();
+   parameters = MCPParameters::GetParameters();
  }
 
 MCPHistoManager::~MCPHistoManager()

@@ -5,7 +5,7 @@ using namespace std;
 
 MCPSecEleSpectrum::MCPSecEleSpectrum(/*G4ParticleDefinition* particle*/)
 {
-    parameters = new MCPParameters();
+    parameters = MCPParameters::GetParameters();
 
     ERSpectrum = new TF1("ERSpectrum", "TMath::Gaus(x, [0], [1])*(2/TMath::Erf([0]/(sqrt(2)*[1])))", 0, 10000);
     RDSpectrum = new TF1("RDSpectrum", "(([1]+1)*pow(x, [1]))/pow([0],[1]+1)", 0, 10000);

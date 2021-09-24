@@ -22,7 +22,7 @@
 
 MCPPhysicsList::MCPPhysicsList(G4int ver) : G4VModularPhysicsList(){
 
-    parameters = new MCPParameters();
+    parameters = MCPParameters::GetParameters();
 
    // default cut value  (1.0mm) 
    // defaultCutValue = 1.0*CLHEP::mm;

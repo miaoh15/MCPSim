@@ -21,14 +21,16 @@ MCPTrackingAction::MCPTrackingAction(MCPRunAction* runAction)
     const MCPDetectorConstruction* detectorConstruction = new MCPDetectorConstruction();
     fDetConstruction = detectorConstruction;
 
-    parameters = new MCPParameters();
+    parameters = MCPParameters::GetParameters();
 }
 
 MCPTrackingAction::~MCPTrackingAction(){}
 
 void MCPTrackingAction::PreUserTrackingAction(const G4Track* track){
 
-    cout<<"*****************Track*********************"<<endl;
+    if(parameters->Verbose>=3) cout<<"*****************Track*********************"<<endl;
+
+    if(track->GetTrackID()%100000 == 0) cout<<"The "<<track->GetTrackID()<<"th track."<<endl;
 
     //if (track->GetTrackID() == 1) return;
 
@@ -38,10 +40,12 @@ void MCPTrackingAction::PreUserTrackingAction(const G4Track* track){
     fHistoManager->FillAngle(track->GetVertexMomentumDirection().angle(GetNormalDirection(x0)));
 
     if(track->GetCreatorProcess() != NULL) {
-        cout<<"Process: "<<track->GetCreatorProcess()->GetProcessName()<<endl;
+        if(parameters->Verbose>=3) cout<<"Process: "<<track->GetCreatorProcess()->GetProcessName()<<endl;
     }
-    cout<<"TrackID: "<<track->GetTrackID()<<endl;
-    cout<<"Energy: "<<track->GetKineticEnergy()/eV<<endl;
+    if(parameters->Verbose>=3){
+        cout<<"TrackID: "<<track->GetTrackID()<<endl;
+        cout<<"Energy: "<<track->GetKineticEnergy()/eV<<endl;
+    }
 }
 
 void MCPTrackingAction::PostUserTrackingAction(const G4Track* track){
