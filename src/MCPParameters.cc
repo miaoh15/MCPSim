@@ -65,13 +65,14 @@ MCPParameters::MCPParameters()
     Verbose = 0; // 0-No 1-Run 2-Event 3-Track 4-Step
 
     char current_path[255];
-    if(!getcwd(current_path, 255)) cout<<"Fatal: Current path cannot access properly !";
+    if(!getcwd(current_path, 255)) cout<<"Fatal: Current path cannot access properly !"<<endl;
     string path = current_path;
+    path = path+"/";
 
     // Yield file
-    ERYield = path+"/data/SEY/Elastic.txt";
-    RDYield = path+"/data/SEY/Rediff.txt";
-    TSYield = path+"/data/SEY/True.txt";
+    ERYield = path+"data/SEY/Elastic.txt";
+    RDYield = path+"data/SEY/Rediff.txt";
+    TSYield = path+"data/SEY/True.txt";
 }
 
 MCPParameters::~MCPParameters(){

@@ -29,7 +29,7 @@ MCPSecEleYield::MCPSecEleYield(/*G4ParticleDefinition* particle*/)
                 ER >> tmp;
                 if(i%2 == 0) m_EREnergy.push_back(tmp);
                 else if(i%2 == 1) m_ERYield.push_back(tmp);
-                else cout<<"Error in read ER yield !!!";
+                else cout<<"Error in read ER yield !!!"<<endl;
                 i++;
             }
         }
@@ -40,7 +40,7 @@ MCPSecEleYield::MCPSecEleYield(/*G4ParticleDefinition* particle*/)
                 RD >> tmp;
                 if(i%2 == 0) m_RDEnergy.push_back(tmp);
                 else if(i%2 == 1) m_RDYield.push_back(tmp);
-                else cout<<"Error in read RD yield !!!";
+                else cout<<"Error in read RD yield !!!"<<endl;
                 i++;
             }
         }
@@ -51,7 +51,7 @@ MCPSecEleYield::MCPSecEleYield(/*G4ParticleDefinition* particle*/)
                 TS >> tmp;
                 if(i%2 == 0) m_TSEnergy.push_back(tmp);
                 else if(i%2 == 1) m_TSYield.push_back(tmp);
-                else cout<<"Error in read TS yield !!!";
+                else cout<<"Error in read TS yield !!!"<<endl;
                 i++;
             }
         }
