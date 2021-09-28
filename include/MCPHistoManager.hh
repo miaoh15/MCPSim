@@ -13,6 +13,9 @@
 
 using namespace std;
 
+class MCPSecEleYield;
+class MCPSecondaryElectron;
+
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 class TFile;
@@ -53,6 +56,9 @@ class MCPHistoManager{
     void ReleaseMem();*/
 
   private:
+
+    MCPSecEleYield* fSecEleYield;
+    MCPSecondaryElectron* fSecondaryElectron;
 
     static MCPHistoManager* fHistoManager;
 

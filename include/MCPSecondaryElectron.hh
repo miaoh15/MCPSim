@@ -63,7 +63,7 @@ class MCPSecondaryElectron : public G4VDiscreteProcess
     G4String LastMaterial = "Galactic";
     G4String NowMaterial = "Galactic";
 
-    G4double error = 3e-8*mm;
+    G4double error = 3e-8*CLHEP::mm;
     G4double Distance;
 
     TF1* PolarDis;

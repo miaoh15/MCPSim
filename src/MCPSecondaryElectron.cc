@@ -3,6 +3,7 @@
 #include "MCPAnalysis.hh"
 
 #include "G4LorentzConvertor.hh"
+#include "G4SystemOfUnits.hh"
 
 #include "TLorentzVector.h"
 #include "TRandom.h"
@@ -21,15 +22,15 @@ MCPSecondaryElectron::MCPSecondaryElectron( const G4String& name, G4ProcessType 
     fSecEleSpectrum = new MCPSecEleSpectrum();
 
     random = new TRandom();
+    random->SetSeed(clock());
+
+    parameters = MCPParameters::GetParameters();    
 
     PolarDis = new TF1("PolarDistribution", "exp(-[0]*[1]/cos(x))", 0., pi/2.);
-    double c = parameters->m_c;
     PolarDis->SetParameters(1., 1.);
 
     const MCPDetectorConstruction* detectorConstruction = new MCPDetectorConstruction();
     fDetConstruction = detectorConstruction;
-
-    parameters = new MCPParameters();
 
     fHistoManager = MCPHistoManager::GetHistoManager();
 }
@@ -46,10 +47,10 @@ G4VParticleChange* MCPSecondaryElectron::PostStepDoIt(const G4Track& track, cons
         GetDatas(&step);
         PrepareSecondary(track);
 
-        for(int i=0; i<Secondary.size(); i++){
+        for(long unsigned int i=0; i<Secondary.size(); i++){
             fParticleChange.AddSecondary(Secondary.at(i));
             fParticleChange.ProposeTrackStatus(fStopAndKill);
-            cout<<"Secondary electron has been created !!!"<<endl;
+            if(parameters->Verbose >= 3) cout<<"Secondary electron has been created !!!"<<endl;
         }
     }
     else{
@@ -181,7 +182,7 @@ G4VParticleChange* MCPSecondaryElectron::PostStepDoIt(const G4Track& track, cons
 
 G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
 
-    cout<<"Step Status: "<<step.GetPostStepPoint()->GetStepStatus()<<endl;
+    if(parameters->Verbose >=4) cout<<"Step Status: "<<step.GetPostStepPoint()->GetStepStatus()<<endl;
     G4bool condition = false;
     G4Track* track = step.GetTrack();
     if(track->GetTrackID()!=1){
@@ -223,7 +224,7 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
                     else if(prob>=ERInitYield&&prob<(ERInitYield+RDInitYield)) gen = RD;
                     else gen = TS;
 
-                    cout<<"coefficient: "<<coefficient<<endl;
+                    if(parameters->Verbose>=4) cout<<"coefficient: "<<coefficient<<endl;
                     //cout<<"ERInitYield: "<<ERInitYield<<endl;
                     //cout<<"RDInitYield: "<<RDInitYield<<endl;
                     //cout<<"TSInitYield: "<<TSInitYield<<endl;
@@ -256,7 +257,7 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
     //}
     //else return false;
 
-    cout<<"NSecEle: "<<NSecEle<<endl;
+    if(parameters->Verbose>=4) cout<<"NSecEle: "<<NSecEle<<endl;
 
     return condition;
 }
@@ -275,15 +276,17 @@ G4double MCPSecondaryElectron::GetMeanFreePath(const G4Track& track, G4double, G
 
     NowMaterial = track.GetStep()->GetPostStepPoint()->GetPhysicalVolume()->GetLogicalVolume()->GetMaterial()->GetName();
 
-    cout<<"LastMaterial: "<<LastMaterial<<endl;
-    cout<<"NowMaterial: "<<NowMaterial<<endl;
+    if(parameters->Verbose>=4){
+        cout<<"LastMaterial: "<<LastMaterial<<endl;
+        cout<<"NowMaterial: "<<NowMaterial<<endl;
+    }
 
     if(NowMaterial=="Emmision_Material"){
         if(LastMaterial=="Galactic") MeanFreePath = 0*mm;
-        /*else if(LastMaterial=="Emmision_Material"){
+        else if(LastMaterial=="Emmision_Material"){
             if(track.GetCreatorProcess()->GetProcessName()=="SecondaryElectron") MeanFreePath = 0*mm;
             else MeanFreePath = 1e20*mm;
-        }*/
+        }
         else MeanFreePath = 1e20*mm;
     }
     else MeanFreePath = 1e20*mm;
@@ -314,7 +317,7 @@ G4double MCPSecondaryElectron::GetMeanFreePath(const G4Track& track, G4double, G
     }
     if(track.GetTrackID()!=1) MeanFreePath = 1e-10*mm;*/
 
-    std::cout<<"MeanFreePath: "<<MeanFreePath<<endl;
+    if(parameters->Verbose>=4) std::cout<<"MeanFreePath: "<<MeanFreePath<<endl;
 
     return MeanFreePath;
 }
@@ -324,7 +327,7 @@ void MCPSecondaryElectron::PrepareSecondary(const G4Track& track){
 /*    for(int i=0; i<Secondary.size(); i++){
         delete Secondary.at(i);
     }*/
-    for(int i=0; i<DP.size(); i++){
+    for(long unsigned int i=0; i<DP.size(); i++){
         Secondary_tmp = new G4Track(DP.at(i),track.GetGlobalTime(), track.GetPosition());
         Secondary.push_back(Secondary_tmp);
         //fHistoManager->FillSec(Secondary_tmp);
@@ -344,7 +347,7 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
     //while(TotalEnergy>energy){
         DP.clear();
         TotalEnergy = 0.;
-        cout<<"type: "<<type<<endl;
+        if(parameters->Verbose>=4) cout<<"type: "<<type<<endl;
         if(type == ER){
             for(int i=0; i<NSecEle; i++){
                 G4double SecEnergy = fSecEleSpectrum->GetSecEnergyER(energy);

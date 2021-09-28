@@ -5,10 +5,12 @@ using namespace std;
 
 MCPSecEleYield::MCPSecEleYield(/*G4ParticleDefinition* particle*/)
 {
+    parameters = MCPParameters::GetParameters();
+
     if(1/*particle->GetParticleName()=="e-"*/){
-        ifstream ER("../data/SEY/Elastic.txt");
-        ifstream RD("../data/SEY/Rediff.txt");
-        ifstream TS("../data/SEY/True.txt");
+        ifstream ER(parameters->ERYield);
+        ifstream RD(parameters->RDYield);
+        ifstream TS(parameters->TSYield);
 
         G4double tmp;
 
@@ -67,7 +69,7 @@ G4double MCPSecEleYield::GetYieldER(G4double ini_energy){
     G4double upper_limit = 0., lower_limit = 0., upper_yield = 0., lower_yield = 0.;
     G4double yield = 0.;
 
-    for(int i=0; i<m_EREnergy.size(); i++){
+    for(long unsigned int i=0; i<m_EREnergy.size(); i++){
         lower_limit = m_EREnergy.at(i);
         upper_limit = m_EREnergy.at(i+1);
         if(!(lower_limit<energy && upper_limit>energy)) continue;
@@ -94,7 +96,7 @@ G4double MCPSecEleYield::GetYieldRD(G4double ini_energy){
     G4double upper_limit = 0., lower_limit = 0., upper_yield = 0., lower_yield = 0.;
     G4double yield = 0.;
 
-    for(int i=0; i<m_RDEnergy.size(); i++){
+    for(long unsigned int i=0; i<m_RDEnergy.size(); i++){
         lower_limit = m_RDEnergy.at(i);
         upper_limit = m_RDEnergy.at(i+1);
         if(!(lower_limit<energy && upper_limit>energy)) continue;
@@ -121,7 +123,7 @@ G4double MCPSecEleYield::GetYieldTS(G4double ini_energy){
     G4double upper_limit = 0., lower_limit = 0., upper_yield = 0., lower_yield = 0.;
     G4double yield = 0.;
 
-    for(int i=0; i<m_TSEnergy.size(); i++){
+    for(long unsigned int i=0; i<m_TSEnergy.size(); i++){
         lower_limit = m_TSEnergy.at(i);
         upper_limit = m_TSEnergy.at(i+1);
         if(!(lower_limit<energy && upper_limit>energy)) continue;

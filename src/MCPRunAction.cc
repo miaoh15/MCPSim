@@ -24,18 +24,6 @@ using namespace std;
 MCPRunAction::MCPRunAction()
 : G4UserRunAction()
   {
-    G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-
-    analysisManager->CreateNtuple("MCP","event");
-    analysisManager->CreateNtupleDColumn("Px");
-    analysisManager->CreateNtupleDColumn("Py");
-    analysisManager->CreateNtupleDColumn("Pz");
-    analysisManager->CreateNtupleDColumn("Posx");
-    analysisManager->CreateNtupleDColumn("Posy");
-    analysisManager->CreateNtupleDColumn("Posz");
-    analysisManager->CreateNtupleDColumn("P");
-    analysisManager->FinishNtuple();
-
     fProcessManager = MCPProcessManager::GetProcessManager();
   }
 
@@ -43,31 +31,19 @@ MCPRunAction::MCPRunAction()
 
 MCPRunAction::~MCPRunAction()
 {
-  delete G4AnalysisManager::Instance();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void MCPRunAction::BeginOfRunAction(const G4Run* aRun)
 { 
-G4cout << "### Run " << aRun->GetRunID() << " start." << G4endl;
-
-fProcessManager->BeginOfRunAction();
-
-G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-G4String fileName = "MCP_data";
-analysisManager->OpenFile(fileName);
+  fProcessManager->BeginOfRunAction(aRun);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 void MCPRunAction::EndOfRunAction(const G4Run*)
 {
-
-  G4AnalysisManager* analysisManager = G4AnalysisManager::Instance();
-  analysisManager->Write();
-  analysisManager->CloseFile();
-
   fProcessManager->EndOfRunAction();
 }
 

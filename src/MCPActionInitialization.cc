@@ -8,6 +8,7 @@
 #include "MCPSteppingAction.hh"
 #include "MCPHistoManager.hh"
 #include "MCPTrackingAction.hh"
+#include "MCPStackingAction.hh"
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
@@ -33,16 +34,16 @@ void MCPActionInitialization::BuildForMaster() const
 void MCPActionInitialization::Build() const
 { 
   SetUserAction(new MCPPrimaryGeneratorAction);
-
-  MCPRunAction* runAction = new MCPRunAction();
-  SetUserAction(runAction);
   
-  MCPEventAction* eventAction = new MCPEventAction(runAction);
-  SetUserAction(eventAction);
+  SetUserAction(new MCPRunAction());
   
-  SetUserAction(new MCPSteppingAction(eventAction));
+  SetUserAction(new MCPEventAction());
+  
+  SetUserAction(new MCPSteppingAction());
 
-  SetUserAction(new MCPTrackingAction(runAction));
+  SetUserAction(new MCPTrackingAction());
+
+  SetUserAction(new MCPStackingAction());
 }  
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

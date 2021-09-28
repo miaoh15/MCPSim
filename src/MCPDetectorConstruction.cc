@@ -38,10 +38,10 @@ using namespace CLHEP;
 MCPDetectorConstruction::MCPDetectorConstruction()
 : G4VUserDetectorConstruction()
 { 
-  parameters = new MCPParameters;
+  parameters = MCPParameters::GetParameters();
   AxisDirection = G4ThreeVector(0.,0.,parameters->m_MCP_thickness);
   AxisDirection.rotateX(-CLHEP::pi*parameters->m_hole_rotate/180);
-  cout<<"AxisDirection: "<<AxisDirection.y()<<","<<AxisDirection.z()<<endl;
+  if(parameters->Verbose >= 1) cout<<"AxisDirection: "<<AxisDirection.y()<<","<<AxisDirection.z()<<endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

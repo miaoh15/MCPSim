@@ -18,15 +18,13 @@ class MCPRunAction;
 class MCPEventAction : public G4UserEventAction
 {
   public:
-    MCPEventAction(MCPRunAction* runAction);
+    MCPEventAction();
     virtual ~MCPEventAction();
 
     virtual void BeginOfEventAction(const G4Event* event);
     virtual void EndOfEventAction(const G4Event* event);
 
   private:
-    MCPRunAction* fRunAction;
-    MCPHistoManager* fHistoManager;
     MCPProcessManager* fProcessManager;
 };
 

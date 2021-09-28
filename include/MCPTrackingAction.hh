@@ -14,22 +14,14 @@
 class MCPTrackingAction : public G4UserTrackingAction {
 
     public:
-        MCPTrackingAction(MCPRunAction* runAction);
+        MCPTrackingAction();
         ~MCPTrackingAction();
 
         void PreUserTrackingAction(const G4Track*);
         void PostUserTrackingAction(const G4Track*);
-
-        G4ThreeVector GetNormalDirection(G4ThreeVector position);
     
     private:
-        MCPRunAction* fRunAction;
         MCPProcessManager* fProcessManager;
-        MCPHistoManager* fHistoManager;
-
-        MCPSecEleYield* fSecEleYield;
-        const MCPDetectorConstruction* fDetConstruction;
-        MCPParameters* parameters;
 };
 
 #endif
