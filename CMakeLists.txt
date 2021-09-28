@@ -59,6 +59,9 @@ set(MCP_SCRIPTS
   run1.mac
   run2.mac
   vis.mac
+  data/SEY/Elastic.txt
+  data/SEY/Rediff.txt
+  data/SEY/True.txt
   )
 
 foreach(_script ${MCP_SCRIPTS})
