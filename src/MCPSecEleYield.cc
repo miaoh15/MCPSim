@@ -6,9 +6,9 @@ using namespace std;
 MCPSecEleYield::MCPSecEleYield(/*G4ParticleDefinition* particle*/)
 {
     if(1/*particle->GetParticleName()=="e-"*/){
-        ifstream ER("/home/miaomiao/work/MCP_Simulation/data/SEY/Elastic.txt");
-        ifstream RD("/home/miaomiao/work/MCP_Simulation/data/SEY/Rediff.txt");
-        ifstream TS("/home/miaomiao/work/MCP_Simulation/data/SEY/True.txt");
+        ifstream ER("../data/SEY/Elastic.txt");
+        ifstream RD("../data/SEY/Rediff.txt");
+        ifstream TS("../data/SEY/True.txt");
 
         G4double tmp;
 
