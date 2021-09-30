@@ -16,10 +16,10 @@ class MCPParameters;
 
 /// Detector construction class to define materials and geometry.
 
-class MCPDetectorConstruction : public G4VUserDetectorConstruction
+class MCPDetectorConstruction: public G4VUserDetectorConstruction
 {
   public:
-    MCPDetectorConstruction();
+	MCPDetectorConstruction();
     virtual ~MCPDetectorConstruction();
 
     virtual G4VPhysicalVolume* Construct();
@@ -27,9 +27,10 @@ class MCPDetectorConstruction : public G4VUserDetectorConstruction
     G4ThreeVector AxisDirection;
   
   private:
-    MCPParameters* parameters;
-
-    G4LogicalVolume* holeLV;
+	G4bool fcheckOverlaps;
+	void DefineMaterials();
+	G4VPhysicalVolume * DefineVolumes();
+	G4LogicalVolume * detectorLV;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
