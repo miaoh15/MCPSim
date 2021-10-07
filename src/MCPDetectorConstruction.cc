@@ -90,31 +90,30 @@ G4VPhysicalVolume * MCPDetectorConstruction::DefineVolumes()
 	G4VPhysicalVolume* worldPV = 
 		new G4PVPlacement(0,                     //no rotation
 			              G4ThreeVector(),       //at (0,0,0)
-				          worldLV,            //its logical volume
+				          worldLV,				 //its logical volume
 					      "World",               //its name
 						  0,                     //its mother  volume
 					      false,                 //no boolean operation
 						  0,                     //copy number
-						  fcheckOverlaps);        //overlaps checking
+						  fcheckOverlaps);       //overlaps checking
 	//secondary electron emission sample
 	G4double R_sample = 3*cm;
 	G4double thinkness_sample = 1*cm;
 
 	G4VSolid* sampleS = new G4Tubs("sample", 0., R_sample, thinkness_sample/2, 0., 2*Pi);
-
 	G4LogicalVolume* sampleLV=                         
-	new G4LogicalVolume(sampleS,            //its solid
-						secondary_material,             //its material
-						"sample");         //its name
+	new G4LogicalVolume(sampleS,					//its solid
+						secondary_material,         //its material
+						"sample");					//its name
 			   
-	new G4PVPlacement(0,                       //no rotation
+	new G4PVPlacement(0,											//no rotation
 					G4ThreeVector(0,0,-thinkness_sample/2),         //at (0,0,0)
-					sampleLV,                //its logical volume
-					"sample",              //its name
-					worldLV,              //its mother  volume
-					false,                   //no boolean operation
-					0,                       //copy number
-					fcheckOverlaps);          //overlaps checking
+					sampleLV,										//its logical volume
+					"sample",										//its name
+					worldLV,										//its mother  volume
+					false,											//no boolean operation
+					0,												//copy number
+					fcheckOverlaps);								//overlaps checking
 	//platform detector
 	G4double r_inner = 2*cm;
 	G4double r_outer = 2.2*cm;
@@ -125,14 +124,14 @@ G4VPhysicalVolume * MCPDetectorConstruction::DefineVolumes()
 						vacuum,
 						"detector"
 						);
-	new G4PVPlacement(0,                       //no rotation
+	new G4PVPlacement(0,											//no rotation
 					G4ThreeVector(0,0,-thinkness_sample/2),         //at (0,0,0)
-					sampleLV,                //its logical volume
-					"sample",              //its name
-					worldLV,              //its mother  volume
-					false,                   //no boolean operation
-					0,                       //copy number
-					fcheckOverlaps);          //overlaps checking
+					sampleLV,							            //its logical volume
+					"sample",										//its name
+					worldLV,										//its mother  volume
+					false,											//no boolean operation
+					0,												//copy number
+					fcheckOverlaps);								//overlaps checking
 	//set vis attribute
 		
 	G4VisAttributes* sampleAttribute = new G4VisAttributes;
