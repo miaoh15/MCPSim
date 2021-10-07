@@ -9,7 +9,15 @@
 !_TAG_PROGRAM_NAME	Universal Ctags	/Derived from Exuberant Ctags/
 !_TAG_PROGRAM_URL	https://ctags.io/	/official site/
 !_TAG_PROGRAM_VERSION	5.9.0	/p5.9.20210905.0/
+Add	include/B4cCalorHit.hh	/^inline void B4cCalorHit::Add(G4double de, G4double dl) {$/;"	f	class:B4cCalorHit	typeref:typename:void
 AxisDirection	include/MCPDetectorConstruction.hh	/^    G4ThreeVector AxisDirection;$/;"	m	class:MCPDetectorConstruction	typeref:typename:G4ThreeVector
+B4cCalorHit	include/B4cCalorHit.hh	/^class B4cCalorHit : public G4VHit$/;"	c
+B4cCalorHit	src/B4cCalorHit.cc	/^B4cCalorHit::B4cCalorHit()$/;"	f	class:B4cCalorHit
+B4cCalorHit	src/B4cCalorHit.cc	/^B4cCalorHit::B4cCalorHit(const B4cCalorHit& right)$/;"	f	class:B4cCalorHit
+B4cCalorHitAllocator	src/B4cCalorHit.cc	/^G4ThreadLocal G4Allocator<B4cCalorHit>* B4cCalorHitAllocator = 0;$/;"	v	typeref:typename:G4ThreadLocal G4Allocator<B4cCalorHit> *
+B4cCalorHit_h	include/B4cCalorHit.hh	/^#define B4cCalorHit_h /;"	d
+B4cCalorHitsCollection	include/B4cCalorHit.hh	/^using B4cCalorHitsCollection = G4THitsCollection<B4cCalorHit>;$/;"	t	typeref:typename:G4THitsCollection<B4cCalorHit>
+B4cCalorimeterSD	src/B4cCalorimeterSD.cc	/^B4cCalorimeterSD::B4cCalorimeterSD($/;"	f	class:B4cCalorimeterSD
 BeginOfEventAction	src/MCPEventAction.cc	/^void MCPEventAction::BeginOfEventAction(const G4Event*)$/;"	f	class:MCPEventAction	typeref:typename:void
 BeginOfEventAction	src/MCPProcessManager.cc	/^void MCPProcessManager::BeginOfEventAction(){$/;"	f	class:MCPProcessManager	typeref:typename:void
 BeginOfRunAction	src/MCPProcessManager.cc	/^void MCPProcessManager::BeginOfRunAction(const G4Run* aRun){$/;"	f	class:MCPProcessManager	typeref:typename:void
@@ -20,23 +28,27 @@ CheckCondition	src/MCPSecondaryElectron.cc	/^G4bool MCPSecondaryElectron::CheckC
 ClassifyNewTrack	src/MCPStackingAction.cc	/^G4ClassificationOfNewTrack MCPStackingAction::ClassifyNewTrack(const G4Track * aTrack)$/;"	f	class:MCPStackingAction	typeref:typename:G4ClassificationOfNewTrack
 ClearVector	src/MCPHistoManager.cc	/^void MCPHistoManager::ClearVector(){$/;"	f	class:MCPHistoManager	typeref:typename:void
 Close	src/MCPHistoManager.cc	/^void MCPHistoManager::Close(){$/;"	f	class:MCPHistoManager	typeref:typename:void
-Construct	src/MCPDetectorConstruction.cc	/^G4VPhysicalVolume* MCPDetectorConstruction::Construct()$/;"	f	class:MCPDetectorConstruction	typeref:typename:G4VPhysicalVolume *
+Construct	src/MCPDetectorConstruction.cc	/^G4VPhysicalVolume * MCPDetectorConstruction::Construct()$/;"	f	class:MCPDetectorConstruction	typeref:typename:G4VPhysicalVolume *
 ConstructParticle	src/MCPEmProcess.cc	/^void MCPEmProcess::ConstructParticle()$/;"	f	class:MCPEmProcess	typeref:typename:void
 ConstructParticle	src/MCPPhysicsConstructor.cc	/^void MCPPhysicsConstructor::ConstructParticle(){$/;"	f	class:MCPPhysicsConstructor	typeref:typename:void
 ConstructProcess	src/MCPEmProcess.cc	/^void MCPEmProcess::ConstructProcess()$/;"	f	class:MCPEmProcess	typeref:typename:void
 ConstructProcess	src/MCPPhysicsConstructor.cc	/^void MCPPhysicsConstructor::ConstructProcess(){$/;"	f	class:MCPPhysicsConstructor	typeref:typename:void
-ConstructSDandField	src/MCPDetectorConstruction.cc	/^void MCPDetectorConstruction::ConstructSDandField(){$/;"	f	class:MCPDetectorConstruction	typeref:typename:void
+ConstructSDandField	src/MCPDetectorConstruction.cc	/^void MCPDetectorConstruction::ConstructSDandField()$/;"	f	class:MCPDetectorConstruction	typeref:typename:void
 CreateTree	src/MCPHistoManager.cc	/^void MCPHistoManager::CreateTree(string name){$/;"	f	class:MCPHistoManager	typeref:typename:void
 CreatorProcess	include/MCPHistoManager.hh	/^    vstr CreatorProcess;$/;"	m	class:MCPHistoManager	typeref:typename:vstr
 Custom_h	include/Custom.hh	/^#define Custom_h$/;"	d
 DP	include/MCPSecondaryElectron.hh	/^    vector<G4DynamicParticle*> DP;$/;"	m	class:MCPSecondaryElectron	typeref:typename:vector<G4DynamicParticle * >
 DP_tmp	include/MCPSecondaryElectron.hh	/^    G4DynamicParticle* DP_tmp;$/;"	m	class:MCPSecondaryElectron	typeref:typename:G4DynamicParticle *
+DefineMaterials	src/MCPDetectorConstruction.cc	/^void MCPDetectorConstruction::DefineMaterials()$/;"	f	class:MCPDetectorConstruction	typeref:typename:void
+DefineVolumes	src/MCPDetectorConstruction.cc	/^G4VPhysicalVolume * MCPDetectorConstruction::DefineVolumes()$/;"	f	class:MCPDetectorConstruction	typeref:typename:G4VPhysicalVolume *
 Distance	include/MCPSecondaryElectron.hh	/^    G4double Distance;$/;"	m	class:MCPSecondaryElectron	typeref:typename:G4double
+Draw	include/B4cCalorHit.hh	/^    virtual void Draw() {}$/;"	f	class:B4cCalorHit	typeref:typename:void
 ER	include/MCPSecondaryElectron.hh	/^    enum SecEleType {ER, RD, TS};$/;"	e	enum:MCPSecondaryElectron::SecEleType
 ERSEY	include/MCPHistoManager.hh	/^    vdbl ERSEY;$/;"	m	class:MCPHistoManager	typeref:typename:vdbl
 ERSEY	include/MCPSecondaryElectron.hh	/^    TF1* ERSEY;$/;"	m	class:MCPSecondaryElectron	typeref:typename:TF1 *
 ERSpectrum	include/MCPSecEleSpectrum.hh	/^    TF1* ERSpectrum;$/;"	m	class:MCPSecEleSpectrum	typeref:typename:TF1 *
 ERYield	include/MCPParameters.hh	/^    G4String ERYield;$/;"	m	class:MCPParameters	typeref:typename:G4String
+EndOfEvent	src/B4cCalorimeterSD.cc	/^void B4cCalorimeterSD::EndOfEvent(G4HCofThisEvent*)$/;"	f	class:B4cCalorimeterSD	typeref:typename:void
 EndOfEventAction	src/MCPEventAction.cc	/^void MCPEventAction::EndOfEventAction(const G4Event*)$/;"	f	class:MCPEventAction	typeref:typename:void
 EndOfEventAction	src/MCPProcessManager.cc	/^void MCPProcessManager::EndOfEventAction(){$/;"	f	class:MCPProcessManager	typeref:typename:void
 EndOfRunAction	src/MCPProcessManager.cc	/^void MCPProcessManager::EndOfRunAction(){$/;"	f	class:MCPProcessManager	typeref:typename:void
@@ -49,6 +61,7 @@ FillSEY	src/MCPHistoManager.cc	/^void MCPHistoManager::FillSEY(G4double _ERSEY, 
 FillSEY	src/MCPProcessManager.cc	/^void MCPProcessManager::FillSEY(G4double ERSEY, G4double RDSEY, G4double TSSEY){$/;"	f	class:MCPProcessManager	typeref:typename:void
 GeneratePrimaries	src/MCPPrimaryGeneratorAction.cc	/^void MCPPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)$/;"	f	class:MCPPrimaryGeneratorAction	typeref:typename:void
 GetDatas	src/MCPSecondaryElectron.cc	/^void MCPSecondaryElectron::GetDatas(const G4Step* step){$/;"	f	class:MCPSecondaryElectron	typeref:typename:void
+GetEdep	include/B4cCalorHit.hh	/^inline G4double B4cCalorHit::GetEdep() const { $/;"	f	class:B4cCalorHit	typeref:typename:G4double
 GetHistoManager	src/MCPHistoManager.cc	/^MCPHistoManager* MCPHistoManager::GetHistoManager(){$/;"	f	class:MCPHistoManager	typeref:typename:MCPHistoManager *
 GetMeanFreePath	src/MCPSecondaryElectron.cc	/^G4double MCPSecondaryElectron::GetMeanFreePath(const G4Track& track, G4double, G4ForceCondition*/;"	f	class:MCPSecondaryElectron	typeref:typename:G4double
 GetNormalDirection	src/MCPSecondaryElectron.cc	/^G4ThreeVector MCPSecondaryElectron::GetNormalDirection(G4ThreeVector x0){$/;"	f	class:MCPSecondaryElectron	typeref:typename:G4ThreeVector
@@ -59,17 +72,19 @@ GetSecEnergyER	src/MCPSecEleSpectrum.cc	/^G4double MCPSecEleSpectrum::GetSecEner
 GetSecEnergyRD	src/MCPSecEleSpectrum.cc	/^G4double MCPSecEleSpectrum::GetSecEnergyRD(G4double ini_energy){$/;"	f	class:MCPSecEleSpectrum	typeref:typename:G4double
 GetSecEnergyTS	src/MCPSecEleSpectrum.cc	/^G4double MCPSecEleSpectrum::GetSecEnergyTS(G4double ini_energy){$/;"	f	class:MCPSecEleSpectrum	typeref:typename:G4double
 GetTotalInitYield	src/MCPSecEleYield.cc	/^G4double MCPSecEleYield::GetTotalInitYield(G4double energy){$/;"	f	class:MCPSecEleYield	typeref:typename:G4double
+GetTrackLength	include/B4cCalorHit.hh	/^inline G4double B4cCalorHit::GetTrackLength() const { $/;"	f	class:B4cCalorHit	typeref:typename:G4double
 GetYieldER	src/MCPSecEleYield.cc	/^G4double MCPSecEleYield::GetYieldER(G4double ini_energy){$/;"	f	class:MCPSecEleYield	typeref:typename:G4double
 GetYieldRD	src/MCPSecEleYield.cc	/^G4double MCPSecEleYield::GetYieldRD(G4double ini_energy){$/;"	f	class:MCPSecEleYield	typeref:typename:G4double
 GetYieldTS	src/MCPSecEleYield.cc	/^G4double MCPSecEleYield::GetYieldTS(G4double ini_energy){$/;"	f	class:MCPSecEleYield	typeref:typename:G4double
 Hep3V	include/Custom.hh	/^typedef CLHEP::Hep3Vector Hep3V;$/;"	t	typeref:typename:CLHEP::Hep3Vector
 HepLV	include/Custom.hh	/^typedef CLHEP::HepLorentzVector HepLV;$/;"	t	typeref:typename:CLHEP::HepLorentzVector
+Initialize	src/B4cCalorimeterSD.cc	/^void B4cCalorimeterSD::Initialize(G4HCofThisEvent* hce)$/;"	f	class:B4cCalorimeterSD	typeref:typename:void
 LastMaterial	include/MCPSecondaryElectron.hh	/^    G4String LastMaterial = "Galactic";$/;"	m	class:MCPSecondaryElectron	typeref:typename:G4String
 MCPActionInitialization	include/MCPActionInitialization.hh	/^class MCPActionInitialization : public G4VUserActionInitialization$/;"	c
 MCPActionInitialization	src/MCPActionInitialization.cc	/^MCPActionInitialization::MCPActionInitialization()$/;"	f	class:MCPActionInitialization
 MCPActionInitialization_h	include/MCPActionInitialization.hh	/^#define MCPActionInitialization_h /;"	d
 MCPAnalysis_h	include/MCPAnalysis.hh	/^#define MCPAnalysis_h /;"	d
-MCPDetectorConstruction	include/MCPDetectorConstruction.hh	/^class MCPDetectorConstruction : public G4VUserDetectorConstruction$/;"	c
+MCPDetectorConstruction	include/MCPDetectorConstruction.hh	/^class MCPDetectorConstruction: public G4VUserDetectorConstruction$/;"	c
 MCPDetectorConstruction	src/MCPDetectorConstruction.cc	/^MCPDetectorConstruction::MCPDetectorConstruction()$/;"	f	class:MCPDetectorConstruction
 MCPDetectorConstruction_h	include/MCPDetectorConstruction.hh	/^#define MCPDetectorConstruction_h /;"	d
 MCPEmProcess	include/MCPEmProcess.hh	/^class MCPEmProcess : public G4VPhysicsConstructor$/;"	c
@@ -139,6 +154,8 @@ PostUserTrackingAction	src/MCPTrackingAction.cc	/^void MCPTrackingAction::PostUs
 PreUserTrackingAction	src/MCPProcessManager.cc	/^void MCPProcessManager::PreUserTrackingAction(const G4Track* track){$/;"	f	class:MCPProcessManager	typeref:typename:void
 PreUserTrackingAction	src/MCPTrackingAction.cc	/^void MCPTrackingAction::PreUserTrackingAction(const G4Track* track){$/;"	f	class:MCPTrackingAction	typeref:typename:void
 PrepareSecondary	src/MCPSecondaryElectron.cc	/^void MCPSecondaryElectron::PrepareSecondary(const G4Track& track){$/;"	f	class:MCPSecondaryElectron	typeref:typename:void
+Print	src/B4cCalorHit.cc	/^void B4cCalorHit::Print()$/;"	f	class:B4cCalorHit	typeref:typename:void
+ProcessHits	src/B4cCalorimeterSD.cc	/^G4bool B4cCalorimeterSD::ProcessHits(G4Step* step, $/;"	f	class:B4cCalorimeterSD	typeref:typename:G4bool
 RD	include/MCPSecondaryElectron.hh	/^    enum SecEleType {ER, RD, TS};$/;"	e	enum:MCPSecondaryElectron::SecEleType
 RDSEY	include/MCPHistoManager.hh	/^    vdbl RDSEY;$/;"	m	class:MCPHistoManager	typeref:typename:vdbl
 RDSEY	include/MCPSecondaryElectron.hh	/^    TF1* RDSEY;$/;"	m	class:MCPSecondaryElectron	typeref:typename:TF1 *
@@ -162,9 +179,11 @@ UserSteppingAction	src/MCPProcessManager.cc	/^void MCPProcessManager::UserSteppi
 UserSteppingAction	src/MCPSteppingAction.cc	/^void MCPSteppingAction::UserSteppingAction(const G4Step* step)$/;"	f	class:MCPSteppingAction	typeref:typename:void
 Verbose	include/MCPParameters.hh	/^    G4int Verbose;$/;"	m	class:MCPParameters	typeref:typename:G4int
 Write	src/MCPHistoManager.cc	/^void MCPHistoManager::Write(){$/;"	f	class:MCPHistoManager	typeref:typename:void
+detectorLV	include/MCPDetectorConstruction.hh	/^	G4LogicalVolume * detectorLV;$/;"	m	class:MCPDetectorConstruction	typeref:typename:G4LogicalVolume *
 electron	include/MCPSecondaryElectron.hh	/^    G4ParticleDefinition* electron;$/;"	m	class:MCPSecondaryElectron	typeref:typename:G4ParticleDefinition *
 error	include/MCPSecondaryElectron.hh	/^    G4double error = 3e-8*CLHEP::mm;$/;"	m	class:MCPSecondaryElectron	typeref:typename:G4double
 fDetConstruction	include/MCPSecondaryElectron.hh	/^    const MCPDetectorConstruction* fDetConstruction;$/;"	m	class:MCPSecondaryElectron	typeref:typename:const MCPDetectorConstruction *
+fEdep	include/B4cCalorHit.hh	/^    G4double fEdep;        \/\/\/< Energy deposit in the sensitive volume$/;"	m	class:B4cCalorHit	typeref:typename:G4double
 fHistoManager	include/MCPHistoManager.hh	/^    static MCPHistoManager* fHistoManager;$/;"	m	class:MCPHistoManager	typeref:typename:MCPHistoManager *
 fHistoManager	include/MCPProcessManager.hh	/^    MCPHistoManager* fHistoManager;$/;"	m	class:MCPProcessManager	typeref:typename:MCPHistoManager *
 fHistoManager	include/MCPRunAction.hh	/^    MCPHistoManager* fHistoManager;$/;"	m	class:MCPRunAction	typeref:typename:MCPHistoManager *
@@ -186,7 +205,8 @@ fSecEleYield	include/MCPSecondaryElectron.hh	/^    MCPSecEleYield* fSecEleYield;
 fSecondaryElectron	include/MCPHistoManager.hh	/^    MCPSecondaryElectron* fSecondaryElectron;$/;"	m	class:MCPHistoManager	typeref:typename:MCPSecondaryElectron *
 fTestRooFile	include/MCPHistoManager.hh	/^    TFile* fTestRooFile;$/;"	m	class:MCPHistoManager	typeref:typename:TFile *
 fTestTree	include/MCPHistoManager.hh	/^    TTree*   fTestTree;$/;"	m	class:MCPHistoManager	typeref:typename:TTree *
-holeLV	include/MCPDetectorConstruction.hh	/^    G4LogicalVolume* holeLV;$/;"	m	class:MCPDetectorConstruction	typeref:typename:G4LogicalVolume *
+fTrackLength	include/B4cCalorHit.hh	/^    G4double fTrackLength; \/\/\/< Track length in the  sensitive volume$/;"	m	class:B4cCalorHit	typeref:typename:G4double
+fcheckOverlaps	include/MCPDetectorConstruction.hh	/^	G4bool fcheckOverlaps;$/;"	m	class:MCPDetectorConstruction	typeref:typename:G4bool
 kEnergy	include/MCPHistoManager.hh	/^    vdbl kEnergy;$/;"	m	class:MCPHistoManager	typeref:typename:vdbl
 kEnergy_e	include/MCPHistoManager.hh	/^    vdbl kEnergy_e;$/;"	m	class:MCPHistoManager	typeref:typename:vdbl
 m_EMOption	include/MCPParameters.hh	/^    G4int m_EMOption;$/;"	m	class:MCPParameters	typeref:typename:G4int
@@ -227,8 +247,11 @@ m_positionZ	include/MCPParameters.hh	/^    G4double m_positionZ;$/;"	m	class:MCP
 m_world_length	include/MCPParameters.hh	/^    G4double m_world_length;$/;"	m	class:MCPParameters	typeref:typename:G4double
 m_world_radius	include/MCPParameters.hh	/^    G4double m_world_radius;$/;"	m	class:MCPParameters	typeref:typename:G4double
 nint	include/Custom.hh	/^typedef unsigned int nint;$/;"	t	typeref:typename:unsigned int
+operator =	src/B4cCalorHit.cc	/^const B4cCalorHit& B4cCalorHit::operator=(const B4cCalorHit& right)$/;"	f	class:B4cCalorHit	typeref:typename:const B4cCalorHit &
+operator ==	src/B4cCalorHit.cc	/^G4bool B4cCalorHit::operator==(const B4cCalorHit& right) const$/;"	f	class:B4cCalorHit	typeref:typename:G4bool
+operator delete	include/B4cCalorHit.hh	/^inline void B4cCalorHit::operator delete(void *hit)$/;"	f	class:B4cCalorHit	typeref:typename:void
+operator new	include/B4cCalorHit.hh	/^inline void* B4cCalorHit::operator new(size_t)$/;"	f	class:B4cCalorHit	typeref:typename:void *
 p_name	include/MCPSecondaryElectron.hh	/^    G4String p_name;$/;"	m	class:MCPSecondaryElectron	typeref:typename:G4String
-parameters	include/MCPDetectorConstruction.hh	/^    MCPParameters* parameters;$/;"	m	class:MCPDetectorConstruction	typeref:typename:MCPParameters *
 parameters	include/MCPHistoManager.hh	/^    MCPParameters* parameters;$/;"	m	class:MCPHistoManager	typeref:typename:MCPParameters *
 parameters	include/MCPPhysicsList.hh	/^    MCPParameters* parameters;$/;"	m	class:MCPPhysicsList	typeref:typename:MCPParameters *
 parameters	include/MCPPrimaryGeneratorAction.hh	/^    MCPParameters* parameters;$/;"	m	class:MCPPrimaryGeneratorAction	typeref:typename:MCPParameters *
@@ -258,6 +281,8 @@ vstr	include/Custom.hh	/^typedef std::vector<std::string> vstr;$/;"	t	typeref:ty
 vvbool	include/Custom.hh	/^typedef std::vector<vbool> vvbool;$/;"	t	typeref:typename:std::vector<vbool>
 vvdbl	include/Custom.hh	/^typedef std::vector<vdbl> vvdbl;$/;"	t	typeref:typename:std::vector<vdbl>
 vvint	include/Custom.hh	/^typedef std::vector<vint> vvint;$/;"	t	typeref:typename:std::vector<vint>
+~B4cCalorHit	src/B4cCalorHit.cc	/^B4cCalorHit::~B4cCalorHit() {}$/;"	f	class:B4cCalorHit
+~B4cCalorimeterSD	src/B4cCalorimeterSD.cc	/^B4cCalorimeterSD::~B4cCalorimeterSD() $/;"	f	class:B4cCalorimeterSD
 ~MCPActionInitialization	src/MCPActionInitialization.cc	/^MCPActionInitialization::~MCPActionInitialization()$/;"	f	class:MCPActionInitialization
 ~MCPDetectorConstruction	src/MCPDetectorConstruction.cc	/^MCPDetectorConstruction::~MCPDetectorConstruction()$/;"	f	class:MCPDetectorConstruction
 ~MCPEmProcess	src/MCPEmProcess.cc	/^MCPEmProcess::~MCPEmProcess()$/;"	f	class:MCPEmProcess
