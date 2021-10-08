@@ -27,6 +27,7 @@ class MCPDetectorConstruction: public G4VUserDetectorConstruction
     G4ThreeVector AxisDirection;
   
   private:
+	MCPParameters* parameters;
 	G4bool fcheckOverlaps;
 	void DefineMaterials();
 	G4VPhysicalVolume * DefineVolumes();
