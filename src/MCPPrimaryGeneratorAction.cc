@@ -12,15 +12,16 @@
 #include "G4ParticleTable.hh"
 #include "G4ParticleDefinition.hh"
 #include "Randomize.hh"
+#include "G4SystemOfUnits.hh"
 
 #include "TF1.h"
 #include "TRandom.h"
-
+#include <cmath>
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 MCPPrimaryGeneratorAction::MCPPrimaryGeneratorAction()
 : G4VUserPrimaryGeneratorAction(),
-  fParticleGun(0)
+  fParticleGun(0),distance(0)
 {
   parameters = MCPParameters::GetParameters();
 
@@ -33,10 +34,16 @@ MCPPrimaryGeneratorAction::MCPPrimaryGeneratorAction()
   G4ParticleDefinition* particle
     = particleTable->FindParticle(particleName);
   fParticleGun->SetParticleDefinition(particle);
-  fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0.,0.,1.));
+  //set particle source position
+  distance = 1.5*cm;
+  G4ThreeVector S_position = G4ThreeVector(distance*std::sin(theta)*std::cos(phi),distance*std::sin(theta)*std::sin(phi),distance*std::cos(theta));
+  
+  fParticleGun->SetParticleMomentumDirection(-S_position);
+  fParticleGun->SetParticlePosition(S_position);
   fParticleGun->SetParticleEnergy(parameters->m_energy);
   random = new TRandom();
   random->SetSeed(clock());
+
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -56,7 +63,7 @@ void MCPPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   G4double x, y;
   random->Circle(x,y,R);
 
-  fParticleGun->SetParticlePosition(G4ThreeVector(x,-(parameters->m_MCP_thickness/2)*tan(CLHEP::pi*parameters->m_hole_rotate/180)+y,parameters->m_positionZ));
+  //fParticleGun->SetParticlePosition(G4ThreeVector(x,-(parameters->m_MCP_thickness/2)*tan(CLHEP::pi*parameters->m_hole_rotate/180)+y,parameters->m_positionZ));
 
   fParticleGun->GeneratePrimaryVertex(anEvent);
 }

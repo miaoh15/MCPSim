@@ -118,7 +118,7 @@ G4VPhysicalVolume * MCPDetectorConstruction::DefineVolumes()
 	//platform detector
 	G4double r_inner = 2*cm;
 	G4double r_outer = 2.2*cm;
-	G4VSolid * detectorS = new G4Sphere("detector",r_inner,r_outer,0,Pi/2,0,2*Pi);
+	G4VSolid * detectorS = new G4Sphere("detector",r_inner,r_outer,0,2*Pi,0,Pi/2.0);
 	detectorLV = 
 	new G4LogicalVolume(
 						detectorS,
@@ -126,9 +126,9 @@ G4VPhysicalVolume * MCPDetectorConstruction::DefineVolumes()
 						"detector"
 						);
 	new G4PVPlacement(0,											//no rotation
-					G4ThreeVector(0,0,-thinkness_sample/2),         //at (0,0,0)
-					sampleLV,							            //its logical volume
-					"sample",										//its name
+					G4ThreeVector(0,0,0),         //at (0,0,0)
+					detectorLV,							            //its logical volume
+					"detector",										//its name
 					worldLV,										//its mother  volume
 					false,											//no boolean operation
 					0,												//copy number
@@ -142,8 +142,12 @@ G4VPhysicalVolume * MCPDetectorConstruction::DefineVolumes()
 
 	G4VisAttributes* detectorAttribute = new G4VisAttributes;
 	detectorAttribute->SetVisibility(true);
-	detectorAttribute->SetColor(0.2, 0.8, 0., 0.7);
+	detectorAttribute->SetColor(0.2, 0.8, 0., 0.2);
 	detectorLV->SetVisAttributes(detectorAttribute);
+
+	G4VisAttributes * worldAttribute = new G4VisAttributes;
+	worldAttribute->SetVisibility(false);
+	worldLV->SetVisAttributes(worldAttribute);
 
 	return worldPV;
 

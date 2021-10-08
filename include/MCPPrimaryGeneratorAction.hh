@@ -36,6 +36,9 @@ class MCPPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
     G4ParticleGun*  fParticleGun; // pointer a to G4 gun class
     TRandom* random;
     MCPParameters* parameters;
+	G4double distance;	//the particle source distance from (0,0,0)
+	G4double theta;		//particle source direction theta
+	G4double phi;		//particle source direction phi
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
