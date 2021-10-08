@@ -46,11 +46,11 @@ int main(int argc,char** argv)
 //#ifdef G4MULTITHREADED
   //G4MTRunManager* runManager = new G4MTRunManager;
 //#else
-  //G4RunManager* runManager = new G4RunManager;
+  G4RunManager* runManager = new G4RunManager;
 //#endif
 
-  auto* runManager =
-    G4RunManagerFactory::CreateRunManager(G4RunManagerType::Default,1);
+  //auto* runManager =
+    //G4RunManagerFactory::CreateRunManager(G4RunManagerType::Default,1);
   // Set mandatory initialization classes
   //
   // Detector construction

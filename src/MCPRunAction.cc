@@ -29,7 +29,7 @@ MCPRunAction::MCPRunAction()
 	auto analysisManager = G4AnalysisManager::Instance();
 	analysisManager->SetVerboseLevel(1);
 	//multithread condatio	
-	analysisManager->SetNtupleMerging(true);
+	//analysisManager->SetNtupleMerging(true);
 	
 	//NtupleID 0
 	analysisManager->CreateNtuple("platform","platform collection data");
