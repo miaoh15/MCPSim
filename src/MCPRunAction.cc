@@ -17,6 +17,7 @@
 
 #include "MCPHistoManager.hh"
 
+#include "MCPAnalysis.hh"
 using namespace std;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -25,12 +26,26 @@ MCPRunAction::MCPRunAction()
 : G4UserRunAction()
   {
     fProcessManager = MCPProcessManager::GetProcessManager();
+	auto analysisManager = G4AnalysisManager::Instance();
+	analysisManager->SetVerboseLevel(1);
+	//multithread condatio	
+	analysisManager->SetNtupleMerging(true);
+	
+	//NtupleID 0
+	analysisManager->CreateNtuple("platform","platform collection data");
+	analysisManager->CreateNtupleDColumn("KineticEnergy");		//columeid 0
+	analysisManager->CreateNtupleIColumn("Charge");				//columeid 1
+	analysisManager->CreateNtupleDColumn("X_Pos");				//columeid 2
+	analysisManager->CreateNtupleDColumn("Y_Pos");				//columeid 3
+	analysisManager->CreateNtupleDColumn("Z_Pos");				//columeid 4
+	analysisManager->FinishNtuple();
   }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 MCPRunAction::~MCPRunAction()
 {
+	delete G4AnalysisManager::Instance();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -38,6 +53,8 @@ MCPRunAction::~MCPRunAction()
 void MCPRunAction::BeginOfRunAction(const G4Run* aRun)
 { 
   fProcessManager->BeginOfRunAction(aRun);
+  auto analysisManager = G4AnalysisManager::Instance();
+  analysisManager->OpenFile("platform_data");
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -45,5 +62,8 @@ void MCPRunAction::BeginOfRunAction(const G4Run* aRun)
 void MCPRunAction::EndOfRunAction(const G4Run*)
 {
   fProcessManager->EndOfRunAction();
+  auto analysisManager = G4AnalysisManager::Instance();
+  analysisManager->Write();
+  analysisManager->CloseFile();
 }
 

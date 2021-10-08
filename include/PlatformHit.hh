@@ -24,68 +24,86 @@
 // ********************************************************************
 //
 //
-/// \file B4cCalorHit.cc
-/// \brief Implementation of the B4cCalorHit class
 
-#include "B4cCalorHit.hh"
-#include "G4UnitsTable.hh"
-#include "G4VVisManager.hh"
-#include "G4Circle.hh"
-#include "G4Colour.hh"
-#include "G4VisAttributes.hh"
+#ifndef PlatformHit_h
+#define PlatformHit_h 1
 
-#include <iomanip>
+#include "G4VHit.hh"
+#include "G4THitsCollection.hh"
+#include "G4Allocator.hh"
+#include "G4ThreeVector.hh"
+#include "G4Threading.hh"
 
-G4ThreadLocal G4Allocator<B4cCalorHit>* B4cCalorHitAllocator = 0;
+/// 
+///
+/// 
+///
+/// 
 
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-B4cCalorHit::B4cCalorHit()
- : G4VHit(),
-   fEdep(0.),
-   fTrackLength(0.)
-{}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-B4cCalorHit::~B4cCalorHit() {}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-B4cCalorHit::B4cCalorHit(const B4cCalorHit& right)
-  : G4VHit()
+class PlatformHit : public G4VHit
 {
-  fEdep        = right.fEdep;
-  fTrackLength = right.fTrackLength;
+  public:
+    PlatformHit();
+    PlatformHit(const PlatformHit&);
+    virtual ~PlatformHit();
+
+    // operators
+    const PlatformHit& operator=(const PlatformHit&);
+    G4bool operator==(const PlatformHit&) const;
+
+    inline void* operator new(size_t);
+    inline void  operator delete(void*);
+
+    // methods from base class
+    virtual void Draw() {}
+    virtual void Print();
+
+    // methods to handle data
+    //void Add(G4double de, G4double dl);
+
+    // get methods
+	inline G4double GetKEnergy() const {return fKineticEnergy;}
+	inline G4int GetCharge() const {return fCharge;}
+	inline G4ThreeVector GetPosition()	const {return fPosition;}
+	//set methods
+	inline void SetKEnergy(G4double KE) {fKineticEnergy = KE;}
+	inline void SetCharge(G4int CH) {fCharge = CH;}
+	inline void SetPosition(G4ThreeVector POS) {fPosition = POS;}
+		
+      
+  private:
+    G4double fKineticEnergy;        
+    G4int fCharge; 
+	G4ThreeVector fPosition;
+};
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+using PlatformHitsCollection = G4THitsCollection<PlatformHit>;
+
+extern G4ThreadLocal G4Allocator<PlatformHit>* PlatformHitAllocator;
+
+//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+
+inline void* PlatformHit::operator new(size_t)
+{
+  if (!PlatformHitAllocator) {
+    PlatformHitAllocator = new G4Allocator<PlatformHit>;
+  }
+  void *hit;
+  hit = (void *) PlatformHitAllocator->MallocSingle();
+  return hit;
 }
 
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-const B4cCalorHit& B4cCalorHit::operator=(const B4cCalorHit& right)
+inline void PlatformHit::operator delete(void *hit)
 {
-  fEdep        = right.fEdep;
-  fTrackLength = right.fTrackLength;
-
-  return *this;
+  if (!PlatformHitAllocator) {
+    PlatformHitAllocator = new G4Allocator<PlatformHit>;
+  }
+  PlatformHitAllocator->FreeSingle((PlatformHit*) hit);
 }
 
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
-
-G4bool B4cCalorHit::operator==(const B4cCalorHit& right) const
-{
-  return ( this == &right ) ? true : false;
-}
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
-void B4cCalorHit::Print()
-{
-  G4cout
-     << "Edep: " 
-     << std::setw(7) << G4BestUnit(fEdep,"Energy")
-     << " track length: " 
-     << std::setw(7) << G4BestUnit( fTrackLength,"Length")
-     << G4endl;
-}
-
-//....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
+#endif

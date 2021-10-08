@@ -31,6 +31,7 @@
 #include "G4DormandPrince745.hh"
 #include "G4IntegrationDriver.hh"
 
+#include "PlatformSD.hh"
 static const double     Pi  = 3.14159265358979323846;
 
 using namespace CLHEP;
@@ -150,7 +151,7 @@ G4VPhysicalVolume * MCPDetectorConstruction::DefineVolumes()
 
 void MCPDetectorConstruction::ConstructSDandField()
 {
-	auto platformSD = new platpormSensitiveDetector("mySD");
+	auto platformSD = new PlatformSD("mySD","PlatformCollection");
 	G4SDManager::GetSDMpointer()->AddNewDetector(platformSD);
 	SetSensitiveDetector(detectorLV,platformSD);
 }
