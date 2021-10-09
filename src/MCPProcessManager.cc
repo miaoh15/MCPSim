@@ -38,7 +38,10 @@ void MCPProcessManager::EndOfEventAction(){
 
 void MCPProcessManager::PreUserTrackingAction(const G4Track* track){
     fHistoManager->SetValuePre(track);
-
+	//debug print
+	//=================================================
+	G4cout << "penghuaxing PreTrack " << G4endl;
+	//=================================================
     if(parameters->Verbose>=3) cout<<"*****************Track*********************"<<endl;
 
     if(track->GetTrackID()%100000 == 0) cout<<"The "<<track->GetTrackID()<<"th track."<<endl;
@@ -56,6 +59,10 @@ void MCPProcessManager::PreUserTrackingAction(const G4Track* track){
 
 void MCPProcessManager::PostUserTrackingAction(const G4Track* track){
     fHistoManager->SetValuePost(track);
+	//debug print 
+	//================================================
+	G4cout << "penghuaxing PostTrack " << G4endl;
+	//================================================
 }
 
 void MCPProcessManager::FillSEY(G4double ERSEY, G4double RDSEY, G4double TSSEY){

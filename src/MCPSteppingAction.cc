@@ -34,7 +34,9 @@ MCPSteppingAction::~MCPSteppingAction()
 
 void MCPSteppingAction::UserSteppingAction(const G4Step* step)
 {
+	G4cout << "penghuaxing Step acion start !!" << G4endl;
   fProcessManager->UserSteppingAction(step);
+	G4cout << "penghuaxing Step acion end!!" << G4endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
