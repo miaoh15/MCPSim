@@ -26,6 +26,7 @@ class MCPEventAction : public G4UserEventAction
 
   private:
     MCPProcessManager* fProcessManager;
+	static G4int event_count;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

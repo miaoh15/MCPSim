@@ -22,6 +22,8 @@ using namespace std;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+G4int MCPRunAction::count = 0;//initial static var, in order to count the number of Run Action
+
 MCPRunAction::MCPRunAction()
 : G4UserRunAction()
   {
@@ -55,6 +57,7 @@ void MCPRunAction::BeginOfRunAction(const G4Run* aRun)
   fProcessManager->BeginOfRunAction(aRun);
   auto analysisManager = G4AnalysisManager::Instance();
   analysisManager->OpenFile("platform_data");
+  G4cout << "Penghuaxing the Begin of Run Action || number is: " << count << G4endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -65,5 +68,7 @@ void MCPRunAction::EndOfRunAction(const G4Run*)
   auto analysisManager = G4AnalysisManager::Instance();
   analysisManager->Write();
   analysisManager->CloseFile();
+  G4cout << "Penghuaxing the End of Run Action || number is: " << count << G4endl;
+  count++ ;
 }
 

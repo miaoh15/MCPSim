@@ -13,6 +13,7 @@
 #include "MCPAnalysis.hh"
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+G4int MCPEventAction::event_count = 0;
 MCPEventAction::MCPEventAction()
 : G4UserEventAction()
 {
@@ -29,6 +30,7 @@ MCPEventAction::~MCPEventAction()
 void MCPEventAction::BeginOfEventAction(const G4Event*)
 {
     fProcessManager->BeginOfEventAction();
+	G4cout << "penghuaxing Begin Of Event Action || number is: " << event_count << G4endl;
 
 }
 
@@ -52,6 +54,8 @@ void MCPEventAction::EndOfEventAction(const G4Event* event)
 
 
 	analysisManager->AddNtupleRow();
+	G4cout << "penghuaxing End Of Event Action || number is: " << event_count << G4endl;
+	event_count++;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

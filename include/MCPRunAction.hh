@@ -37,6 +37,8 @@ class MCPRunAction : public G4UserRunAction
   private:
     MCPHistoManager* fHistoManager;
     MCPProcessManager* fProcessManager;
+	static G4int count;
+
 };
 
 #endif
