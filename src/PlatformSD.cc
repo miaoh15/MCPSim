@@ -85,7 +85,7 @@ G4bool PlatformSD::ProcessHits(G4Step* step,
   hit->SetCharge(Charge);
   hit->SetPosition(Position);  
 
-  //G4cout << "Can print something to debug!!" << G4endl;
+  G4cout << "Penghuaxing is processing hit!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!" << G4endl;
   
   fHitsCollection->insert(hit);
   

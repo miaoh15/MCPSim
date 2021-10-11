@@ -4,7 +4,7 @@
 #include "MCPSteppingAction.hh"
 #include "MCPEventAction.hh"
 #include "MCPDetectorConstruction.hh"
-
+#include "G4RunManager.hh"
 #include "MCPHistoManager.hh"
 
 #include "G4Step.hh"
@@ -36,7 +36,22 @@ void MCPSteppingAction::UserSteppingAction(const G4Step* step)
 {
 	G4cout << "penghuaxing Step acion start !!" << G4endl;
   fProcessManager->UserSteppingAction(step);
+  G4ThreeVector pre_pos = step->GetPreStepPoint()->GetPosition();
+  G4ThreeVector post_pos= step->GetPostStepPoint()->GetPosition();
+  
+  G4cout << "penghuaxing step message || Pre_vect_R " << sqrt(pre_pos.x()*pre_pos.x()+pre_pos.y()*pre_pos.y()+pre_pos.z()*pre_pos.z())/(1*cm) << " cm" << G4endl;
+  G4cout << "penghuaxing step message || Post_vect_R " << sqrt(post_pos.x()*post_pos.x()+post_pos.y()*post_pos.y()+post_pos.z()*post_pos.z())/(1*cm) << " cm" << G4endl;
 	G4cout << "penghuaxing Step acion end!!" << G4endl;
+
+	const MCPDetectorConstruction * detectorconstruction = static_cast<const MCPDetectorConstruction * > (G4RunManager::GetRunManager()->GetUserDetectorConstruction());
+	G4LogicalVolume * detlogicvolume = detectorconstruction->GetPlatformDetector();
+	//when particle out of detector , kill it
+	G4LogicalVolume * presteppoint_volume = step->GetPreStepPoint()->GetTouchable()->GetVolume()->GetLogicalVolume();
+	if(detlogicvolume==presteppoint_volume)
+	{
+		step->GetTrack()->SetTrackStatus(fStopAndKill);
+	}
+
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

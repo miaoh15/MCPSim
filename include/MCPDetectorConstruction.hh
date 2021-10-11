@@ -25,6 +25,8 @@ class MCPDetectorConstruction: public G4VUserDetectorConstruction
     virtual G4VPhysicalVolume* Construct();
     virtual void ConstructSDandField();
     G4ThreeVector AxisDirection;
+
+	G4LogicalVolume * GetPlatformDetector() const;
   
   private:
 	MCPParameters* parameters;

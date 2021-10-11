@@ -158,6 +158,10 @@ G4VPhysicalVolume * MCPDetectorConstruction::DefineVolumes()
 
 }
 
+G4LogicalVolume * MCPDetectorConstruction::GetPlatformDetector() const
+{
+	return detectorLV;
+}
 void MCPDetectorConstruction::ConstructSDandField()
 {
 	auto platformSD = new PlatformSD("mySD","PlatformCollection");
