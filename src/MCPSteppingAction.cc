@@ -38,7 +38,9 @@ void MCPSteppingAction::UserSteppingAction(const G4Step* step)
   fProcessManager->UserSteppingAction(step);
   G4ThreeVector pre_pos = step->GetPreStepPoint()->GetPosition();
   G4ThreeVector post_pos= step->GetPostStepPoint()->GetPosition();
-  
+ // these code to track the step position; because the det inner radus is 2cm, out radius is 2.2cm, 
+ // the reaction point is 0cm. So we can find out which segment is 
+ // through the prestep position and poststep position
   G4cout << "penghuaxing step message || Pre_vect_R " << sqrt(pre_pos.x()*pre_pos.x()+pre_pos.y()*pre_pos.y()+pre_pos.z()*pre_pos.z())/(1*cm) << " cm" << G4endl;
   G4cout << "penghuaxing step message || Post_vect_R " << sqrt(post_pos.x()*post_pos.x()+post_pos.y()*post_pos.y()+post_pos.z()*post_pos.z())/(1*cm) << " cm" << G4endl;
 	G4cout << "penghuaxing Step acion end!!" << G4endl;
@@ -49,6 +51,7 @@ void MCPSteppingAction::UserSteppingAction(const G4Step* step)
 	G4LogicalVolume * presteppoint_volume = step->GetPreStepPoint()->GetTouchable()->GetVolume()->GetLogicalVolume();
 	if(detlogicvolume==presteppoint_volume)
 	{
+		// when the particle out of the det, we kill it
 		step->GetTrack()->SetTrackStatus(fStopAndKill);
 	}
 

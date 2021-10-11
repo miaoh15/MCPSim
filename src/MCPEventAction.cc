@@ -46,15 +46,20 @@ void MCPEventAction::EndOfEventAction(const G4Event* event)
 	PlatformHitsCollection*  hc=static_cast<PlatformHitsCollection * >(hcofevent->GetHC(collectionid));
 	
 	auto analysisManager = G4AnalysisManager::Instance();
-	analysisManager->FillNtupleDColumn(0,0,(*hc)[0]->GetKEnergy());
-	analysisManager->FillNtupleIColumn(0,1,(*hc)[0]->GetCharge());
-	analysisManager->FillNtupleDColumn(0,2,(*hc)[0]->GetPosition().x());
-	analysisManager->FillNtupleDColumn(0,3,(*hc)[0]->GetPosition().y());
-	analysisManager->FillNtupleDColumn(0,4,(*hc)[0]->GetPosition().z());
+	for (std::size_t i = 0;i<hc->entries();i++)
+	{
+		analysisManager->FillNtupleDColumn(0,0,(*hc)[i]->GetKEnergy());
+		analysisManager->FillNtupleIColumn(0,1,(*hc)[i]->GetCharge());
+		analysisManager->FillNtupleDColumn(0,2,(*hc)[i]->GetPosition().x());
+		analysisManager->FillNtupleDColumn(0,3,(*hc)[i]->GetPosition().y());
+		analysisManager->FillNtupleDColumn(0,4,(*hc)[i]->GetPosition().z());
+	}
 
+	
 
 	analysisManager->AddNtupleRow();
 	G4cout << "penghuaxing End Of Event Action || number is: " << event_count << G4endl;
+	G4cout << "penghuaxing this hitcollection has " << hc->entries() << " entries" << G4endl;
 	event_count++;
 }
 
