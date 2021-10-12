@@ -45,6 +45,8 @@ void MCPEventAction::EndOfEventAction(const G4Event* event)
 	auto collectionid = SDman->GetCollectionID("PlatformCollection");
 	PlatformHitsCollection*  hc=static_cast<PlatformHitsCollection * >(hcofevent->GetHC(collectionid));
 	
+	G4cout << "penghuaxing this hitcollection has " << hc->entries() << " entries" << G4endl;
+
 	auto analysisManager = G4AnalysisManager::Instance();
 	for (std::size_t i = 0;i<hc->entries();i++)
 	{
@@ -59,7 +61,7 @@ void MCPEventAction::EndOfEventAction(const G4Event* event)
 
 	analysisManager->AddNtupleRow();
 	G4cout << "penghuaxing End Of Event Action || number is: " << event_count << G4endl;
-	G4cout << "penghuaxing this hitcollection has " << hc->entries() << " entries" << G4endl;
+	//G4cout << "penghuaxing this hitcollection has " << hc->entries() << " entries" << G4endl;
 	event_count++;
 }
 

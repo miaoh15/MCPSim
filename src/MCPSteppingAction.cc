@@ -43,6 +43,8 @@ void MCPSteppingAction::UserSteppingAction(const G4Step* step)
  // through the prestep position and poststep position
   G4cout << "penghuaxing step message || Pre_vect_R " << sqrt(pre_pos.x()*pre_pos.x()+pre_pos.y()*pre_pos.y()+pre_pos.z()*pre_pos.z())/(1*cm) << " cm" << G4endl;
   G4cout << "penghuaxing step message || Post_vect_R " << sqrt(post_pos.x()*post_pos.x()+post_pos.y()*post_pos.y()+post_pos.z()*post_pos.z())/(1*cm) << " cm" << G4endl;
+  G4cout << "penghuaxing step message || KineticEnergy pre || post  " << step->GetPreStepPoint()->GetKineticEnergy()/(1*eV)<< " eV || "<< step->GetPostStepPoint()->GetKineticEnergy()/(1*eV)  << " eV"<< G4endl;
+  G4cout << "penghuaxing step message || Particle Name " << step->GetTrack()->GetParticleDefinition()->GetParticleName() << G4endl;
 	G4cout << "penghuaxing Step acion end!!" << G4endl;
 
 	const MCPDetectorConstruction * detectorconstruction = static_cast<const MCPDetectorConstruction * > (G4RunManager::GetRunManager()->GetUserDetectorConstruction());
