@@ -38,7 +38,7 @@ MCPPrimaryGeneratorAction::MCPPrimaryGeneratorAction()
   distance = 1.5*cm;
   G4ThreeVector S_position = G4ThreeVector(distance*std::sin(theta)*std::cos(phi),distance*std::sin(theta)*std::sin(phi),distance*std::cos(theta));
  // 
-  fParticleGun->SetParticleMomentumDirection(S_position);
+  fParticleGun->SetParticleMomentumDirection(-S_position);
   fParticleGun->SetParticlePosition(S_position);
   fParticleGun->SetParticleEnergy(parameters->m_energy);
   random = new TRandom();

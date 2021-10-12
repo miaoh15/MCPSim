@@ -55,11 +55,11 @@ void MCPEventAction::EndOfEventAction(const G4Event* event)
 		analysisManager->FillNtupleDColumn(0,2,(*hc)[i]->GetPosition().x());
 		analysisManager->FillNtupleDColumn(0,3,(*hc)[i]->GetPosition().y());
 		analysisManager->FillNtupleDColumn(0,4,(*hc)[i]->GetPosition().z());
+		analysisManager->AddNtupleRow();
 	}
 
 	
 
-	analysisManager->AddNtupleRow();
 	G4cout << "penghuaxing End Of Event Action || number is: " << event_count << G4endl;
 	//G4cout << "penghuaxing this hitcollection has " << hc->entries() << " entries" << G4endl;
 	event_count++;
