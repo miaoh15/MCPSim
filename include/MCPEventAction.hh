@@ -10,6 +10,7 @@
 #include "G4UserEventAction.hh"
 #include "globals.hh"
 
+#include "MCPParameters.hh"
 class MCPRunAction;
 
 /// Event action class
@@ -26,6 +27,7 @@ class MCPEventAction : public G4UserEventAction
 
   private:
     MCPProcessManager* fProcessManager;
+	MCPParameters * fParameters;
 	static G4int event_count;
 };
 

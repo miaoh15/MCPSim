@@ -41,6 +41,11 @@ MCPRunAction::MCPRunAction()
 	analysisManager->CreateNtupleDColumn("Y_Pos");				//columeid 3
 	analysisManager->CreateNtupleDColumn("Z_Pos");				//columeid 4
 	analysisManager->FinishNtuple();
+	//NtupleID 1
+	analysisManager->CreateNtuple("SEY","Primary Particle Energy and Yield");
+	analysisManager->CreateNtupleDColumn("PrimaryEnergy");		//columeid 0
+	analysisManager->CreateNtupleIColumn("Yield");				//columeid 1
+	analysisManager->FinishNtuple();
   }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

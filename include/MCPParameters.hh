@@ -72,7 +72,8 @@ class MCPParameters
     G4String ERYield;
     G4String RDYield;
     G4String TSYield;
-
+	//Primary Particle Energy
+	G4double f_primaryE;
     private:
 
     static MCPParameters* fParameters;

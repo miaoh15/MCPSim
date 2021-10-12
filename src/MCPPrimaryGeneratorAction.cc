@@ -1,6 +1,6 @@
 /// \file MCPPrimaryGeneratorAction.cc
 /// \brief Implementation of the MCPPrimaryGeneratorAction class
-
+#include "MCPAnalysis.hh"
 #include "MCPPrimaryGeneratorAction.hh"
 #include "MCPParameters.hh"
 
@@ -62,6 +62,9 @@ void MCPPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   G4double R = rho->GetRandom(0, parameters->m_hole_radius);
   G4double x, y;
   random->Circle(x,y,R);
+  G4double primary_energy = random->Uniform(0,1e4) *eV;
+  parameters->f_primaryE = primary_energy;
+  fParticleGun->SetParticleEnergy(primary_energy);
 
   //fParticleGun->SetParticlePosition(G4ThreeVector(x,-(parameters->m_MCP_thickness/2)*tan(CLHEP::pi*parameters->m_hole_rotate/180)+y,parameters->m_positionZ));
 

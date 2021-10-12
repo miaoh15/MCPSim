@@ -18,6 +18,7 @@ MCPEventAction::MCPEventAction()
 : G4UserEventAction()
 {
     fProcessManager = MCPProcessManager::GetProcessManager();
+	fParameters = MCPParameters::GetParameters();
 } 
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -48,6 +49,10 @@ void MCPEventAction::EndOfEventAction(const G4Event* event)
 	G4cout << "penghuaxing this hitcollection has " << hc->entries() << " entries" << G4endl;
 
 	auto analysisManager = G4AnalysisManager::Instance();
+	//columeid = 0 的数据在PrimaryGenerate中进行Fill
+	analysisManager->FillNtupleDColumn(1,0,fParameters->f_primaryE);
+	analysisManager->FillNtupleIColumn(1,1,hc->entries());
+	analysisManager->AddNtupleRow(1);
 	for (std::size_t i = 0;i<hc->entries();i++)
 	{
 		analysisManager->FillNtupleDColumn(0,0,(*hc)[i]->GetKEnergy());
@@ -55,7 +60,7 @@ void MCPEventAction::EndOfEventAction(const G4Event* event)
 		analysisManager->FillNtupleDColumn(0,2,(*hc)[i]->GetPosition().x());
 		analysisManager->FillNtupleDColumn(0,3,(*hc)[i]->GetPosition().y());
 		analysisManager->FillNtupleDColumn(0,4,(*hc)[i]->GetPosition().z());
-		analysisManager->AddNtupleRow();
+		analysisManager->AddNtupleRow(0);
 	}
 
 	
