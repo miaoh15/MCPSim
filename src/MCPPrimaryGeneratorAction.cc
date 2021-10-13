@@ -52,7 +52,7 @@ MCPPrimaryGeneratorAction::MCPPrimaryGeneratorAction()
   random->SetSeed(clock());
 
   //define gunmod
-  mod = SEY_ANGLE;
+  mod = SEPTROMETER;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -85,6 +85,7 @@ void MCPPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   {
 	  //Any theta (0,pi/2) any phi (0,2*pi) to gun particle
 		G4double theta = random->Uniform(0,Pi/2);
+		//G4double theta = 15 * Pi/180; 
 		G4double phi = random->Uniform(0,2*Pi);
 		G4double energy = 100 * eV;
 		parameters->f_primaryE = energy;
@@ -92,7 +93,7 @@ void MCPPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 		parameters->f_phi = phi;
 		G4ThreeVector S_position = 
 			G4ThreeVector(distance*sin(theta)*cos(phi),distance*sin(theta)*sin(phi),distance*cos(theta));
-		fParticleGun->SetParticleMomentum(-S_position);
+		fParticleGun->SetParticleMomentumDirection(-S_position);
 		fParticleGun->SetParticlePosition(S_position);
 		fParticleGun->SetParticleEnergy(energy);
 		fParticleGun->GeneratePrimaryVertex(anEvent);

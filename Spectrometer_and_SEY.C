@@ -1,29 +1,30 @@
 #include"TCanvas.h"
 #include "TH1.h"
+#include "TF1.h"
 #include"TTree.h"
 #include "TFile.h"
 #include <iostream>
 #include <fstream>
 //excute in build directory
 using namespace std;
-
-int Draw_SEY(string file_name = "platform_data.root")
+const double pi = 3.1415926;
+int Draw_SEY_ENERGY(string file_name = "platform_data.root")
 {
 	TTree * SEY_tr= 0;
-	auto h1 = new TH1D("h1","h1",100,0,10000);
-	auto h2 = new TH1D("h2","h2",100,0,10000);
+	auto h1 = new TH1D("h1","Energy SEY",100,0,10000);
+	auto h2 = new TH1D("h2","Energy SEY",100,0,10000);
 	const char * name = file_name.c_str();
 	TFile f(name);
 	SEY_tr= (TTree * )f.Get("SEY");
-	double energy;
+	double primary_energy;
 	int num;
-	SEY_tr->SetBranchAddress("PrimaryEnergy",&energy);
+	SEY_tr->SetBranchAddress("PrimaryEnergy",&primary_energy);
 	SEY_tr->SetBranchAddress("Yield",&num);
 	int entries = int(SEY_tr->GetEntries());
 	for(int i=0;i<entries;++i)
 	{
 		SEY_tr->GetEntry(i);
-		h1->Fill(energy*1e6,double(num));
+		h1->Fill(primary_energy*1e6,double(num));
 	}
 	ifstream infile;
 	infile.open("../data/SEY/Total.txt",ios::in);
@@ -47,6 +48,36 @@ int Draw_SEY(string file_name = "platform_data.root")
 	h1->Draw("histsame");
 	return 0;
 }
+int Draw_SEY_ANGLE(string file_name = "platform_data.root")
+{
+	TTree * SEY_tr= 0;
+	auto h3 = new TH1D("h3","Angle SEY",100,0,3.14/2.0);
+	const char * name = file_name.c_str();
+	TFile f(name);
+	SEY_tr= (TTree * )f.Get("SEY");
+	double primary_theta;
+	int num;
+	SEY_tr->SetBranchAddress("theta",&primary_theta);
+	SEY_tr->SetBranchAddress("Yield",&num);
+	int entries = int(SEY_tr->GetEntries());
+	for(int i=0;i<entries;++i)
+	{
+		SEY_tr->GetEntry(i);
+		h3->Fill(primary_theta,double(num));
+	}
+	f.Close();
+	auto c_SEY_ANG= new TCanvas();
+	double scale3 = 1/h3->Integral();
+	h3->Scale(scale3);
+	//fit
+	TF1 * fun = new TF1("fun","[0]*exp(-[1]*(cos(x)-1))",0,pi/2.0);
+	fun->SetParameters(0.1,0.1);
+	h3->Fit(fun,"","hist");
+	fun->Draw("same");
+
+	return 0;
+}
+
 int Draw_Spectrometer(string file_name = "platform_data.root")
 {
 	TTree *	Spe_tr = 0;
@@ -84,4 +115,36 @@ int Draw_Spectrometer(string file_name = "platform_data.root")
 	h2->SetLineColor(kRed);
 	h2->Draw("samehist");
 		return 0;
+}
+int Draw_Spectrometer_angle(string file_name = "platform_data.root")
+{
+	auto h4 = new TH1D("h4","Spectrometer Angle",100,0,3.1415/2.0);
+	TTree * tr = 0;
+	const char * c = file_name.c_str();
+	TFile f(c);
+	tr = (TTree *)f.Get("platform");
+	double x,y,z;
+	tr->SetBranchAddress("X_Pos",&x);
+	tr->SetBranchAddress("Y_Pos",&y);
+	tr->SetBranchAddress("Z_Pos",&z);
+	int N = tr->GetEntries();
+	for(int i=0;i<N;++i)
+	{
+		tr->GetEntry(i);
+		double alpha = atan(z/sqrt(x*x+y*y));
+		h4->Fill(pi/2-alpha);
+	}
+	double scale4 = 1.0/h4->Integral();
+	h4->Scale(scale4);
+
+	//Fit
+	TF1 * fun = new TF1("fun","[0]*exp(-[1]/cos(x))",0,pi/2);	
+	fun->SetParameters(0.1,0.1);
+	h4->Fit(fun,"","hist");
+	//double * par = new double[2];
+	fun->Draw("same");
+	
+
+
+	return 0;
 }
