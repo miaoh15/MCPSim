@@ -62,7 +62,7 @@ set(MCP_SCRIPTS
   data/SEY/Elastic.txt
   data/SEY/Rediff.txt
   data/SEY/True.txt
-  Draw_SEY.C
+  Spectrometer_and_SEY.C
   )
 
 foreach(_script ${MCP_SCRIPTS})

@@ -44,7 +44,9 @@ MCPRunAction::MCPRunAction()
 	//NtupleID 1
 	analysisManager->CreateNtuple("SEY","Primary Particle Energy and Yield");
 	analysisManager->CreateNtupleDColumn("PrimaryEnergy");		//columeid 0
-	analysisManager->CreateNtupleIColumn("Yield");				//columeid 1
+	analysisManager->CreateNtupleDColumn("theta");				//columeid 1
+	analysisManager->CreateNtupleDColumn("phi");				//columeid 2
+	analysisManager->CreateNtupleIColumn("Yield");				//columeid 3
 	analysisManager->FinishNtuple();
   }
 

@@ -37,8 +37,7 @@ class MCPPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
     TRandom* random;
     MCPParameters* parameters;
 	G4double distance;	//the particle source distance from (0,0,0)
-	G4double theta;		//particle source direction theta
-	G4double phi;		//particle source direction phi
+	enum GunMod {SEY_ENERGY, SEY_ANGLE, SEPTROMETER} mod;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

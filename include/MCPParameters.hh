@@ -42,6 +42,11 @@ class MCPParameters
     G4String m_particle;
     G4double m_energy;
     G4double m_positionZ;
+	//Primary Particle Energy
+	G4double f_primaryE;
+	//Spherical coordinate 
+	G4double f_theta;
+	G4double f_phi;
 
     // Parameters for SEY
 
@@ -72,8 +77,6 @@ class MCPParameters
     G4String ERYield;
     G4String RDYield;
     G4String TSYield;
-	//Primary Particle Energy
-	G4double f_primaryE;
     private:
 
     static MCPParameters* fParameters;

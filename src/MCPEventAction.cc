@@ -51,7 +51,9 @@ void MCPEventAction::EndOfEventAction(const G4Event* event)
 	auto analysisManager = G4AnalysisManager::Instance();
 	//columeid = 0 的数据在PrimaryGenerate中进行Fill
 	analysisManager->FillNtupleDColumn(1,0,fParameters->f_primaryE);
-	analysisManager->FillNtupleIColumn(1,1,hc->entries());
+	analysisManager->FillNtupleDColumn(1,1,fParameters->f_theta);
+	analysisManager->FillNtupleDColumn(1,2,fParameters->f_phi);
+	analysisManager->FillNtupleIColumn(1,3,hc->entries());
 	analysisManager->AddNtupleRow(1);
 	for (std::size_t i = 0;i<hc->entries();i++)
 	{
