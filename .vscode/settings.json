@@ -73,6 +73,7 @@
         "bmf": "cpp",
         "markers": "cpp",
         "vertices": "cpp",
-        "polygon": "cpp"
+        "polygon": "cpp",
+        "graph.C": "cpp"
     }
 }

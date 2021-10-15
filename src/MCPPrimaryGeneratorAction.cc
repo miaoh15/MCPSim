@@ -52,7 +52,7 @@ MCPPrimaryGeneratorAction::MCPPrimaryGeneratorAction()
   random->SetSeed(clock());
 
   //define gunmod
-  mod = SEPTROMETER;
+  mod = SEY_ANGLE;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

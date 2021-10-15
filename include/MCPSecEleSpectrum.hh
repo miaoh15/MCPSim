@@ -12,6 +12,8 @@
 
 using namespace std;
 
+class TRandom;
+
 class MCPSecEleSpectrum
 {
     public:
@@ -43,6 +45,7 @@ class MCPSecEleSpectrum
     TF1* TSSpectrum;
 
     MCPParameters* parameters;
+    TRandom* random;
 };
 
 #endif
