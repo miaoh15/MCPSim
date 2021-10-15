@@ -38,13 +38,15 @@ int Draw_SEY_ENERGY(string file_name = "platform_data.root")
 	infile.close();
 	auto c_SEY= new TCanvas();
 	h2->SetLineColor(kRed);
-	h2->Draw("hist");
+	double scale2 = 100.0/h2->GetEntries();
+	h2->Scale(scale2);
 
 	double scale1;
 	scale1 = 100.0/h1->GetEntries();
 
 	h1->Scale(scale1);
 	h1->Draw("histsame");
+	h2->Draw("histsame");
 	return 0;
 }
 int Draw_SEY_ANGLE(string file_name = "platform_data.root")
