@@ -212,16 +212,19 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
 
                     G4double energy = track->GetKineticEnergy();
                     G4double coefficient = exp(parameters->m_LoverLambda*(1-cos(theta)));
-                    G4double ERInitYield = coefficient*fSecEleYield->GetYieldER(energy);
-                    G4double RDInitYield = coefficient*fSecEleYield->GetYieldRD(energy);
-                    G4double TSInitYield = coefficient*fSecEleYield->GetYieldTS(energy);
+                    G4double ERSampleYield = fSecEleYield->GetYieldER(energy);
+                    G4double RDSampleYield = fSecEleYield->GetYieldRD(energy);
+                    G4double TSSampleYield = fSecEleYield->GetYieldTS(energy);
+                    //G4double ERInitYield = coefficient*ERSampleYield;
+                    //G4double RDInitYield = coefficient*RDSampleYield;
+                    G4double TSInitYield = coefficient*TSSampleYield;
 
                     G4double prob = random->Uniform();
 
                     SecEleType gen;
                     
-                    if(prob<ERInitYield) gen = ER;
-                    else if(prob>=ERInitYield&&prob<(ERInitYield+RDInitYield)) gen = RD;
+                    if(prob<ERSampleYield) gen = ER;
+                    else if(prob>=ERSampleYield&&prob<(ERSampleYield+RDSampleYield)) gen = RD;
                     else gen = TS;
 
                     if(parameters->Verbose>=4) cout<<"coefficient: "<<coefficient<<endl;
@@ -241,7 +244,7 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
                         type = RD;
                     }
                     else if(gen == TS){
-                        NSecEle = random->Poisson(TSInitYield/(1-ERInitYield-RDInitYield));
+                        NSecEle = random->Poisson(TSInitYield/(1-ERSampleYield-RDSampleYield));
                         //NSecEle = 2;
                         if(NSecEle == 0) return false;
                         else {
