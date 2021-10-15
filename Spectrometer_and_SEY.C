@@ -37,13 +37,12 @@ int Draw_SEY_ENERGY(string file_name = "platform_data.root")
 	}
 	infile.close();
 	auto c_SEY= new TCanvas();
-	double scale2 = 1/h2->Integral();
-	h2->Scale(scale2);
 	h2->SetLineColor(kRed);
 	h2->Draw("hist");
 
 	double scale1;
-	scale1 = 1.0/h1->Integral();
+	scale1 = 100.0/h1->GetEntries();
+
 	h1->Scale(scale1);
 	h1->Draw("histsame");
 	return 0;
@@ -60,6 +59,7 @@ int Draw_SEY_ANGLE(string file_name = "platform_data.root")
 	SEY_tr->SetBranchAddress("theta",&primary_theta);
 	SEY_tr->SetBranchAddress("Yield",&num);
 	int entries = int(SEY_tr->GetEntries());
+	cout << "entries: " << entries << endl;
 	for(int i=0;i<entries;++i)
 	{
 		SEY_tr->GetEntry(i);
@@ -67,7 +67,8 @@ int Draw_SEY_ANGLE(string file_name = "platform_data.root")
 	}
 	f.Close();
 	auto c_SEY_ANG= new TCanvas();
-	double scale3 = 1/h3->Integral();
+	double scale3 = 100.0/h3->GetEntries();
+	cout << "h3->Integral: " << h3->Integral() << endl;
 	h3->Scale(scale3);
 	//fit
 	TF1 * fun = new TF1("fun","[0]*exp(-[1]*(cos(x)-1))",0,pi/2.0);
