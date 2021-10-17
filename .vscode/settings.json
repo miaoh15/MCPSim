@@ -73,6 +73,8 @@
         "bmf": "cpp",
         "markers": "cpp",
         "vertices": "cpp",
-        "polygon": "cpp"
+        "polygon": "cpp",
+        "bitset": "cpp",
+        "regex": "cpp"
     }
 }

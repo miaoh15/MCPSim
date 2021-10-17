@@ -1,6 +1,7 @@
 #include "MCPSecondaryElectron.hh"
 #include "MCPDetectorConstruction.hh"
 #include "MCPAnalysis.hh"
+#include "MCPRandomSvc.hh"
 
 #include "G4LorentzConvertor.hh"
 #include "G4SystemOfUnits.hh"
@@ -21,8 +22,7 @@ MCPSecondaryElectron::MCPSecondaryElectron( const G4String& name, G4ProcessType 
     fSecEleYield = new MCPSecEleYield(/*electron*/);
     fSecEleSpectrum = new MCPSecEleSpectrum();
 
-    random = new TRandom();
-    random->SetSeed(clock());
+    random = MCPRandomSvc::GetRandomSvc()->GetRandomROOT();
 
     parameters = MCPParameters::GetParameters();    
 
@@ -356,7 +356,7 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
                 G4double SecEnergy = fSecEleSpectrum->GetSecEnergyER(energy);
                 G4double InvEnergy = SecEnergy+EleMass;
                 G4double SecMom = sqrt(InvEnergy*InvEnergy-EleMass*EleMass);
-                G4double theta = PolarDis->GetRandom();
+                G4double theta = PolarDis->GetRandom(random, nullptr);
                 G4double phi = random->Uniform(0., 2*pi);
                 G4ThreeVector Mom(SecMom*sin(theta)*cos(phi), SecMom*sin(theta)*sin(phi), SecMom*cos(theta));
                 Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit());
@@ -373,7 +373,7 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
                 G4double SecEnergy = fSecEleSpectrum->GetSecEnergyRD(energy);
                 G4double InvEnergy = SecEnergy+EleMass;
                 G4double SecMom = sqrt(InvEnergy*InvEnergy-EleMass*EleMass);
-                G4double theta = PolarDis->GetRandom();
+                G4double theta = PolarDis->GetRandom(random, nullptr);
                 G4double phi = random->Uniform(0., 2*pi);
                 G4ThreeVector Mom(SecMom*sin(theta)*cos(phi), SecMom*sin(theta)*sin(phi), SecMom*cos(theta));
                 Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit());
@@ -390,7 +390,7 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
                 G4double SecEnergy = fSecEleSpectrum->GetSecEnergyTS(energy);
                 G4double InvEnergy = SecEnergy+EleMass;
                 G4double SecMom = sqrt(InvEnergy*InvEnergy-EleMass*EleMass);
-                G4double theta = PolarDis->GetRandom();
+                G4double theta = PolarDis->GetRandom(random, nullptr);
                 G4double phi = random->Uniform(0., 2*pi);
                 G4ThreeVector Mom(SecMom*sin(theta)*cos(phi), SecMom*sin(theta)*sin(phi), SecMom*cos(theta));
                 Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit());

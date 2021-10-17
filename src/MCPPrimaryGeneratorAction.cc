@@ -3,6 +3,7 @@
 
 #include "MCPPrimaryGeneratorAction.hh"
 #include "MCPParameters.hh"
+#include "MCPRandomSvc.hh"
 
 #include "G4LogicalVolumeStore.hh"
 #include "G4LogicalVolume.hh"
@@ -35,8 +36,7 @@ MCPPrimaryGeneratorAction::MCPPrimaryGeneratorAction()
   fParticleGun->SetParticleDefinition(particle);
   fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0.,0.,1.));
   fParticleGun->SetParticleEnergy(parameters->m_energy);
-  random = new TRandom();
-  random->SetSeed(clock());
+  random = MCPRandomSvc::GetRandomSvc()->GetRandomROOT();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -52,7 +52,7 @@ void MCPPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
   TF1* rho = new TF1("rho", "x", 0, parameters->m_hole_radius);
 
-  G4double R = rho->GetRandom(0, parameters->m_hole_radius);
+  G4double R = rho->GetRandom(0, parameters->m_hole_radius, random, nullptr);
   G4double x, y;
   random->Circle(x,y,R);
 

@@ -1,5 +1,6 @@
 #include "MCPSecEleSpectrum.hh"
 #include "MCPDetectorConstruction.hh"
+#include "MCPRandomSvc.hh"
 
 using namespace std;
 
@@ -12,6 +13,8 @@ MCPSecEleSpectrum::MCPSecEleSpectrum(/*G4ParticleDefinition* particle*/)
     TSSpectrum = new TF1("TSSpectrum", "pow(x, [0]-1)*exp(-x/[1])", 0, 10000);
 
     TSSpectrum->SetParameters(parameters->m_TSRho, parameters->m_TSKappa);
+
+    random = MCPRandomSvc::GetRandomSvc()->GetRandomROOT();
 
     //if(1/*particle->GetParticleName()=="e-"*/){
     /*    ifstream ER("/home/miaomiao/work/MCP_Simulation/data/PDF/Elastic.txt");
@@ -85,7 +88,7 @@ G4double MCPSecEleSpectrum::GetSecEnergyER(G4double ini_energy){
     G4double SecEnergy = 11000.;
 
     while(SecEnergy > energy ){ 
-        SecEnergy = ERSpectrum->GetRandom();
+        SecEnergy = ERSpectrum->GetRandom(random, nullptr);
         //SecEnergy = m_ERSpectrum->GetRandom();
     }
 
@@ -102,7 +105,7 @@ G4double MCPSecEleSpectrum::GetSecEnergyRD(G4double ini_energy){
     G4double SecEnergy = 11000.;
 
     while(SecEnergy > energy){ 
-        SecEnergy = RDSpectrum->GetRandom();
+        SecEnergy = RDSpectrum->GetRandom(random, nullptr);
         //SecEnergy = m_RDSpectrum->GetRandom(); 
     }
 
@@ -118,7 +121,7 @@ G4double MCPSecEleSpectrum::GetSecEnergyTS(G4double ini_energy){
     G4double SecEnergy = 11000.;
 
     while(SecEnergy > energy){ 
-        SecEnergy = TSSpectrum->GetRandom();
+        SecEnergy = TSSpectrum->GetRandom(random, nullptr);
         //SecEnergy = m_TSSpectrum->GetRandom(); 
     }
 

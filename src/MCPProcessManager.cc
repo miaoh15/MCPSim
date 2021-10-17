@@ -1,6 +1,8 @@
 #include "MCPProcessManager.hh"
 #include "MCPHistoManager.hh"
 #include "MCPSecEleYield.hh"
+#include "MCPRandomSvc.hh"
+
 #include "G4Run.hh"
 
 using namespace std;
@@ -18,7 +20,7 @@ void MCPProcessManager::BeginOfRunAction(const G4Run* aRun){
     fHistoManager->OpenFile("output.root");
     fHistoManager->CreateTree("event");
     fHistoManager->SetBranch();
-    G4Random::setTheSeed(clock());
+    MCPRandomSvc::GetRandomSvc()->SetRandomSeedG4(clock());
 
 }
 

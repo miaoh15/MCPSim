@@ -9,6 +9,7 @@
 
 #include "TH1D.h"
 #include "TF1.h"
+#include "TRandom.h"
 
 using namespace std;
 
@@ -43,6 +44,7 @@ class MCPSecEleSpectrum
     TF1* TSSpectrum;
 
     MCPParameters* parameters;
+    TRandom* random;
 };
 
 #endif
