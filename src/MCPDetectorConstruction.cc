@@ -3,6 +3,7 @@
 
 #include "MCPDetectorConstruction.hh"
 #include "MCPParameters.hh"
+#include "MCPElectricField.hh"
 
 #include "G4RunManager.hh"
 #include "G4NistManager.hh"
@@ -182,7 +183,9 @@ void MCPDetectorConstruction::ConstructSDandField(){
   if(parameters->m_ElectricField){
 
   G4double electric = parameters->m_Strength;
-  G4ElectricField* eleField = new G4UniformElectricField(G4ThreeVector(0, electric*sin(CLHEP::pi*6/180), -electric*cos(CLHEP::pi*6/180)));
+  G4ElectricField* eleField;
+  if(parameters->m_FieldType == "Uniform") eleField = new G4UniformElectricField(G4ThreeVector(0, electric*sin(CLHEP::pi*6/180), -electric*cos(CLHEP::pi*6/180)));
+  else eleField = new MCPElectricField(parameters->m_FieldMap);
 
   //G4FieldManager* globalFieldMgr = G4TransportationManager::GetTransportationManager()->GetFieldManager();
   G4FieldManager* localFieldMgr = new G4FieldManager(eleField);

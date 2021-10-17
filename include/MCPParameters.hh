@@ -32,6 +32,8 @@ class MCPParameters
 
     /* Electric Field */
     G4bool   m_ElectricField;
+    G4String m_FieldType;
+    G4String m_FieldMap;
     G4double m_Strength;
 
     // Physics

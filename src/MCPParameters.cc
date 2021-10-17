@@ -28,6 +28,8 @@ MCPParameters::MCPParameters()
 
     /* Electric Field */
     m_ElectricField = true;
+    m_FieldType = "Uniform"; //Uniform - Uniform field; Map - Real field
+    m_FieldMap = "";
     m_Strength = 800/0.38*(volt/mm);
 
     // Physics
