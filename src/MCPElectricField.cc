@@ -36,7 +36,7 @@ MCPElectricField::MCPElectricField(const G4String filename)
     nx = _nx; ny = _ny; nz = _nz;
     minx = _minx*lengthUnit; miny = _miny*lengthUnit; minz = _minz*lengthUnit;
     deltax = _deltax*lengthUnit; deltay = _deltay*lengthUnit; deltaz = _deltaz*lengthUnit;
-    maxx = minx+nx*deltax; maxy = miny+ny*deltay; maxz = minz+nz*deltaz;
+    maxx = minx+(nx-1)*deltax; maxy = miny+(ny-1)*deltay; maxz = minz+(nz-1)*deltaz;
     dx = maxx-minx; dy = maxy-miny; dz = maxz-minz;
 
     xField.resize( nx );
