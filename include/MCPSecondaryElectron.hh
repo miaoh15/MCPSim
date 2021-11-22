@@ -37,6 +37,7 @@ class MCPSecondaryElectron : public G4VDiscreteProcess
     void PrepareSecondary(const G4Track&);
 
     G4ThreeVector GetNormalDirection(G4ThreeVector position);
+    G4ThreeVector GetNormalDirection(G4StepPoint * StepPoint);
 
     G4ParticleTable* particleTable;
     G4ParticleDefinition* electron;

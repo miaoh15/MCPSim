@@ -93,7 +93,7 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
   
   G4VSolid* worldS = new G4Tubs("world", 0., world_radius, world_length/2, 0., 2*Pi);
       
-  G4LogicalVolume* worldLV =                         
+  worldLV =                         
     new G4LogicalVolume(worldS,          //its solid
                         Galactic,           //its material
                         "World");            //its name
@@ -112,7 +112,15 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
   // MCP
   //  
 
-  G4VSolid* MCPS = new G4Tubs("MCP", 0., MCP_radius, MCP_thickness/2, 0., 2*Pi);
+  G4VSolid* holeS = new G4Tubs("hole", 0., hole_radius, hole_length/2, 0., 2*Pi);
+
+  G4double rotate = CLHEP::pi*hole_rotate/180;
+  CLHEP::HepRotationX RotX_plus = CLHEP::HepRotationX(rotate);
+  G4RotationMatrix* Rot_plus  = new G4RotationMatrix(RotX_plus);
+
+  G4VSolid* MCPS_pre = new G4Tubs("MCP_pre", 0., MCP_radius, MCP_thickness/2, 0., 2*Pi);
+
+  G4SubtractionSolid* MCPS = new G4SubtractionSolid("MCP",MCPS_pre,holeS,Rot_plus,G4ThreeVector(0,0,0));
 
   G4LogicalVolume* MCPLV =                         
     new G4LogicalVolume(MCPS,            //its solid
@@ -128,52 +136,10 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
                     0,                       //copy number
                     checkOverlaps);          //overlaps checking
 
-  //
-  // Hole
-  //
-
-  G4double Cut_thickness = (world_length-MCP_thickness)/2;
-  G4double rotate = CLHEP::pi*hole_rotate/180;
-
-  G4VSolid* MCP_Cut = new G4Tubs("MCP_Cut", 0., MCP_radius*2, Cut_thickness/2, 0., 2*Pi);
-
-  G4VSolid* holeS_pre = new G4Tubs("hole_pre", 0., hole_radius, hole_length/2, 0., 2*Pi);
-
-  CLHEP::HepRotationX RotX_plus = CLHEP::HepRotationX(rotate);
-  CLHEP::HepRotationX RotX_minus  = CLHEP::HepRotationX(-rotate);
-  G4RotationMatrix* Rot_minus = new G4RotationMatrix(RotX_minus);
-  G4RotationMatrix* Rot_plus  = new G4RotationMatrix(RotX_plus);
-  G4SubtractionSolid* holeS_cut1 = new G4SubtractionSolid("hole_cut1", holeS_pre, MCP_Cut, Rot_minus, 
-                              G4ThreeVector(0.,0.,((Cut_thickness+MCP_thickness)/2)/cos(rotate)));
-  G4SubtractionSolid* holeS = new G4SubtractionSolid("hole", holeS_cut1, MCP_Cut, Rot_minus, 
-                              G4ThreeVector(0.,0.,-((Cut_thickness+MCP_thickness)/2)/cos(rotate)));
-  
-  holeLV =                         
-    new G4LogicalVolume(holeS,            //its solid
-                        Galactic,             //its material
-                        "hole");         //its name  
-  
-  new G4PVPlacement(Rot_plus,                       //no rotation
-                    G4ThreeVector(),         //at (0,0,0)
-                    holeLV,                //its logical volume
-                    "hole",              //its name
-                    MCPLV,              //its mother  volume
-                    false,                   //no boolean operation
-                    0,                       //copy number
-                    checkOverlaps);          //overlaps checking
-
-  //always return the physical World
-  //
-
   G4VisAttributes* MCP_visAttributes = new G4VisAttributes;
   MCP_visAttributes->SetVisibility(true);
-  MCP_visAttributes->SetColor(1., 1., 0., 0.5);
+  MCP_visAttributes->SetColor(1., 1., 0., 0.2);
   MCPLV->SetVisAttributes(MCP_visAttributes);
-
-  G4VisAttributes* hole_visAttributes = new G4VisAttributes;
-  hole_visAttributes->SetVisibility(true);
-  hole_visAttributes->SetColor(0.2, 0.8, 0., 0.7);
-  holeLV->SetVisAttributes(hole_visAttributes);
 
   return worldPV;
 }
@@ -189,7 +155,7 @@ void MCPDetectorConstruction::ConstructSDandField(){
 
   //G4FieldManager* globalFieldMgr = G4TransportationManager::GetTransportationManager()->GetFieldManager();
   G4FieldManager* localFieldMgr = new G4FieldManager(eleField);
-  holeLV->SetFieldManager(localFieldMgr, true);
+  worldLV->SetFieldManager(localFieldMgr, true);
   G4EqMagElectricField* fEquation = new G4EqMagElectricField(eleField);
   G4DormandPrince745* fStepper = new G4DormandPrince745(fEquation, 8);
   //globalFieldMgr->SetDetectorField(eleField);

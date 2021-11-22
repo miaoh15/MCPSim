@@ -5,6 +5,8 @@
 
 #include "G4LorentzConvertor.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4VSolid.hh"
+#include "G4TouchableHistoryHandle.hh"
 
 #include "TLorentzVector.h"
 #include "TRandom.h"
@@ -359,7 +361,8 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
                 G4double theta = PolarDis->GetRandom(random, nullptr);
                 G4double phi = random->Uniform(0., 2*pi);
                 G4ThreeVector Mom(SecMom*sin(theta)*cos(phi), SecMom*sin(theta)*sin(phi), SecMom*cos(theta));
-                Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit());
+                //Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit());
+                Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()).unit());
 
                 G4LorentzVector Electron(Mom, InvEnergy);
                 DP_tmp = new G4DynamicParticle(electron, Electron);
@@ -376,7 +379,8 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
                 G4double theta = PolarDis->GetRandom(random, nullptr);
                 G4double phi = random->Uniform(0., 2*pi);
                 G4ThreeVector Mom(SecMom*sin(theta)*cos(phi), SecMom*sin(theta)*sin(phi), SecMom*cos(theta));
-                Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit());
+                //Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit());
+                Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()).unit());
 
                 G4LorentzVector Electron(Mom, InvEnergy);
                 DP_tmp = new G4DynamicParticle(electron, Electron);
@@ -393,7 +397,8 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
                 G4double theta = PolarDis->GetRandom(random, nullptr);
                 G4double phi = random->Uniform(0., 2*pi);
                 G4ThreeVector Mom(SecMom*sin(theta)*cos(phi), SecMom*sin(theta)*sin(phi), SecMom*cos(theta));
-                Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit());
+                //Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()->GetPosition()).unit());
+                Mom.rotateUz(GetNormalDirection(step->GetPostStepPoint()).unit());
 
                 G4LorentzVector Electron(Mom, InvEnergy);
                 DP_tmp = new G4DynamicParticle(electron, Electron);
@@ -404,6 +409,18 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
         }
         else cout<<"Fatal Error: type has not been got properly !!!"<<endl;
     //}
+}
+
+G4ThreeVector MCPSecondaryElectron::GetNormalDirection(G4StepPoint * StepPoint)
+{
+
+    auto touchable = StepPoint->GetTouchable();
+	auto solid = touchable->GetSolid();
+	auto worldPos = StepPoint->GetPosition();
+	auto localPos = touchable->GetHistory()->GetTopTransform().TransformPoint(worldPos);
+	auto localnormal = solid->SurfaceNormal(localPos);
+
+    return localnormal;
 }
 
 G4ThreeVector MCPSecondaryElectron::GetNormalDirection(G4ThreeVector x0){

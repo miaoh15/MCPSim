@@ -75,6 +75,7 @@
         "vertices": "cpp",
         "polygon": "cpp",
         "bitset": "cpp",
-        "regex": "cpp"
+        "regex": "cpp",
+        "file": "cpp"
     }
 }
