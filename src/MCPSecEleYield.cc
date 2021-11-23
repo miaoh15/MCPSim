@@ -63,6 +63,7 @@ MCPSecEleYield::~MCPSecEleYield(){}
 G4double MCPSecEleYield::GetYieldER(G4double ini_energy){
 
     if(ini_energy<=0.) return 0.;
+    if(ini_energy/CLHEP::eV>=1e4) return 0.;
 
     G4double energy = ini_energy/CLHEP::eV;
 
@@ -90,6 +91,7 @@ G4double MCPSecEleYield::GetYieldER(G4double ini_energy){
 G4double MCPSecEleYield::GetYieldRD(G4double ini_energy){
 
     if(ini_energy<=0.) return 0.;
+    if(ini_energy/CLHEP::eV>=1e4) return 0.;
 
     G4double energy = ini_energy/CLHEP::eV;
 
@@ -117,6 +119,7 @@ G4double MCPSecEleYield::GetYieldRD(G4double ini_energy){
 G4double MCPSecEleYield::GetYieldTS(G4double ini_energy){
 
     if(ini_energy<=0.) return 0.;
+    if(ini_energy/CLHEP::eV>=1e4) return 0.;
 
     G4double energy = ini_energy/CLHEP::eV;
 
