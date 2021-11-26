@@ -18,19 +18,18 @@ class MCPParameters;
 
 class MCPDetectorConstruction : public G4VUserDetectorConstruction
 {
-  public:
-    MCPDetectorConstruction();
-    virtual ~MCPDetectorConstruction();
+	public:
+		MCPDetectorConstruction();
+		virtual ~MCPDetectorConstruction();
 
-    virtual G4VPhysicalVolume* Construct();
-    virtual void ConstructSDandField();
-    G4ThreeVector AxisDirection;
-  
-  private:
-    MCPParameters* parameters;
+		virtual G4VPhysicalVolume* Construct();
+		virtual void ConstructSDandField();
+		G4ThreeVector AxisDirection;
+	
+	private:
+		MCPParameters* parameters;
 
-    G4LogicalVolume* worldLV;
-    G4LogicalVolume* holeLV;
+		G4LogicalVolume* worldLV;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

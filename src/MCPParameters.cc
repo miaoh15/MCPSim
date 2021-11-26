@@ -16,11 +16,14 @@ MCPParameters::MCPParameters()
     // Geometry
 
     /* Geometry */
-    m_MCP_thickness = 0.38*mm;
-    m_MCP_radius = 3e-2*mm;
-    m_hole_radius = 4.5e-3*mm;
+    m_MCP_thickness = 0.48*mm;
+    m_MCP_radius = 5e-2*mm;
+    m_hole_radius = 5.*um;
     m_hole_length = 1*mm;
-    m_hole_rotate = 6.; //Unit: degree
+    m_hole_rotate = 5.5; //Unit: degree
+    m_electrode_thickness = 1000*nm;
+    m_electrode_depth_in_hole = 3*um;
+    m_electrode_thick_in_hole = 1000*nm;
 
     /* World */
     m_world_length = 1.*mm;
