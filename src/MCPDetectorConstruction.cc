@@ -63,10 +63,16 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 	G4double hole_length = parameters->m_hole_length;
 	G4double hole_rotate = parameters->m_hole_rotate;
 
+	G4double angle_hole = parameters->m_angle_hole*pi/180.;
+	G4double distance_hole = parameters->m_distance_hole;
+
 	// electrode
 	G4double electrode_thickness = parameters->m_electrode_thickness;
 	G4double pos_electrode = (electrode_thickness+MCP_thickness)/2.;
 	G4double electrode_hole_radius = hole_radius-parameters->m_electrode_thick_in_hole;
+	G4double electrode_depth_in_hole = parameters->m_electrode_depth_in_hole;
+
+	G4double MCPTotal_thickness = 2.*electrode_thickness+MCP_thickness;
 
 	G4String name,symbol;
 	G4double a;  // mass of a mole;
@@ -117,7 +123,7 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 	// MCP
 	//
 
-	G4VSolid* MCPTotalS = new G4Tubs("MCPTotal", 0., MCP_radius, MCP_thickness/2.+electrode_thickness, 0., 2*pi);
+	G4VSolid* MCPTotalS = new G4Tubs("MCPTotal", 0., MCP_radius, MCPTotal_thickness/2., 0., 2*pi);
 
 	G4LogicalVolume* MCPTotalLV = new G4LogicalVolume(MCPTotalS, Galactic, "MCPTotal");
 
@@ -127,11 +133,20 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 
 	G4double rotate = CLHEP::pi*hole_rotate/180;
 	CLHEP::HepRotationX RotX_plus = CLHEP::HepRotationX(rotate);
-	G4RotationMatrix* Rot_plus  = new G4RotationMatrix(RotX_plus);
+	G4RotationMatrix* Rot_plus = new G4RotationMatrix(RotX_plus);
+	CLHEP::HepRotationX RotX_minus = CLHEP::HepRotationX(-rotate);
+	G4RotationMatrix* Rot_minus = new G4RotationMatrix(RotX_minus);
 
 	G4VSolid* MCPS_pre = new G4Tubs("MCP_pre", 0., MCP_radius, MCP_thickness/2, 0., 2*pi);
 
 	G4SubtractionSolid* MCPS = new G4SubtractionSolid("MCP",MCPS_pre,holeS,Rot_plus,G4ThreeVector(0,0,0));
+
+	for(int i=0; i<6; i++){
+		G4double angle = i*angle_hole;
+		G4SubtractionSolid* MCP_subtraction = new G4SubtractionSolid("MCP_subtraction", 
+			MCPS, holeS, Rot_plus, G4ThreeVector(distance_hole*std::cos(angle), distance_hole*std::sin(angle), 0.));
+		MCPS = MCP_subtraction;
+	}
 
 	G4LogicalVolume* MCPLV =                         
 		new G4LogicalVolume(MCPS,            //its solid
@@ -147,15 +162,32 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 					0,                       //copy number
 					checkOverlaps);          //overlaps checking
 
-	// Electrode
+	//
+	// Electrode in surface
+	//
 	G4VSolid* hole_cut = 
 		new G4Tubs("hole_cut", 0., electrode_hole_radius, hole_length/2., 0., 2*pi);
 	G4VSolid* electrodeS_pre = 
 		new G4Tubs("electrode_pre", 0., MCP_radius, electrode_thickness/2., 0., 2*pi);
 	G4VSolid* electrodeS_left = 
 		new G4SubtractionSolid("electrode_left",electrodeS_pre, hole_cut, Rot_plus, G4ThreeVector(0.,0.,pos_electrode));
+	for(int i=0; i<6; i++){
+		G4double angle = i*angle_hole;
+		G4SubtractionSolid* electrode_left_subtraction = new G4SubtractionSolid("electrode_left_subtraction", 
+			electrodeS_left, hole_cut, Rot_plus, 
+			G4ThreeVector(distance_hole*std::cos(angle), distance_hole*std::sin(angle), pos_electrode));
+		electrodeS_left = electrode_left_subtraction;
+	}
+
 	G4VSolid* electrodeS_right = 
 		new G4SubtractionSolid("electrode_right",electrodeS_pre, hole_cut, Rot_plus, G4ThreeVector(0.,0.,-pos_electrode));
+	for(int i=0; i<6; i++){
+		G4double angle = i*angle_hole;
+		G4SubtractionSolid* electrode_right_subtraction = new G4SubtractionSolid("electrode_right_subtraction", 
+			electrodeS_right, hole_cut, Rot_plus, 
+			G4ThreeVector(distance_hole*std::cos(angle), distance_hole*std::sin(angle), -pos_electrode));
+		electrodeS_right = electrode_right_subtraction;
+	}
 
 	G4LogicalVolume* electrodeLV_left = 
 		new G4LogicalVolume(electrodeS_left, Al, "electrode_left");
@@ -181,6 +213,45 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 					0, 
 					checkOverlaps);
 
+	//
+	// Electrode in hole
+	//
+	G4double distance_to_sur = (MCPTotal_thickness-electrode_thickness)/std::cos(rotate);
+
+	G4VSolid* electrodeS_hole1 = new G4SubtractionSolid("electrode_hole1", 
+		holeS, MCPTotalS, Rot_minus, G4ThreeVector(0.,0.,-distance_to_sur));
+	G4VSolid* electrodeS_hole2 = new G4SubtractionSolid("electrode_hole2", 
+		electrodeS_hole1, MCPTotalS, Rot_minus, G4ThreeVector(0.,0.,distance_to_sur));
+	G4VSolid* MCP_cut = new G4Tubs("MCP_cut", 
+		0., MCP_radius, MCPTotal_thickness/2.-electrode_thickness-electrode_depth_in_hole, 0., 2*pi);
+	G4VSolid* electrodeS_hole3 = new G4SubtractionSolid("electrode_hole3", 
+		electrodeS_hole2, MCP_cut, Rot_minus, G4ThreeVector());
+	G4VSolid* electrodeS_hole = new G4SubtractionSolid("electrode_hole", 
+		electrodeS_hole3, hole_cut, 0, G4ThreeVector());
+
+	G4LogicalVolume* electrodeLV_hole = new G4LogicalVolume(electrodeS_hole, Al, "electrode_hole");
+
+	new G4PVPlacement(Rot_plus,
+					G4ThreeVector(),
+					electrodeLV_hole,
+					"electrode_hole",
+					MCPTotalLV,
+					false,
+					0,
+					checkOverlaps);
+
+	for(int i=0; i<6; i++){
+		G4double angle = i*angle_hole;
+		new G4PVPlacement(Rot_plus,
+						G4ThreeVector(distance_hole*std::cos(angle), distance_hole*std::sin(angle), 0.),
+						electrodeLV_hole,
+						"electrode_hole",
+						MCPTotalLV,
+						false,
+						0,
+						checkOverlaps);
+	}
+
 	// Visual settings
 	G4VisAttributes* MCPTotal_visAttributes = new G4VisAttributes;
 	MCPTotal_visAttributes->SetVisibility(false);
@@ -197,6 +268,7 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 	ele_visAttributes->SetColor(1., 0., 0., 0.3);
 	electrodeLV_left->SetVisAttributes(ele_visAttributes);
 	electrodeLV_right->SetVisAttributes(ele_visAttributes);
+	electrodeLV_hole->SetVisAttributes(ele_visAttributes);
 
 	return worldPV;
 }

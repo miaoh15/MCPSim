@@ -16,24 +16,26 @@ MCPParameters::MCPParameters()
     // Geometry
 
     /* Geometry */
-    m_MCP_thickness = 0.48*mm;
-    m_MCP_radius = 5e-2*mm;
-    m_hole_radius = 5.*um;
-    m_hole_length = 1*mm;
+    m_MCP_thickness = 0.48*m;
+    m_MCP_radius = 5e-2*m;
+    m_hole_radius = 3.*mm;
+    m_hole_length = 1.*m;
     m_hole_rotate = 5.5; //Unit: degree
-    m_electrode_thickness = 1000*nm;
-    m_electrode_depth_in_hole = 3*um;
-    m_electrode_thick_in_hole = 1000*nm;
+    m_electrode_thickness = 200*um;
+    m_electrode_depth_in_hole = 3*mm;
+    m_electrode_thick_in_hole = 200*um;
+    m_distance_hole = 8*mm;
+    m_angle_hole = 60.;
 
     /* World */
-    m_world_length = 1.*mm;
-    m_world_radius = 0.1*mm;
+    m_world_length = 1.*m;
+    m_world_radius = 0.1*m;
 
     /* Electric Field */
     m_ElectricField = true;
     m_FieldType = "Uniform"; //Uniform - Uniform field; Map - Real field
     m_FieldMap = "";
-    m_Strength = 800/0.38*(volt/mm);
+    m_Strength = 800/0.38*(volt/m);
 
     // Physics
     m_EMProcess = true;

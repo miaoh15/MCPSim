@@ -28,6 +28,8 @@ class MCPParameters
     G4double m_electrode_thickness;
     G4double m_electrode_depth_in_hole;
     G4double m_electrode_thick_in_hole;
+    G4double m_distance_hole;
+    G4double m_angle_hole;
 
     /* World */
     G4double m_world_length;
