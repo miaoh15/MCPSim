@@ -43,6 +43,7 @@ class MCPHistoManager{
     // For record information
     void SetValuePre(const G4Track* track);
     void SetValuePost(const G4Track* track);
+    void SetSDHit(G4Step* step);
 
     // Record SEY
     void FillSEY(G4double _ERSEY, G4double _RDSEY, G4double _TSSEY);
@@ -72,6 +73,8 @@ class MCPHistoManager{
     vint Pdg;
     vFV P;
     vFV Pos;
+    vFV detP;
+    vFV detPos;
     vdbl kEnergy;
     vstr CreatorProcess;
     vFV P_e;

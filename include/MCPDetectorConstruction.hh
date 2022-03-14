@@ -30,6 +30,7 @@ class MCPDetectorConstruction : public G4VUserDetectorConstruction
 		MCPParameters* parameters;
 
 		G4LogicalVolume* worldLV;
+		G4LogicalVolume* detectorLV;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

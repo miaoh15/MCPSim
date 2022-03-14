@@ -50,6 +50,8 @@ void MCPHistoManager::ClearVector(){
   Pdg.clear();
   P.clear();
   Pos.clear();
+  detP.clear();
+  detPos.clear();
   kEnergy.clear();
   kEnergy_e.clear();
   P_e.clear();
@@ -74,6 +76,8 @@ void MCPHistoManager::SetBranch(){
     fHistoManager->SetBranch("Pdg", Pdg);
     fHistoManager->SetBranch("P", P);
     fHistoManager->SetBranch("Pos", Pos);
+    fHistoManager->SetBranch("detP", detP);
+    fHistoManager->SetBranch("detPos", detPos);
     fHistoManager->SetBranch("kEnergy", kEnergy);
     fHistoManager->SetBranch("kEnergy_e", kEnergy_e);
     fHistoManager->SetBranch("P_e", P_e);
@@ -180,6 +184,26 @@ void MCPHistoManager::SetValuePost(const G4Track* track){
 
         FillSEY(ERInitYield, RDInitYield, TSInitYield);
     }
+}
+
+void MCPHistoManager::SetSDHit(G4Step* step){
+
+  G4bool Enter = step->IsFirstStepInVolume();
+
+  G4Track* track = step->GetTrack();
+
+  if(Enter){
+    const G4ThreeVector momentum = track->GetMomentum();
+    G4double m = track->GetDefinition()->GetPDGMass()/eV;
+    const G4double kinEnergy = track->GetKineticEnergy();
+    G4double E = kinEnergy/eV+m;
+    detP.push_back(FV(momentum.getX()/eV, momentum.getY()/eV, momentum.getZ()/eV, E));
+
+    const G4ThreeVector position = track->GetPosition();
+
+    detPos.push_back(FV(position.getX(), position.getY(), position.getZ(), track->GetGlobalTime()/ns));
+    step->GetTrack()->SetTrackStatus(fStopAndKill);
+  }
 }
 
 void MCPHistoManager::FillSEY(G4double _ERSEY, G4double _RDSEY, G4double _TSSEY){

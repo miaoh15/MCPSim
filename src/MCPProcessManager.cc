@@ -43,7 +43,7 @@ void MCPProcessManager::PreUserTrackingAction(const G4Track* track){
 
     if(parameters->Verbose>=3) cout<<"*****************Track*********************"<<endl;
 
-    if(track->GetTrackID()%100000 == 0) cout<<"The "<<track->GetTrackID()<<"th track."<<endl;
+    if(track->GetTrackID()%10000 == 0) cout<<"The "<<track->GetTrackID()<<"th track."<<endl;
 
     //if (track->GetTrackID() == 1) return;
 
@@ -76,6 +76,11 @@ void MCPProcessManager::UserSteppingAction(const G4Step* step){
     //cout<<"Energy deposited: "<<step->GetTotalEnergyDeposit()/CLHEP::eV<<endl;
     cout<<"Step Energy: "<<track->GetKineticEnergy()/CLHEP::eV<<endl;
   }
+}
+
+G4bool MCPProcessManager::ProcessHits(G4Step* step){
+    fHistoManager->SetSDHit(step);
+    return true;
 }
 
 MCPProcessManager* MCPProcessManager::GetProcessManager(){

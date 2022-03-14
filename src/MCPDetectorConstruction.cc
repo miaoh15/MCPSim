@@ -4,6 +4,7 @@
 #include "MCPDetectorConstruction.hh"
 #include "MCPParameters.hh"
 #include "MCPElectricField.hh"
+#include "MCPReadout.hh"
 
 #include "G4RunManager.hh"
 #include "G4NistManager.hh"
@@ -15,6 +16,7 @@
 #include "G4SubtractionSolid.hh"
 #include "G4ThreeVector.hh"
 #include "G4RotationMatrix.hh"
+#include "G4SDManager.hh"
 
 #include "G4VisAttributes.hh"
 
@@ -252,6 +254,18 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 						checkOverlaps);
 	}
 
+	G4double detector_thick = 0.1*mm;
+	G4VSolid* detectorS = new G4Tubs("detector",0., MCP_radius, detector_thick/2., 0., 2*pi);
+	detectorLV = new G4LogicalVolume(detectorS, Al, "detector");
+	new G4PVPlacement(0,
+					G4ThreeVector(0., 0., (MCPTotal_thickness+detector_thick)/2.),
+					detectorLV,
+					"detector",
+					worldLV,
+					false,
+					0,
+					checkOverlaps);
+
 	// Visual settings
 	G4VisAttributes* MCPTotal_visAttributes = new G4VisAttributes;
 	MCPTotal_visAttributes->SetVisibility(false);
@@ -265,7 +279,7 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 
 	G4VisAttributes* ele_visAttributes = new G4VisAttributes;
 	ele_visAttributes->SetVisibility(true);
-	ele_visAttributes->SetColor(1., 0., 0., 0.3);
+	ele_visAttributes->SetColor(0.5, 1., 0., 0.3);
 	electrodeLV_left->SetVisAttributes(ele_visAttributes);
 	electrodeLV_right->SetVisAttributes(ele_visAttributes);
 	electrodeLV_hole->SetVisAttributes(ele_visAttributes);
@@ -274,6 +288,10 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 }
 
 void MCPDetectorConstruction::ConstructSDandField(){
+
+	MCPReadout* readout = new MCPReadout("MCPDet/readout");
+	SetSensitiveDetector(detectorLV, readout);
+	G4SDManager::GetSDMpointer()->AddNewDetector(readout);
 
 	if(parameters->m_ElectricField){
 

@@ -25,6 +25,7 @@ class MCPProcessManager{
     void BeginOfEventAction();
     void EndOfEventAction();
     void UserSteppingAction(const G4Step* );
+    G4bool ProcessHits(G4Step*);
 
     void FillSEY(G4double ERSEY, G4double RDSEY, G4double TSSEY);
 
