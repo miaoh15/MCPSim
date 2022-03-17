@@ -19,6 +19,10 @@ class MCPParameters
 
     // Geometry
 
+    /* Global Control */
+    G4bool m_model_for_dev;
+    G4double m_zoom_in;
+
     /* Geometry */
     G4double m_MCP_thickness;
     G4double m_MCP_radius;
@@ -30,6 +34,9 @@ class MCPParameters
     G4double m_electrode_thick_in_hole;
     G4double m_distance_hole;
     G4double m_angle_hole;
+
+    /* Detector */
+    G4double m_detector_thick;
 
     /* World */
     G4double m_world_length;

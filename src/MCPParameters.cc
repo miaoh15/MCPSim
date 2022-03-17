@@ -15,27 +15,36 @@ MCPParameters::MCPParameters()
     fParameters = this;
     // Geometry
 
+    /* Global Control */
+    m_model_for_dev = false;
+    m_zoom_in = 1.;
+
+
     /* Geometry */
-    m_MCP_thickness = 0.48*mm;
-    m_MCP_radius = 5e-2*mm;
-    m_hole_radius = 3.*um;
-    m_hole_length = 1.*mm;
+    m_MCP_thickness = 0.48*mm*m_zoom_in;
+    m_MCP_radius = 5e-2*mm*m_zoom_in;
+    m_hole_radius = 3.*um*m_zoom_in;
+    m_hole_length = 1.*mm*m_zoom_in;
     m_hole_rotate = 5.5; //Unit: degree
-    m_electrode_thickness = 200*nm;
-    m_electrode_depth_in_hole = 3*um;
-    m_electrode_thick_in_hole = 200*nm;
-    m_distance_hole = 8*um;
+    m_electrode_thickness = 200*nm*m_zoom_in;
+    m_electrode_depth_in_hole = 3*um*m_zoom_in;
+    m_electrode_thick_in_hole = 200*nm*m_zoom_in;
+    m_distance_hole = 8*um*m_zoom_in;
     m_angle_hole = 60.;
 
+    /* Detector */
+    m_detector_thick = 0.01*mm*m_zoom_in;
+
     /* World */
-    m_world_length = 1.*mm;
-    m_world_radius = 0.1*mm;
+    m_world_length = 1.*mm*m_zoom_in;
+    m_world_radius = 0.1*mm*m_zoom_in;
 
     /* Electric Field */
     m_ElectricField = true;
     m_FieldType = "Uniform"; //Uniform - Uniform field; Map - Real field
     m_FieldMap = "";
-    m_Strength = 800/0.38*(volt/mm);
+    m_Strength = 800/0.48*(volt/mm);
+    m_Strength /= m_zoom_in;
 
     // Physics
     m_EMProcess = true;
@@ -66,7 +75,7 @@ MCPParameters::MCPParameters()
     m_c = 1.;
 
     // Simulation Settings
-    m_MaxTracks = -1;
+    m_MaxTracks = 5000;
 
     // Verbose level
     Verbose = 0; // 0-No 1-Run 2-Event 3-Track 4-Step

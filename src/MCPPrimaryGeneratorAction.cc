@@ -25,6 +25,8 @@ MCPPrimaryGeneratorAction::MCPPrimaryGeneratorAction()
 {
   parameters = MCPParameters::GetParameters();
 
+  random = MCPRandomSvc::GetRandomSvc()->GetRandomROOT();
+
   G4int n_particle = 1;
   fParticleGun  = new G4ParticleGun(n_particle);
 
@@ -36,7 +38,6 @@ MCPPrimaryGeneratorAction::MCPPrimaryGeneratorAction()
   fParticleGun->SetParticleDefinition(particle);
   fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0.,0.,1.));
   fParticleGun->SetParticleEnergy(parameters->m_energy);
-  random = MCPRandomSvc::GetRandomSvc()->GetRandomROOT();
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -50,6 +51,14 @@ MCPPrimaryGeneratorAction::~MCPPrimaryGeneratorAction()
 
 void MCPPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
+  if(parameters->m_model_for_dev){
+    G4double preEnergy = random->Uniform(0., 10000.)*CLHEP::eV;
+    fParticleGun->SetParticleEnergy(preEnergy);
+
+    G4double theta = random->Uniform(-CLHEP::pi/2., CLHEP::pi/2.);
+    fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0.,sin(theta),cos(theta)));
+  }
+  
   TF1* rho = new TF1("rho", "x", 0, parameters->m_hole_radius);
 
   G4double R = rho->GetRandom(0, parameters->m_hole_radius, random, nullptr);
@@ -57,6 +66,8 @@ void MCPPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   random->Circle(x,y,R);
 
   fParticleGun->SetParticlePosition(G4ThreeVector(x,-(parameters->m_MCP_thickness/2)*tan(CLHEP::pi*parameters->m_hole_rotate/180)+y,parameters->m_positionZ));
+
+  if(parameters->m_model_for_dev) fParticleGun->SetParticlePosition(G4ThreeVector(0., 0., -parameters->m_detector_thick/2.-0.1*CLHEP::mm));
 
   fParticleGun->GeneratePrimaryVertex(anEvent);
 }

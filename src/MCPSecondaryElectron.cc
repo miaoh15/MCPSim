@@ -88,7 +88,9 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
         if(condition){
             G4ThreeVector position = step.GetPostStepPoint()->GetPosition();
             G4ThreeVector momentum = track->GetMomentum();
-            G4double theta = momentum.angle(-GetNormalDirection(position));
+            G4double theta;
+            if(!parameters->m_model_for_dev) theta = momentum.angle(-GetNormalDirection(position));
+            else theta = momentum.angle(G4ThreeVector(0., 0., 1.));
 
             G4double energy = track->GetKineticEnergy();
             G4double coefficient = exp(parameters->m_LoverLambda*(1-cos(theta)));

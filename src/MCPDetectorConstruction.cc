@@ -121,6 +121,19 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 						0,                     //copy number
 						checkOverlaps);        //overlaps checking
 						
+	//
+	// Test model
+	//
+	if(parameters->m_model_for_dev){
+		G4VSolid* MCPTotalS = new G4Tubs("MCPTotal", 0., MCP_radius, parameters->m_detector_thick/2., 0., 2*pi);
+
+		G4LogicalVolume* MCPTotalLV = new G4LogicalVolume(MCPTotalS, Silicon_dioxide, "MCPTotal");
+
+		new G4PVPlacement(0, G4ThreeVector(), MCPTotalLV, "MCPTotal", worldLV, false, 0, checkOverlaps);
+
+		return worldPV;
+	}
+
 	//     
 	// MCP
 	//
@@ -254,7 +267,7 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 						checkOverlaps);
 	}
 
-	G4double detector_thick = 0.1*mm;
+	G4double detector_thick = parameters->m_detector_thick;
 	G4VSolid* detectorS = new G4Tubs("detector",0., MCP_radius, detector_thick/2., 0., 2*pi);
 	detectorLV = new G4LogicalVolume(detectorS, Al, "detector");
 	new G4PVPlacement(0,
@@ -288,6 +301,8 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 }
 
 void MCPDetectorConstruction::ConstructSDandField(){
+
+	if(parameters->m_model_for_dev) return;
 
 	MCPReadout* readout = new MCPReadout("MCPDet/readout");
 	SetSensitiveDetector(detectorLV, readout);

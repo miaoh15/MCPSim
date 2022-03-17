@@ -193,6 +193,11 @@ void MCPHistoManager::SetSDHit(G4Step* step){
   G4Track* track = step->GetTrack();
 
   if(Enter){
+    /*cout<<"TrackID: "<<track->GetTrackID()<<endl;
+    cout<<"Momentum: "<<momentum<<endl;
+    cout<<"Process: "<<track->GetCreatorProcess()->GetProcessName()<<endl;
+    cout<<"Length: "<<track->GetTrackLength()<<endl;
+    cout<<"Ek: "<<track->GetKineticEnergy()<<endl;*/
     const G4ThreeVector momentum = track->GetMomentum();
     G4double m = track->GetDefinition()->GetPDGMass()/eV;
     const G4double kinEnergy = track->GetKineticEnergy();
