@@ -6,6 +6,8 @@
 #include "G4ParticleDefinition.hh"
 #include "MCPParameters.hh"
 
+#include "TSpline.h"
+
 using namespace std;
 
 class MCPSecEleYield
@@ -30,6 +32,10 @@ class MCPSecEleYield
 
     vector<G4double> m_TSEnergy;
     vector<G4double> m_TSYield;
+
+    TSpline3* spERSEY;
+    TSpline3* spRDSEY;
+    TSpline3* spTSSEY;
 
     MCPParameters* parameters;
 };

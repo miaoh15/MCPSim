@@ -83,7 +83,7 @@ G4double MCPSecEleSpectrum::GetSecEnergyER(G4double ini_energy){
     G4double energy = ini_energy/CLHEP::eV;
 
     ERSpectrum->SetParameters(energy, parameters->m_ERSigma);
-    ERSpectrum->SetRange(0, energy);
+    ERSpectrum->SetRange(energy-5.*parameters->m_ERSigma, energy);
 
     G4double SecEnergy = 11000.;
 
@@ -116,7 +116,7 @@ G4double MCPSecEleSpectrum::GetSecEnergyTS(G4double ini_energy){
 
     G4double energy = ini_energy/CLHEP::eV;
 
-    TSSpectrum->SetRange(0., energy);
+    TSSpectrum->SetRange(0., 100.);
 
     G4double SecEnergy = 11000.;
 

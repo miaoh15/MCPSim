@@ -17,7 +17,7 @@ MCPParameters::MCPParameters()
 
     /* Global Control */
     m_model_for_dev = false;
-    m_zoom_in = 1.;
+    m_zoom_in = 1000.;
 
 
     /* Geometry */

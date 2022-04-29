@@ -55,6 +55,25 @@ MCPSecEleYield::MCPSecEleYield(/*G4ParticleDefinition* particle*/)
                 i++;
             }
         }
+
+        // Create TSpline for eval
+        double aEREnergy[1000];
+        memcpy(aEREnergy, &m_EREnergy[0], m_EREnergy.size()*sizeof(m_EREnergy[0]));
+        double aERYield[1000];
+        memcpy(aERYield, &m_ERYield[0], m_ERYield.size()*sizeof(m_ERYield[0]));
+        spERSEY = new TSpline3("spERSEY", aEREnergy, aERYield, m_EREnergy.size());
+
+        double aRDEnergy[1000];
+        memcpy(aRDEnergy, &m_RDEnergy[0], m_RDEnergy.size()*sizeof(m_RDEnergy[0]));
+        double aRDYield[1000];
+        memcpy(aRDYield, &m_RDYield[0], m_RDYield.size()*sizeof(m_RDYield[0]));
+        spRDSEY = new TSpline3("spRDSEY", aRDEnergy, aRDYield, m_RDEnergy.size());
+
+        double aTSEnergy[1000];
+        memcpy(aTSEnergy, &m_TSEnergy[0], m_TSEnergy.size()*sizeof(m_TSEnergy[0]));
+        double aTSYield[1000];
+        memcpy(aTSYield, &m_TSYield[0], m_TSYield.size()*sizeof(m_TSYield[0]));
+        spTSSEY = new TSpline3("spTSSEY", aTSEnergy, aTSYield, m_TSEnergy.size());
     }
 }
 
@@ -67,7 +86,7 @@ G4double MCPSecEleYield::GetYieldER(G4double ini_energy){
 
     G4double energy = ini_energy/CLHEP::eV;
 
-    G4double upper_limit = 0., lower_limit = 0., upper_yield = 0., lower_yield = 0.;
+    /*G4double upper_limit = 0., lower_limit = 0., upper_yield = 0., lower_yield = 0.;
     G4double yield = 0.;
 
     for(long unsigned int i=0; i<m_EREnergy.size(); i++){
@@ -80,12 +99,14 @@ G4double MCPSecEleYield::GetYieldER(G4double ini_energy){
 
             break;
         }
-    }
+    }*/
 
     //yield = exp(log(lower_yield)+(log(upper_yield)-log(lower_yield))*((energy-lower_limit)/(upper_limit-lower_limit)));
-    yield = (lower_yield+(upper_yield-lower_yield)*((energy-lower_limit)/(upper_limit-lower_limit)));
+    //yield = (lower_yield+(upper_yield-lower_yield)*((energy-lower_limit)/(upper_limit-lower_limit)));
 
-    return yield;
+    //return yield;
+
+    return spERSEY->Eval(energy);
 }
 
 G4double MCPSecEleYield::GetYieldRD(G4double ini_energy){
@@ -95,7 +116,7 @@ G4double MCPSecEleYield::GetYieldRD(G4double ini_energy){
 
     G4double energy = ini_energy/CLHEP::eV;
 
-    G4double upper_limit = 0., lower_limit = 0., upper_yield = 0., lower_yield = 0.;
+    /*G4double upper_limit = 0., lower_limit = 0., upper_yield = 0., lower_yield = 0.;
     G4double yield = 0.;
 
     for(long unsigned int i=0; i<m_RDEnergy.size(); i++){
@@ -108,12 +129,14 @@ G4double MCPSecEleYield::GetYieldRD(G4double ini_energy){
 
             break;
         }
-    }
+    }*/
 
     //yield = exp(log(lower_yield)+(log(upper_yield)-log(lower_yield))*((energy-lower_limit)/(upper_limit-lower_limit)));
-    yield = (lower_yield+(upper_yield-lower_yield)*((energy-lower_limit)/(upper_limit-lower_limit)));
+    //yield = (lower_yield+(upper_yield-lower_yield)*((energy-lower_limit)/(upper_limit-lower_limit)));
 
-    return yield; 
+    //return yield;
+
+    return spRDSEY->Eval(energy);
 }
 
 G4double MCPSecEleYield::GetYieldTS(G4double ini_energy){
@@ -123,7 +146,7 @@ G4double MCPSecEleYield::GetYieldTS(G4double ini_energy){
 
     G4double energy = ini_energy/CLHEP::eV;
 
-    G4double upper_limit = 0., lower_limit = 0., upper_yield = 0., lower_yield = 0.;
+    /*G4double upper_limit = 0., lower_limit = 0., upper_yield = 0., lower_yield = 0.;
     G4double yield = 0.;
 
     for(long unsigned int i=0; i<m_TSEnergy.size(); i++){
@@ -136,12 +159,14 @@ G4double MCPSecEleYield::GetYieldTS(G4double ini_energy){
 
             break;
         }
-    }
+    }*/
 
     //yield = exp(log(lower_yield)+(log(upper_yield)-log(lower_yield))*((energy-lower_limit)/(upper_limit-lower_limit)));
-    yield = (lower_yield+(upper_yield-lower_yield)*((energy-lower_limit)/(upper_limit-lower_limit)));
+    //yield = (lower_yield+(upper_yield-lower_yield)*((energy-lower_limit)/(upper_limit-lower_limit)));
 
-    return yield;
+    //return yield;
+
+    return spTSSEY->Eval(energy);
 }
 
 G4double MCPSecEleYield::GetTotalInitYield(G4double energy){
