@@ -137,7 +137,7 @@ G4double MCPSecEleSpectrum::GetSecEnergyTS(G4double ini_energy){
 ////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////
-double CDF_scatter(double * x, double * par)
+double MCPSecEleSpectrum::CDF_scatter(double * x, double * par)
 {
     // par[0] is E_p
     // par[1] is sigma_e
@@ -147,7 +147,7 @@ double CDF_scatter(double * x, double * par)
     return term1 * term2;
 }
 
-double sample_scatter(double* x, double* par)
+double MCPSecEleSpectrum::sample_scatter(double* x, double* par)
 {
     // par[0] is E_p
     // par[1] is sigma_e
@@ -156,7 +156,7 @@ double sample_scatter(double* x, double* par)
     return sqrt(2) * par[1] * TMath::ErfInverse(term1) + par[0];
 }
 
-double CDF_inscatter(double * x, double * par)
+double  MCPSecEleSpectrum::CDF_inscatter(double * x, double * par)
 {
     // par[0] is E_p
     // par[1] is q
@@ -166,7 +166,7 @@ double CDF_inscatter(double * x, double * par)
     return term1 * term2;
 }
 
-double sample_inscatter(double* x, double* par)
+double  MCPSecEleSpectrum::sample_inscatter(double* x, double* par)
 {
     // par[0] is E_p
     // par[1] is q
@@ -175,7 +175,7 @@ double sample_inscatter(double* x, double* par)
     return pow(term1, 1.0 / (1 + par[1]));
 }
 
-double CDF_true_secondary(double * x, double * par)
+double  MCPSecEleSpectrum::CDF_true_secondary(double * x, double * par)
 {
     // par[0] is rho;
     // par[1] is kappa
@@ -185,7 +185,7 @@ double CDF_true_secondary(double * x, double * par)
     return term1 * term2;
 }
 
-double sample_true_secondary(double * x, double * par)
+double  MCPSecEleSpectrum::sample_true_secondary(double * x, double * par)
 {
     // par[0] is rho;
     // par[1] is kappa
