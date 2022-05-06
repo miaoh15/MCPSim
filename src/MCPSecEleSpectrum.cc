@@ -2,17 +2,24 @@
 #include "MCPDetectorConstruction.hh"
 #include "MCPRandomSvc.hh"
 
+#include <boost/math/special_functions/gamma.hpp>
+
 using namespace std;
 
 MCPSecEleSpectrum::MCPSecEleSpectrum(/*G4ParticleDefinition* particle*/)
 {
     parameters = MCPParameters::GetParameters();
 
-    ERSpectrum = new TF1("ERSpectrum", "TMath::Gaus(x, [0], [1])*(2/TMath::Erf([0]/(sqrt(2)*[1])))", 0, 10000);
-    RDSpectrum = new TF1("RDSpectrum", "(([1]+1)*pow(x, [1]))/pow([0],[1]+1)", 0, 10000);
-    TSSpectrum = new TF1("TSSpectrum", "pow(x, [0]-1)*exp(-x/[1])", 0, 10000);
+    Sample_ERSpectrum = new TF1("Sample_ERSpectrum", sample_scatter, 0, 10000, 2);
+    Sample_RDSpectrum = new TF1("Sample_RDSpectrum", sample_inscatter, 0, 10000, 2);
+    Sample_TSSpectrum = new TF1("Sample_TSSpectrum", sample_true_secondary, 0, 10000, 2);
 
-    TSSpectrum->SetParameters(parameters->m_TSRho, parameters->m_TSKappa);
+    CDF_ERSpectrum = new TF1("CDF_ERSpectrum", CDF_scatter, 0, 10000, 2);
+    CDF_RDSpectrum = new TF1("CDF_RDSpectrum", CDF_inscatter, 0, 10000, 2);
+    CDF_TSSpectrum = new TF1("CDF_TSSpectrum", CDF_true_secondary, 0, 10000, 2);
+
+    Sample_TSSpectrum->SetParameters(parameters->m_TSRho, parameters->m_TSKappa);
+    CDF_TSSpectrum->SetParameters(parameters->m_TSRho, parameters->m_TSKappa);
 
     random = MCPRandomSvc::GetRandomSvc()->GetRandomROOT();
 
@@ -81,32 +88,31 @@ MCPSecEleSpectrum::~MCPSecEleSpectrum(){}
 G4double MCPSecEleSpectrum::GetSecEnergyER(G4double ini_energy){
 
     G4double energy = ini_energy/CLHEP::eV;
-
-    ERSpectrum->SetParameters(energy, parameters->m_ERSigma);
-    ERSpectrum->SetRange(energy-5.*parameters->m_ERSigma, energy);
+    Sample_ERSpectrum->SetParameters(energy, parameters->m_ERSigma);
+    CDF_ERSpectrum->SetParameters(energy, parameters->m_ERSigma);
 
     G4double SecEnergy = 11000.;
 
-    while(SecEnergy > energy ){ 
-        SecEnergy = ERSpectrum->GetRandom(random, nullptr);
-        //SecEnergy = m_ERSpectrum->GetRandom();
+    double rr = random->Uniform();
+    while(SecEnergy > energy )
+    {
+        SecEnergy = Sample_ERSpectrum->Eval(rr * CDF_ERSpectrum->Eval(energy));
     }
-
     return SecEnergy*CLHEP::eV;
 }
 
 G4double MCPSecEleSpectrum::GetSecEnergyRD(G4double ini_energy){
 
     G4double energy = ini_energy/CLHEP::eV;
-
-    RDSpectrum->SetParameters(energy, parameters->m_RDq);
-    RDSpectrum->SetRange(0, energy);
+    Sample_RDSpectrum->SetParameters(energy, parameters->m_RDq);
+    CDF_RDSpectrum->SetParameters(energy, parameters->m_RDq);
 
     G4double SecEnergy = 11000.;
 
-    while(SecEnergy > energy){ 
-        SecEnergy = RDSpectrum->GetRandom(random, nullptr);
-        //SecEnergy = m_RDSpectrum->GetRandom(); 
+    double rr = random->Uniform();
+    while(SecEnergy > energy)
+    {
+        SecEnergy = Sample_RDSpectrum->Eval(rr * CDF_RDSpectrum->Eval(energy));
     }
 
     return SecEnergy*CLHEP::eV;
@@ -116,14 +122,77 @@ G4double MCPSecEleSpectrum::GetSecEnergyTS(G4double ini_energy){
 
     G4double energy = ini_energy/CLHEP::eV;
 
-    TSSpectrum->SetRange(0., 100.);
-
     G4double SecEnergy = 11000.;
 
-    while(SecEnergy > energy){ 
-        SecEnergy = TSSpectrum->GetRandom(random, nullptr);
-        //SecEnergy = m_TSSpectrum->GetRandom(); 
+    double rr = random->Uniform();
+    while(SecEnergy > energy)
+    {
+        SecEnergy = Sample_TSSpectrum->Eval(rr * CDF_TSSpectrum->Eval(100));
     }
-
     return SecEnergy*CLHEP::eV;
 }
+
+
+// 抽样函数
+////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////
+double CDF_scatter(double * x, double * par)
+{
+    // par[0] is E_p
+    // par[1] is sigma_e
+    double xx = x[0];
+    double term1 = 1.0 / TMath::Erf(par[0] / sqrt(2) * par[1]);
+    double term2 = 1 + TMath::Erf((xx - par[0])/(sqrt(2) * par[1]));
+    return term1 * term2;
+}
+
+double sample_scatter(double* x, double* par)
+{
+    // par[0] is E_p
+    // par[1] is sigma_e
+    double xx = x[0];
+    double term1 = xx * TMath::Erf(par[0] / (sqrt(2) * par[1])) - 1;
+    return sqrt(2) * par[1] * TMath::ErfInverse(term1) + par[0];
+}
+
+double CDF_inscatter(double * x, double * par)
+{
+    // par[0] is E_p
+    // par[1] is q
+    double xx = x[0];
+    double term1 = 1.0 / pow(par[0], par[1] + 1);
+    double term2 = pow(xx, par[1] + 1);
+    return term1 * term2;
+}
+
+double sample_inscatter(double* x, double* par)
+{
+    // par[0] is E_p
+    // par[1] is q
+    double xx = x[0];
+    double term1 = pow(par[0], par[1] + 1) * xx;
+    return pow(term1, 1.0 / (1 + par[1]));
+}
+
+double CDF_true_secondary(double * x, double * par)
+{
+    // par[0] is rho;
+    // par[1] is kappa
+    double xx = x[0];
+    double term1 = pow(par[1], par[0]);
+    double term2 = boost::math::tgamma_lower(par[0], xx / par[1]);
+    return term1 * term2;
+}
+
+double sample_true_secondary(double * x, double * par)
+{
+    // par[0] is rho;
+    // par[1] is kappa
+    double xx = x[0];
+    double var = xx / (pow(par[1], par[0]) * boost::math::tgamma(par[0]));
+    return par[1] * boost::math::gamma_p_inv(par[0], var);
+}
+////////////////////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////抽样函数/////////////////////////////////////////////////////////////////////////
+////////////////////////////////////////////////////////////////////////////////////////////////////////
