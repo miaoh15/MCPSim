@@ -43,7 +43,7 @@ void MCPProcessManager::PreUserTrackingAction(const G4Track* track){
 
     if(parameters->Verbose>=3) cout<<"*****************Track*********************"<<endl;
 
-    if(track->GetTrackID()%10000 == 0) cout<<"The "<<track->GetTrackID()<<"th track."<<endl;
+    if(track->GetTrackID()%100 == 0) cout<<"The "<<track->GetTrackID()<<"th track."<<endl;
 
     //if (track->GetTrackID() == 1) return;
 
