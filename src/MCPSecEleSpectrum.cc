@@ -93,9 +93,9 @@ G4double MCPSecEleSpectrum::GetSecEnergyER(G4double ini_energy){
 
     G4double SecEnergy = 11000.;
 
-    double rr = random->Uniform();
     while(SecEnergy > energy )
     {
+        double rr = random->Uniform();
         SecEnergy = Sample_ERSpectrum->Eval(rr * CDF_ERSpectrum->Eval(energy));
     }
     return SecEnergy*CLHEP::eV;
@@ -109,9 +109,9 @@ G4double MCPSecEleSpectrum::GetSecEnergyRD(G4double ini_energy){
 
     G4double SecEnergy = 11000.;
 
-    double rr = random->Uniform();
     while(SecEnergy > energy)
     {
+        double rr = random->Uniform();
         SecEnergy = Sample_RDSpectrum->Eval(rr * CDF_RDSpectrum->Eval(energy));
     }
 
@@ -124,9 +124,9 @@ G4double MCPSecEleSpectrum::GetSecEnergyTS(G4double ini_energy){
 
     G4double SecEnergy = 11000.;
 
-    double rr = random->Uniform();
     while(SecEnergy > energy)
     {
+        double rr = random->Uniform();
         SecEnergy = Sample_TSSpectrum->Eval(rr * CDF_TSSpectrum->Eval(100));
     }
     return SecEnergy*CLHEP::eV;
