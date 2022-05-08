@@ -18,7 +18,10 @@ else()
   find_package(Geant4 REQUIRED)
 endif()
 
-
+#----------------------------------------------------------------------------
+# Find Boost package
+#
+find_package(Boost REQUIRED)
 
 #----------------------------------------------------------------------------
 # Find ROOT modules
@@ -32,7 +35,8 @@ find_package(ROOT REQUIRED)
 include(${Geant4_USE_FILE})
 include_directories(${PROJECT_SOURCE_DIR}/include
                     ${Geant4_INCLUDE_DIR}
-                    ${ROOT_INCLUDE_DIRS})
+                    ${ROOT_INCLUDE_DIRS}
+		    ${Boost_INCLUDE_DIRS})
 
 #----------------------------------------------------------------------------
 # Locate sources and headers for this project
@@ -45,7 +49,7 @@ file(GLOB headers ${PROJECT_SOURCE_DIR}/include/*.hh)
 # Add the executable, and link it to the Geant4 libraries
 #
 add_executable(MCP MCP.cc ${sources} ${headers})
-target_link_libraries(MCP ${Geant4_LIBRARIES} ${ROOT_LIBRARIES} )
+target_link_libraries(MCP ${Geant4_LIBRARIES} ${ROOT_LIBRARIES} ${Boost_LIBRARIES} )
 
 #----------------------------------------------------------------------------
 # Copy all scripts to the build directory, i.e. the directory in which we
