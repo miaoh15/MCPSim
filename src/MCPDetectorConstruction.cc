@@ -322,13 +322,15 @@ void MCPDetectorConstruction::ConstructSDandField(){
 	G4DormandPrince745* fStepper = new G4DormandPrince745(fEquation, 8);
 	//globalFieldMgr->SetDetectorField(eleField);
 
-	auto fIntgrDriver = new G4IntegrationDriver<G4DormandPrince745>(1e-3*mm, fStepper, 8);
+	auto fIntgrDriver = new G4IntegrationDriver<G4DormandPrince745>(1e-4*mm, fStepper, 8);
 	G4ChordFinder* fChordFinder = new G4ChordFinder(fIntgrDriver);
 	//globalFieldMgr->SetChordFinder(fChordFinder);
 	localFieldMgr->SetChordFinder(fChordFinder);
 
 	//globalFieldMgr->GetChordFinder()->SetDeltaChord(1e-7*mm);
-	localFieldMgr->GetChordFinder()->SetDeltaChord(1e-7*mm);
+	localFieldMgr->GetChordFinder()->SetDeltaChord(1e-5*mm);
+	localFieldMgr->SetDeltaOneStep(1e-4*mm);
+	localFieldMgr->SetDeltaIntersection(1e-5*mm);
 
 	}
 

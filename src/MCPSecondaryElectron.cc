@@ -41,6 +41,7 @@ MCPSecondaryElectron::~MCPSecondaryElectron(){
 }
 
 G4VParticleChange* MCPSecondaryElectron::PostStepDoIt(const G4Track& track, const G4Step& step){
+
     fParticleChange.Initialize(track);
 
     if(CheckCondition(step)){
@@ -193,7 +194,13 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
     G4double TotalEnergy = 20*keV;
     G4double EleMass = electron->GetPDGMass();
 
+    int count=0;
     while(TotalEnergy>energy){
+        if(count > 0){
+            for(long unsigned int i=0; i<DP.size(); i++){
+                delete DP.at(i);
+            }
+        }
         DP.clear();
         TotalEnergy = 0.;
         if(parameters->Verbose>=4) cout<<"type: "<<type<<endl;
@@ -249,6 +256,8 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
             }
         }
         else cout<<"Fatal Error: type has not been got properly !!!"<<endl;
+
+        count++;
     }
 }
 

@@ -35,11 +35,11 @@ void MCPProcessManager::BeginOfEventAction(){
 }
 
 void MCPProcessManager::EndOfEventAction(){
-    fHistoManager->Fill();
+    //fHistoManager->Fill();
 }
 
 void MCPProcessManager::PreUserTrackingAction(const G4Track* track){
-    fHistoManager->SetValuePre(track);
+    //fHistoManager->SetValuePre(track);
 
     if(parameters->Verbose>=3) cout<<"*****************Track*********************"<<endl;
 
@@ -54,10 +54,13 @@ void MCPProcessManager::PreUserTrackingAction(const G4Track* track){
         cout<<"TrackID: "<<track->GetTrackID()<<endl;
         cout<<"Energy: "<<track->GetKineticEnergy()/CLHEP::eV<<endl;
     }
+
+    fHistoManager->ClearVector();
 }
 
 void MCPProcessManager::PostUserTrackingAction(const G4Track* track){
-    fHistoManager->SetValuePost(track);
+    //fHistoManager->SetValuePost(track);
+    fHistoManager->Fill();
 }
 
 void MCPProcessManager::FillSEY(G4double ERSEY, G4double RDSEY, G4double TSSEY){

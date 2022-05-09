@@ -17,7 +17,7 @@ MCPParameters::MCPParameters()
 
     /* Global Control */
     m_model_for_dev = false;
-    m_zoom_in = 1000.;
+    m_zoom_in = 1.;
 
 
     /* Geometry */
@@ -75,7 +75,7 @@ MCPParameters::MCPParameters()
     m_c = 1.;
 
     // Simulation Settings
-    m_MaxTracks = 5000;
+    m_MaxTracks = -1;
 
     // Verbose level
     Verbose = 0; // 0-No 1-Run 2-Event 3-Track 4-Step
