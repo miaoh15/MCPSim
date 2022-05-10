@@ -35,6 +35,8 @@ MCPSecondaryElectron::MCPSecondaryElectron( const G4String& name, G4ProcessType 
     fDetConstruction = detectorConstruction;
 
     fHistoManager = MCPHistoManager::GetHistoManager();
+
+    p_root = MyRoot::GetMyRootPointer();
 }
 
 MCPSecondaryElectron::~MCPSecondaryElectron(){
@@ -99,6 +101,8 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
             G4double RDSampleYield = fSecEleYield->GetYieldRD(energy);
             G4double TSSampleYield = fSecEleYield->GetYieldTS(energy);
             G4double TSInitYield = coefficient*TSSampleYield;
+
+            p_root->FillData(position, GetNormalDirection(position));
 
             G4double prob = random->Uniform();
 

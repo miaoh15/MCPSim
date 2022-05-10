@@ -13,6 +13,8 @@ MCPProcessManager::MCPProcessManager(){
     fProcessManager = this;
     parameters = MCPParameters::GetParameters();
     fHistoManager = MCPHistoManager::GetHistoManager();
+
+    p_root = MyRoot::GetMyRootPointer();
 }
 
 void MCPProcessManager::BeginOfRunAction(const G4Run* aRun){
@@ -22,11 +24,14 @@ void MCPProcessManager::BeginOfRunAction(const G4Run* aRun){
     fHistoManager->SetBranch();
     MCPRandomSvc::GetRandomSvc()->SetRandomSeedG4(clock());
 
+    p_root->Initialize();
 }
 
 void MCPProcessManager::EndOfRunAction(){
     fHistoManager->Write();
     fHistoManager->Close();
+
+    p_root->WriteClose();
 }
 
 void MCPProcessManager::BeginOfEventAction(){

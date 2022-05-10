@@ -14,7 +14,7 @@ class MyRoot
 public:
     MyRoot();
     ~MyRoot();
-    MyRoot * GetMyRootPointer();
+    static MyRoot * GetMyRootPointer();
     void Initialize();
     void FillData(const G4ThreeVector & pos, const G4ThreeVector & normal);
     void WriteClose();

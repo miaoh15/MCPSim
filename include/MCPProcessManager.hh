@@ -11,6 +11,8 @@
 #include <vector>
 #include <string>
 
+#include "MyRoot.hh"
+
 class MCPProcessManager{
     public:
 
@@ -33,6 +35,8 @@ class MCPProcessManager{
     MCPHistoManager* fHistoManager;
     MCPParameters* parameters;
     static MCPProcessManager* fProcessManager;
+
+    MyRoot * p_root;
 };
 
 #endif
