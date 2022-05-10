@@ -12,7 +12,7 @@
 #include "TRandom.h"
 #include "TF1.h"
 #include "TGenPhaseSpace.h"
-
+#include <iomanip>
 using namespace std;
 using namespace CLHEP;
 
@@ -257,7 +257,10 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
                 TotalEnergy += SecEnergy;
                 DP.push_back(DP_tmp);
                 //fHistoManager->FillDP(DP_tmp);
+                cout << "Sec Particle " << i << ": " << SecEnergy << endl;
             }
+            cout << "input energy: " << energy / eV << endl;
+            cout << "Total energy: " << TotalEnergy / eV << endl;
         }
         else cout<<"Fatal Error: type has not been got properly !!!"<<endl;
 
