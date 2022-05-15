@@ -75,7 +75,7 @@ MCPParameters::MCPParameters()
     m_c = 1.;
 
     // Simulation Settings
-    m_MaxTracks = 50000;
+    m_MaxTracks = 1000000;
 
     // Verbose level
     Verbose = 0; // 0-No 1-Run 2-Event 3-Track 4-Step
