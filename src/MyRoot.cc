@@ -25,9 +25,13 @@ void MyRoot::Initialize()
     tree1->Branch("normalX", &normalX, "normalX/D");
     tree1->Branch("normalY", &normalY, "normalY/D");
     tree1->Branch("normalZ", &normalZ, "normalZ/D");
+
+    tree2 = new TTree("tree2", "tree2");
+    tree2->Branch("num", &num_of_sec, "num/I");
+    tree2->Branch("process", process, "process[10]/C");
 }
 
-void MyRoot::FillData(const G4ThreeVector & pos, const G4ThreeVector & normal)
+void MyRoot::FillData1(const G4ThreeVector & pos, const G4ThreeVector & normal)
 {
     posX = pos.getX();
     posY = pos.getY();
@@ -40,9 +44,17 @@ void MyRoot::FillData(const G4ThreeVector & pos, const G4ThreeVector & normal)
     tree1->Fill();
 }
 
+void MyRoot::FillData2(int num, std::string pro)
+{
+    num_of_sec = num;
+    std::strcpy(process, pro.c_str());
+    tree2->Fill();
+}
+
 void MyRoot::WriteClose()
 {
     tree1->Write();
+    tree2->Write();
     root_file->Close();
 }
 
