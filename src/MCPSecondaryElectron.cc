@@ -102,7 +102,7 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
             G4double TSSampleYield = fSecEleYield->GetYieldTS(energy);
             G4double TSInitYield = coefficient*TSSampleYield;
 
-            p_root->FillData(position, GetNormalDirection(position));
+            p_root->FillData1(position, GetNormalDirection(position));
 
             G4double prob = random->Uniform();
 
@@ -119,11 +119,13 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
                 NSecEle = 1;
                 condition = true;
                 type = ER;
+                p_root->FillData2(1, "ER");
             }
             else if(gen == RD){
                 NSecEle = 1;
                 condition = true;
                 type = RD;
+                p_root->FillData2(1, "RD");
             }
             else if(gen == TS){
                 NSecEle = random->Poisson(TSInitYield/(1-ERSampleYield-RDSampleYield));
@@ -131,6 +133,7 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
                 else {
                     condition = true;
                     type = TS;
+                    p_root->FillData2(NSecEle, "TS");
                 }
             }
             else return false;
@@ -257,10 +260,20 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
                 TotalEnergy += SecEnergy;
                 DP.push_back(DP_tmp);
                 //fHistoManager->FillDP(DP_tmp);
-                cout << "Sec Particle " << i << ": " << SecEnergy << endl;
+//                cout << "Sec Particle " << i + 1 << ": " << SecEnergy / eV << endl;
             }
-            cout << "input energy: " << energy / eV << endl;
-            cout << "Total energy: " << TotalEnergy / eV << endl;
+            if (step->GetTrack()->GetTrackID() == 199992)
+            {
+                cout << "input energy: " << energy / eV << endl;
+                cout << "num secondary: " << NSecEle << endl;
+                for(int ss= 0; ss< NSecEle; ss++)
+                {
+                    cout << setw(15) << left << DP.at(ss)->GetKineticEnergy() /eV << "\t";
+                }
+                cout << "\n";
+            }
+//            cout << "input energy: " << energy / eV << endl;
+//            cout << "Total energy: " << TotalEnergy / eV << endl;
         }
         else cout<<"Fatal Error: type has not been got properly !!!"<<endl;
 
