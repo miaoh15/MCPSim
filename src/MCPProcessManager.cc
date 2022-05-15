@@ -22,7 +22,9 @@ void MCPProcessManager::BeginOfRunAction(const G4Run* aRun){
     fHistoManager->OpenFile("output.root");
     fHistoManager->CreateTree("event");
     fHistoManager->SetBranch();
-    MCPRandomSvc::GetRandomSvc()->SetRandomSeedG4(clock());
+//    MCPRandomSvc::GetRandomSvc()->SetRandomSeedG4(clock());
+    MCPRandomSvc::GetRandomSvc()->SetRandomSeedG4(2022);
+    MCPRandomSvc::GetRandomSvc()->SetRandomSeedROOT(1234);
 
     p_root->Initialize();
 }
@@ -48,7 +50,7 @@ void MCPProcessManager::PreUserTrackingAction(const G4Track* track){
 
     if(parameters->Verbose>=3) cout<<"*****************Track*********************"<<endl;
 
-    if(track->GetTrackID()%10000 == 0) cout<<"The "<<track->GetTrackID()<<"th track."<<endl;
+    if(track->GetTrackID()%10000 == 0) cout<<"===============================\nThe "<<track->GetTrackID()<<"th track.\n===============================\n"<<endl;
 
     //if (track->GetTrackID() == 1) return;
 
