@@ -127,7 +127,7 @@ G4double MCPSecEleSpectrum::GetSecEnergyTS(G4double ini_energy){
     while(SecEnergy > energy)
     {
         double rr = random->Uniform();
-        SecEnergy = Sample_TSSpectrum->Eval(rr * CDF_TSSpectrum->Eval(100));
+        SecEnergy = Sample_TSSpectrum->Eval(rr * CDF_TSSpectrum->Eval(energy));
     }
     return SecEnergy*CLHEP::eV;
 }
