@@ -202,6 +202,7 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
     G4double EleMass = electron->GetPDGMass();
 
     int count=0;
+    int loop_num = 0;           //能量守恒，抽样循环次数
     while(TotalEnergy>energy){
         if(count > 0){
             for(long unsigned int i=0; i<DP.size(); i++){
@@ -278,6 +279,21 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
         else cout<<"Fatal Error: type has not been got properly !!!"<<endl;
 
         count++;
+        loop_num++;
+        if (loop_num >= 10000 && type == TS)
+        {
+            loop_num = 0;
+            G4ThreeVector momentum = step->GetTrack()->GetMomentum();
+            G4double theta = momentum.angle(-GetNormalDirection(position));
+            G4double coefficient = exp(parameters->m_LoverLambda*(1-cos(theta)));
+            G4double ERSampleYield = fSecEleYield->GetYieldER(energy);
+            G4double RDSampleYield = fSecEleYield->GetYieldRD(energy);
+            G4double TSSampleYield = fSecEleYield->GetYieldTS(energy);
+            G4double TSInitYield = coefficient*TSSampleYield;
+            NSecEle = random->Poisson(TSInitYield/(1-ERSampleYield-RDSampleYield));
+            cout << "**************************\nReSample Poission !!\n*******************************\n";
+            cout << "NSecEle: " << NSecEle << endl;
+        }
     }
 }
 
