@@ -17,11 +17,11 @@ MCPParameters::MCPParameters()
 
     /* Global Control */
     m_model_for_dev = false;
-    m_zoom_in = 1.;
+    m_zoom_in = 1000.;
 
 
     /* Geometry */
-    m_MCP_thickness = 0.48*mm*m_zoom_in;
+    m_MCP_thickness = 0.36*mm*m_zoom_in;
     m_MCP_radius = 5e-2*mm*m_zoom_in;
     m_hole_radius = 3.*um*m_zoom_in;
     m_hole_length = 1.*mm*m_zoom_in;
