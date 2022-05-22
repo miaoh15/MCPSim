@@ -5,6 +5,7 @@
 #define MCPParameters_h 1
 
 #include "globals.hh"
+#include "ParametersMessenger.hh"
 
 using namespace std;
 
@@ -16,6 +17,15 @@ class MCPParameters
     ~MCPParameters();
 
     static MCPParameters* GetParameters();
+
+    //常用的几个变量使用Message来进行设定
+    void SetZoomValue(double zoom);
+    void SetMcpThinckness(double thinckness);
+    void SetFieldStrength(double field);
+    void SetMaxTrackNum(double maxtrack);
+
+    //Messenger
+    ParametersMessenger* TheMessenger;
 
     // Geometry
 

@@ -8,16 +8,26 @@
 #include "G4ThreeVector.hh"
 #include <unistd.h>
 
+#include "G4StateManager.hh"
+
 MCPParameters* MCPParameters::fParameters = 0;
 
 MCPParameters::MCPParameters()
 {
+	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
+	G4cout << "Construct MCPParameter" << G4endl; 
+	auto state = G4StateManager::GetStateManager();
+	G4cout << state->GetCurrentState() << G4endl;
+	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
     fParameters = this;
+    //Messenger
+    TheMessenger = new ParametersMessenger(this);
+
     // Geometry
 
     /* Global Control */
     m_model_for_dev = false;
-    m_zoom_in = 1000.;
+    m_zoom_in = 1.;
 
 
     /* Geometry */
@@ -43,8 +53,9 @@ MCPParameters::MCPParameters()
     m_ElectricField = true;
     m_FieldType = "Uniform"; //Uniform - Uniform field; Map - Real field
     m_FieldMap = "";
-    m_Strength = 800/0.48*(volt/mm);
-    m_Strength /= m_zoom_in;
+    // m_Strength = 800/0.48*(volt/mm);
+    m_Strength = 100*(volt/m);
+    // m_Strength /= m_zoom_in;
 
     // Physics
     m_EMProcess = true;
@@ -75,7 +86,7 @@ MCPParameters::MCPParameters()
     m_c = 1.;
 
     // Simulation Settings
-    m_MaxTracks = -1;
+    m_MaxTracks = 1000;
 
     // Verbose level
     Verbose = 0; // 0-No 1-Run 2-Event 3-Track 4-Step
@@ -93,6 +104,36 @@ MCPParameters::MCPParameters()
 
 MCPParameters::~MCPParameters(){
     delete fParameters;
+}
+
+void MCPParameters::SetZoomValue(double zoom)
+{
+    m_zoom_in = zoom;
+}
+
+void MCPParameters::SetFieldStrength(double field)
+{
+	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
+    G4cout << "Set filed value: " << field / (volt/m) << "V/m" << G4endl;
+	auto state = G4StateManager::GetStateManager();
+	G4cout << "state: " << state->GetCurrentState() << G4endl;
+	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
+    m_Strength = field;
+}
+
+void MCPParameters::SetMcpThinckness(double thickness)
+{
+	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
+    G4cout << "Set thickness: " << thickness / mm << "mm" << G4endl;
+	auto state = G4StateManager::GetStateManager();
+	G4cout << "state: " << state->GetCurrentState() << G4endl;
+	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
+    m_MCP_thickness = thickness;
+}
+
+void MCPParameters::SetMaxTrackNum(double maxtrack)
+{
+    m_MaxTracks = maxtrack;
 }
 
 MCPParameters* MCPParameters::GetParameters(){
