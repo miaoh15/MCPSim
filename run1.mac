@@ -4,6 +4,10 @@
 # Change the default number of workers (in multi-threading mode) 
 #/run/numberOfThreads 4
 #
+# 设置MCPParameters类的参数要在Geant4的  G4State_PreInit state下
+# 因此在/run/initialize之前
+# /mypar/thickness 0.48 mm
+
 # Initialize kernel
 /run/initialize
 #
