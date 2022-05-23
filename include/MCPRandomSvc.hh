@@ -1,7 +1,7 @@
 #ifndef MCPRandomSvc_h
 #define MCPRandomSvc_h 1
 
-#include "TRandom.h"
+#include "TRandom3.h"
 
 class MCPRandomSvc{
 

@@ -9,7 +9,7 @@ TRandom* MCPRandomSvc::fRandomROOT = 0;
 MCPRandomSvc::MCPRandomSvc(){
     fRandomSvc = this;
 
-    fRandomROOT = new TRandom();
+    fRandomROOT = new TRandom3();
     fRandomROOT->SetSeed(clock());
 
     G4Random::setTheSeed(clock());
