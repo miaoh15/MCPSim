@@ -4,6 +4,7 @@
 #include "MCPRandomSvc.hh"
 
 #include "G4Run.hh"
+#include "G4StateManager.hh"
 
 using namespace std;
 
@@ -13,18 +14,32 @@ MCPProcessManager::MCPProcessManager(){
     fProcessManager = this;
     parameters = MCPParameters::GetParameters();
     fHistoManager = MCPHistoManager::GetHistoManager();
+	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
+    G4cout << "MCPProcessManager Initialize" << G4endl;
+	auto state = G4StateManager::GetStateManager();
+	G4cout << "state: " << state->GetCurrentState() << G4endl;
+	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
 
     p_root = MyRoot::GetMyRootPointer();
+    ProMessenger = new ProcessMessenger(this);
+    root_file_name = "output.root";
 }
 
 void MCPProcessManager::BeginOfRunAction(const G4Run* aRun){
     G4cout << "### Run " << aRun->GetRunID() << " start." << G4endl;
-    fHistoManager->OpenFile("output.root");
+	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
+    G4cout << "root file name: " << root_file_name << G4endl;
+    G4cout << "Root Seed Value: " << MCPRandomSvc::GetRandomROOT()->GetSeed() << G4endl;
+    G4cout << "G4 Seed Value: " << G4Random::getTheSeed() << G4endl;
+	auto state = G4StateManager::GetStateManager();
+	G4cout << "state: " << state->GetCurrentState() << G4endl;
+	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
+    fHistoManager->OpenFile(root_file_name);
     fHistoManager->CreateTree("event");
     fHistoManager->SetBranch();
 //    MCPRandomSvc::GetRandomSvc()->SetRandomSeedG4(clock());
-    MCPRandomSvc::GetRandomSvc()->SetRandomSeedG4(2022);
-    MCPRandomSvc::GetRandomSvc()->SetRandomSeedROOT(1234);
+    // MCPRandomSvc::GetRandomSvc()->SetRandomSeedG4(2022);
+    // MCPRandomSvc::GetRandomSvc()->SetRandomSeedROOT(1234);
 
     p_root->Initialize();
 }
@@ -98,4 +113,33 @@ MCPProcessManager* MCPProcessManager::GetProcessManager(){
         fProcessManager = new MCPProcessManager;
     }
     return fProcessManager;
+}
+
+void MCPProcessManager::SetRootSeed(int seed = -1)
+{
+    if (seed < 0)
+    {
+        MCPRandomSvc::GetRandomSvc()->SetRandomSeedROOT(clock());
+    }
+    else
+    {
+        MCPRandomSvc::GetRandomSvc()->SetRandomSeedROOT(seed);
+    }
+}
+
+void MCPProcessManager::SetG4Seed(int seed = -1)
+{
+    if (seed < 0)
+    {
+        MCPRandomSvc::GetRandomSvc()->SetRandomSeedG4(clock());
+    }
+    else
+    {
+        MCPRandomSvc::GetRandomSvc()->SetRandomSeedG4(seed);
+    }
+}
+
+void MCPProcessManager::SetRootFileName(G4String file_name = "output.root")
+{
+    root_file_name = file_name;
 }

@@ -12,6 +12,7 @@
 #include <string>
 
 #include "MyRoot.hh"
+#include "ProcessMessenger.hh"
 
 class MCPProcessManager{
     public:
@@ -28,6 +29,10 @@ class MCPProcessManager{
     void EndOfEventAction();
     void UserSteppingAction(const G4Step* );
     G4bool ProcessHits(G4Step*);
+    // Messenger Mothed
+    void SetRootSeed(int seed);
+    void SetG4Seed(int seed);
+    void SetRootFileName(G4String file_name);
 
     void FillSEY(G4double ERSEY, G4double RDSEY, G4double TSSEY);
 
@@ -35,6 +40,9 @@ class MCPProcessManager{
     MCPHistoManager* fHistoManager;
     MCPParameters* parameters;
     static MCPProcessManager* fProcessManager;
+
+    G4String root_file_name;
+    ProcessMessenger* ProMessenger;
 
     MyRoot * p_root;
 };
