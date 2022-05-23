@@ -15,9 +15,9 @@ MCPParameters* MCPParameters::fParameters = 0;
 MCPParameters::MCPParameters()
 {
 	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-	G4cout << "Construct MCPParameter" << G4endl; 
+	G4cout << "MCPParameter Initilize" << G4endl; 
 	auto state = G4StateManager::GetStateManager();
-	G4cout << state->GetCurrentState() << G4endl;
+	G4cout << "state: " << state->GetCurrentState() << G4endl;
 	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
     fParameters = this;
     //Messenger
@@ -104,6 +104,7 @@ MCPParameters::MCPParameters()
 
 MCPParameters::~MCPParameters(){
     delete fParameters;
+    delete TheMessenger;
 }
 
 void MCPParameters::SetZoomValue(double zoom)
