@@ -4,15 +4,13 @@
 #include "G4StateManager.hh"
 
 ParametersMessenger::ParametersMessenger(MCPParameters* par)
-    :G4UImessenger(), parptr(nullptr), pardir(nullptr), CmdThickness(nullptr), CmdStrength(nullptr),
-    CmdZoom(nullptr), CmdTrack(nullptr)
+    :G4UImessenger(), parptr(par)
 {
 	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-	G4cout << "Messenger Construct" << G4endl; 
+	G4cout << "Parameter Messenger Initilize" << G4endl; 
 	auto state = G4StateManager::GetStateManager();
 	G4cout << "state: " << state->GetCurrentState() << G4endl;
 	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-    parptr = par;
     pardir = new G4UIdirectory("/mypar/");
     pardir->SetGuidance("Set Parameter Value");
 
@@ -55,7 +53,7 @@ ParametersMessenger::~ParametersMessenger()
 void ParametersMessenger::SetNewValue(G4UIcommand * cmd, G4String newValue)
 {
 	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-	G4cout << "Messenger SetNewVale" << G4endl; 
+	G4cout << "Parameter Messenger SetNewVale" << G4endl; 
 	auto state = G4StateManager::GetStateManager();
 	G4cout << "state: " << state->GetCurrentState() << G4endl;
 	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
