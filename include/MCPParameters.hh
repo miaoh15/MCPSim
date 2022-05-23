@@ -37,7 +37,6 @@ class MCPParameters
     G4double m_MCP_thickness;
     G4double m_MCP_radius;
     G4double m_hole_radius;
-    G4double m_hole_length;
     G4double m_hole_rotate; //Unit: degree
     G4double m_electrode_thickness;
     G4double m_electrode_depth_in_hole;

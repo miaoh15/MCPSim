@@ -4,7 +4,9 @@
             "name": "Linux",
             "includePath": [
                 "${workspaceFolder}/**",
-                "/usr/include/Geant4/**"
+                //"/usr/include/Geant4/**"
+                "/home/miaomiao/software/geant4/geant4-install/include/**",
+                "/home/miaomiao/software/root/root-install/include/**"
             ],
             "defines": [],
             "compilerPath": "/usr/bin/gcc",

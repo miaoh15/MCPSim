@@ -76,7 +76,7 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 	G4double MCP_thickness = parameters->m_MCP_thickness;
 	G4double MCP_radius = parameters->m_MCP_radius;
 	G4double hole_radius = parameters->m_hole_radius;
-	G4double hole_length = parameters->m_hole_length;
+	G4double hole_length = 1.5*parameters->m_MCP_thickness;
 	G4double hole_rotate = parameters->m_hole_rotate;
 
 	G4double angle_hole = parameters->m_angle_hole*pi/180.;
