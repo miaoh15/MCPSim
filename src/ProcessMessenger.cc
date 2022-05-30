@@ -6,11 +6,6 @@ ProcessMessenger::ProcessMessenger(MCPProcessManager * pro)
     :G4UImessenger(),
     processmanager(pro)
 {
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-    G4cout << "Process Messenger Initilize" << G4endl;
-    auto state = G4StateManager::GetStateManager();
-	G4cout << "state: " << state->GetCurrentState() << G4endl;
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
     prodir = new G4UIdirectory("/process/");
     prodir->SetGuidance("Process Setup");
 
@@ -43,11 +38,6 @@ ProcessMessenger::~ProcessMessenger()
 
 void ProcessMessenger::SetNewValue(G4UIcommand * cmd, G4String newValue)
 {
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-    G4cout << "Process Messenger SetNewValue" << G4endl;
-    auto state = G4StateManager::GetStateManager();
-	G4cout << "state: " << state->GetCurrentState() << G4endl;
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
     if (cmd == RootSeed)
     {
         processmanager->SetRootSeed(RootSeed->GetNewIntValue(newValue));

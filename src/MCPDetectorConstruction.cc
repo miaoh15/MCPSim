@@ -41,11 +41,6 @@ using namespace CLHEP;
 MCPDetectorConstruction::MCPDetectorConstruction()
 : G4VUserDetectorConstruction()
 { 
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-	G4cout << "DetectorConstruction Initilize" << G4endl;
-	auto state = G4StateManager::GetStateManager();
-	G4cout << "state: " << state->GetCurrentState() << G4endl;
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
 	parameters = MCPParameters::GetParameters();
 	AxisDirection = G4ThreeVector(0.,0.,parameters->m_MCP_thickness);
 	AxisDirection.rotateX(-CLHEP::pi*parameters->m_hole_rotate/180);
@@ -61,13 +56,17 @@ MCPDetectorConstruction::~MCPDetectorConstruction()
 
 G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 {  
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-	G4cout << "Enter Detector construct function" << G4endl;
-	G4cout << "debug thickness: " << parameters->m_MCP_thickness << "mm" << G4endl;
-	G4cout << "debug zoom: " << parameters->m_zoom_in << G4endl;
-	auto state = G4StateManager::GetStateManager();
-	G4cout << "state: " << state->GetCurrentState() << G4endl;
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
+	if (parameters->MessengerVerbose)
+	{
+		G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
+		G4cout << "Enter Detector construct function" << G4endl;
+		G4cout << "debug thickness: " << parameters->m_MCP_thickness << "mm" << G4endl;
+		G4cout << "Max track: " << parameters->m_MaxTracks << G4endl;
+		G4cout << "debug zoom: " << parameters->m_zoom_in << G4endl;
+		auto state = G4StateManager::GetStateManager();
+		G4cout << "state: " << state->GetCurrentState() << G4endl;
+		G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
+	}
 	// Get nist material manager
 	G4NistManager* nist = G4NistManager::Instance();
 	
@@ -315,13 +314,15 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 }
 
 void MCPDetectorConstruction::ConstructSDandField(){
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-	G4cout << "Enter SD and Field" << G4endl;
-	G4cout << "debug Strength: " << parameters->m_Strength / (volt/m) << "V/m" << G4endl;
-	auto state = G4StateManager::GetStateManager();
-	G4cout << "state: " << state->GetCurrentState() << G4endl;
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-
+	if (parameters->MessengerVerbose)
+	{
+		G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
+		G4cout << "Enter SD and Field" << G4endl;
+		G4cout << "debug Strength: " << parameters->m_Strength / (volt/m) << "V/m" << G4endl;
+		auto state = G4StateManager::GetStateManager();
+		G4cout << "state: " << state->GetCurrentState() << G4endl;
+		G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
+	}
 	if(parameters->m_model_for_dev) return;
 
 	MCPReadout* readout = new MCPReadout("MCPDet/readout");

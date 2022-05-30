@@ -90,6 +90,7 @@ class MCPParameters
 
     // Verbose level
     G4int Verbose;
+    G4bool MessengerVerbose;
 
     // Yield file
     G4String ERYield;

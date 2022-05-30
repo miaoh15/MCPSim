@@ -6,11 +6,6 @@
 ParametersMessenger::ParametersMessenger(MCPParameters* par)
     :G4UImessenger(), parptr(par)
 {
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-	G4cout << "Parameter Messenger Initilize" << G4endl; 
-	auto state = G4StateManager::GetStateManager();
-	G4cout << "state: " << state->GetCurrentState() << G4endl;
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
     pardir = new G4UIdirectory("/mypar/");
     pardir->SetGuidance("Set Parameter Value");
 
@@ -52,11 +47,6 @@ ParametersMessenger::~ParametersMessenger()
 
 void ParametersMessenger::SetNewValue(G4UIcommand * cmd, G4String newValue)
 {
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-	G4cout << "Parameter Messenger SetNewVale" << G4endl; 
-	auto state = G4StateManager::GetStateManager();
-	G4cout << "state: " << state->GetCurrentState() << G4endl;
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
     if (cmd == CmdThickness)
     {
         parptr->SetMcpThinckness(CmdThickness->GetNewDoubleValue(newValue));

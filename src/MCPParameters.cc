@@ -14,11 +14,6 @@ MCPParameters* MCPParameters::fParameters = 0;
 
 MCPParameters::MCPParameters()
 {
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-	G4cout << "MCPParameter Initilize" << G4endl; 
-	auto state = G4StateManager::GetStateManager();
-	G4cout << "state: " << state->GetCurrentState() << G4endl;
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
     fParameters = this;
     //Messenger
     TheMessenger = new ParametersMessenger(this);
@@ -85,10 +80,11 @@ MCPParameters::MCPParameters()
     m_c = 1.;
 
     // Simulation Settings
-    m_MaxTracks = 1000;
+    m_MaxTracks = -1;
 
     // Verbose level
     Verbose = 0; // 0-No 1-Run 2-Event 3-Track 4-Step
+    MessengerVerbose = true;    //显示messenger的设定结果是否起作用
 
     char current_path[255];
     if(!getcwd(current_path, 255)) cout<<"Fatal: Current path cannot access properly !"<<endl;
@@ -113,21 +109,11 @@ void MCPParameters::SetZoomValue(double zoom)
 
 void MCPParameters::SetFieldStrength(double field)
 {
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-    G4cout << "Set filed value: " << field / (volt/m) << "V/m" << G4endl;
-	auto state = G4StateManager::GetStateManager();
-	G4cout << "state: " << state->GetCurrentState() << G4endl;
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
     m_Strength = field;
 }
 
 void MCPParameters::SetMcpThinckness(double thickness)
 {
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-    G4cout << "Set thickness: " << thickness / mm << "mm" << G4endl;
-	auto state = G4StateManager::GetStateManager();
-	G4cout << "state: " << state->GetCurrentState() << G4endl;
-	G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
     m_MCP_thickness = thickness;
 }
 

@@ -6,7 +6,13 @@
 #
 # 设置MCPParameters类的参数要在Geant4的  G4State_PreInit state下
 # 因此在/run/initialize之前
-# /mypar/thickness 0.48 mm
+/mypar/thickness 0.20 mm
+/mypar/electric 10 V/m
+/mypar/track 200
+/process/rootseed 123
+/process/g4seed 456
+/process/rootname hello.root
+
 
 # Initialize kernel
 /run/initialize
