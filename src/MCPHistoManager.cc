@@ -70,6 +70,8 @@ void MCPHistoManager::ClearVector(){
 }
 
 void MCPHistoManager::SetBranch(){
+    fHistoManager->SetBranch("EventID", eventID);
+    fHistoManager->SetBranch("EidRandom", eventID_random);
     fHistoManager->SetBranch("TrackID", TrackID);
     fHistoManager->SetBranch("ParentID", ParentID);
     fHistoManager->SetBranch("CreatorProcess", CreatorProcess);

@@ -92,6 +92,8 @@ class MCPHistoManager{
 
 /*    std::vector<G4Track*> SecondaryStore;
     std::vector<G4DynamicParticle*> DPStore;*/
+    G4int eventID_random;
+    G4int eventID;
 
 };
 
