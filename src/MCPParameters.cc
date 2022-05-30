@@ -84,7 +84,7 @@ MCPParameters::MCPParameters()
 
     // Verbose level
     Verbose = 0; // 0-No 1-Run 2-Event 3-Track 4-Step
-    MessengerVerbose = true;    //显示messenger的设定结果是否起作用
+    MessengerVerbose = false;    //显示messenger的设定结果是否起作用
 
     char current_path[255];
     if(!getcwd(current_path, 255)) cout<<"Fatal: Current path cannot access properly !"<<endl;
