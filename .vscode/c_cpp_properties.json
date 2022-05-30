@@ -3,6 +3,7 @@
         {
             "name": "Linux",
             "includePath": [
+                "${workspaceFolder}/**",
                 "${workspaceFolder}/include/**",
                 "/usr/include/Geant4/**"
                 // "/home/miaomiao/software/geant4/geant4-install/include/**",

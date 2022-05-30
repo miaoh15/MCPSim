@@ -10,7 +10,6 @@
 #include "TH1D.h"
 #include "TF1.h"
 #include "TRandom.h"
-#include "MyRoot.hh"
 
 using namespace std;
 

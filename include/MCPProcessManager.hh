@@ -11,7 +11,6 @@
 #include <vector>
 #include <string>
 
-#include "MyRoot.hh"
 #include "ProcessMessenger.hh"
 
 class MCPProcessManager{
@@ -43,8 +42,6 @@ class MCPProcessManager{
 
     G4String root_file_name;
     ProcessMessenger* ProMessenger;
-
-    MyRoot * p_root;
 };
 
 #endif

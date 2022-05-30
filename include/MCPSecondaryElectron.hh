@@ -13,7 +13,6 @@
 #include "MCPParameters.hh"
 #include "MCPSecEleSpectrum.hh"
 #include "MCPHistoManager.hh"
-#include "MyRoot.hh"
 
 class MCPSecondaryElectron : public G4VDiscreteProcess
 {
@@ -74,8 +73,6 @@ class MCPSecondaryElectron : public G4VDiscreteProcess
     TF1* TSSEY;
 
     MCPHistoManager* fHistoManager;
-
-    MyRoot * p_root;
 };
 
 #endif

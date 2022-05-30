@@ -14,7 +14,6 @@ MCPProcessManager::MCPProcessManager(){
     fProcessManager = this;
     parameters = MCPParameters::GetParameters();
     fHistoManager = MCPHistoManager::GetHistoManager();
-    p_root = MyRoot::GetMyRootPointer();
     ProMessenger = new ProcessMessenger(this);
     root_file_name = "output.root";
 }
@@ -34,14 +33,11 @@ void MCPProcessManager::BeginOfRunAction(const G4Run* aRun){
     fHistoManager->OpenFile(root_file_name);
     fHistoManager->CreateTree("event");
     fHistoManager->SetBranch();
-    p_root->Initialize();
 }
 
 void MCPProcessManager::EndOfRunAction(){
     fHistoManager->Write();
     fHistoManager->Close();
-
-    p_root->WriteClose();
 }
 
 void MCPProcessManager::BeginOfEventAction(){
