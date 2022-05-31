@@ -55,6 +55,9 @@ class MCPHistoManager{
 /*    void FillSec(G4Track* track);
     void FillDP(G4DynamicParticle* DP);
     void ReleaseMem();*/
+    // Record Event ID and EventID_random to discern event
+    void FillEventID(G4int id, G4int random_id);
+
 
   private:
 

@@ -227,6 +227,12 @@ void MCPHistoManager::FillAngleIn(G4double _angle){
   theta_in.push_back(_angle);
 }
 
+void MCPHistoManager::FillEventID(G4int id, G4int random_id)
+{
+  eventID = id;
+  eventID_random = random_id;
+}
+
 /*void MCPHistoManager::FillSec(G4Track* track){
   SecondaryStore.push_back(track);
 }
