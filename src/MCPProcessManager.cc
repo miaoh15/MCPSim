@@ -5,6 +5,7 @@
 
 #include "G4Run.hh"
 #include "G4StateManager.hh"
+#include "G4RunManager.hh"
 
 using namespace std;
 
@@ -15,7 +16,10 @@ MCPProcessManager::MCPProcessManager(){
     parameters = MCPParameters::GetParameters();
     fHistoManager = MCPHistoManager::GetHistoManager();
     ProMessenger = new ProcessMessenger(this);
+    random = MCPRandomSvc::GetRandomSvc();
     root_file_name = "output.root";
+    event_random = 0;
+    eventid = -1;
 }
 
 void MCPProcessManager::BeginOfRunAction(const G4Run* aRun){
@@ -30,6 +34,8 @@ void MCPProcessManager::BeginOfRunAction(const G4Run* aRun){
         G4cout << "state: " << state->GetCurrentState() << G4endl;
         G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
     }
+    // 设置这个run的随机数id为0到1000000000之间任意整数
+    event_random = random->GetRandomROOT()->Integer(100000000);
     fHistoManager->OpenFile(root_file_name);
     fHistoManager->CreateTree("event");
     fHistoManager->SetBranch();
@@ -71,6 +77,8 @@ void MCPProcessManager::PreUserTrackingAction(const G4Track* track){
 
 void MCPProcessManager::PostUserTrackingAction(const G4Track* track){
     //fHistoManager->SetValuePost(track);
+    eventid = G4RunManager::GetRunManager()->GetCurrentEvent()->GetEventID();
+    fHistoManager->FillEventID(eventid, event_random);
     fHistoManager->Fill();
 }
 

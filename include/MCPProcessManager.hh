@@ -13,6 +13,8 @@
 
 #include "ProcessMessenger.hh"
 
+class MCPRandomSvc;
+
 class MCPProcessManager{
     public:
 
@@ -42,6 +44,10 @@ class MCPProcessManager{
 
     G4String root_file_name;
     ProcessMessenger* ProMessenger;
+
+    MCPRandomSvc * random;
+    G4int event_random;
+    G4int eventid;
 };
 
 #endif
