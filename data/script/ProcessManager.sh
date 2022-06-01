@@ -98,14 +98,14 @@ update_status()
     if [ -e status.log ]
     then
         pid_set=`cat status.log | grep -v complete | gawk '{print $1}'`
-        for i in ${pid_set}
+        for ipid in ${pid_set}
         do
-            status=`get_process_status $i`
+            status=`get_process_status $ipid`
             if [ "${status}" = "complete" ]
             then
-                sed -E -i "/$i/s/([[:digit:]]+-)*[[:digit:]]*:[[:digit:]]+:*[[:digit:]]+/complete/g" status.log
+                sed -E -i "/$ipid/s/([[:digit:]]+-)*[[:digit:]]*:[[:digit:]]+:*[[:digit:]]+/complete/g" status.log
             else
-                sed -E -i "/$i/s/([[:digit:]]+-)*[[:digit:]]*:[[:digit:]]+:*[[:digit:]]+/${status}/g" status.log
+                sed -E -i "/$ipid/s/([[:digit:]]+-)*[[:digit:]]*:[[:digit:]]+:*[[:digit:]]+/${status}/g" status.log
             fi
         done
     fi
