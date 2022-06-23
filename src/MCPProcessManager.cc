@@ -15,7 +15,7 @@ MCPProcessManager::MCPProcessManager(){
     fProcessManager = this;
     parameters = MCPParameters::GetParameters();
     fHistoManager = MCPHistoManager::GetHistoManager();
-    ProMessenger = new ProcessMessenger(this);
+    ProMessenger = new MCPProcessMessenger(this);
     random = MCPRandomSvc::GetRandomSvc();
     root_file_name = "output.root";
     event_random = 0;

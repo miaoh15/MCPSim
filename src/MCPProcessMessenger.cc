@@ -1,8 +1,8 @@
-#include "ProcessMessenger.hh"
+#include "MCPProcessMessenger.hh"
 #include "MCPProcessManager.hh"
 #include "G4StateManager.hh"
 
-ProcessMessenger::ProcessMessenger(MCPProcessManager * pro)
+MCPProcessMessenger::MCPProcessMessenger(MCPProcessManager * pro)
     :G4UImessenger(),
     processmanager(pro)
 {
@@ -28,7 +28,7 @@ ProcessMessenger::ProcessMessenger(MCPProcessManager * pro)
     G4Seed->AvailableForStates(G4State_PreInit);
 }
 
-ProcessMessenger::~ProcessMessenger()
+MCPProcessMessenger::~MCPProcessMessenger()
 {
     delete prodir;
     delete RootSeed;
@@ -36,7 +36,7 @@ ProcessMessenger::~ProcessMessenger()
     delete RootFileName;
 }
 
-void ProcessMessenger::SetNewValue(G4UIcommand * cmd, G4String newValue)
+void MCPProcessMessenger::SetNewValue(G4UIcommand * cmd, G4String newValue)
 {
     if (cmd == RootSeed)
     {

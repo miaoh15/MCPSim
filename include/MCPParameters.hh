@@ -5,7 +5,7 @@
 #define MCPParameters_h 1
 
 #include "globals.hh"
-#include "ParametersMessenger.hh"
+#include "MCPParametersMessenger.hh"
 
 using namespace std;
 
@@ -25,7 +25,7 @@ class MCPParameters
     void SetMaxTrackNum(double maxtrack);
 
     //Messenger
-    ParametersMessenger* TheMessenger;
+    MCPParametersMessenger* TheMessenger;
 
     // Geometry
 

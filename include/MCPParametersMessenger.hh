@@ -1,5 +1,5 @@
-#ifndef PARAMETERSMESSENGER_H
-#define PARAMETERSMESSENGER_H 1
+#ifndef MCPPARAMETERSMESSENGER_H
+#define MCPPARAMETERSMESSENGER_H 1
 
 #include "G4UImessenger.hh"
 #include "G4UIcmdWithADoubleAndUnit.hh"
@@ -8,11 +8,11 @@
 
 class MCPParameters;
 
-class ParametersMessenger:public G4UImessenger
+class MCPParametersMessenger:public G4UImessenger
 {
 public:
-    ParametersMessenger(MCPParameters* par);
-    ~ParametersMessenger();
+    MCPParametersMessenger(MCPParameters* par);
+    ~MCPParametersMessenger();
     virtual void SetNewValue(G4UIcommand * cmd, G4String newValue);
 
 private:

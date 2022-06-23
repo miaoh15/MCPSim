@@ -11,7 +11,7 @@
 #include <vector>
 #include <string>
 
-#include "ProcessMessenger.hh"
+#include "MCPProcessMessenger.hh"
 
 class MCPRandomSvc;
 
@@ -43,7 +43,7 @@ class MCPProcessManager{
     static MCPProcessManager* fProcessManager;
 
     G4String root_file_name;
-    ProcessMessenger* ProMessenger;
+    MCPProcessMessenger* ProMessenger;
 
     MCPRandomSvc * random;
     G4int event_random;

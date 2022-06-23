@@ -1,5 +1,5 @@
-#ifndef PROCESSMESSENGER_H
-#define PROCESSMESSENGER_H 1
+#ifndef MCPPROCESSMESSENGER_H
+#define MCPPROCESSMESSENGER_H 1
 
 #include "G4UImessenger.hh"
 #include "G4UIcmdWithAnInteger.hh"
@@ -7,11 +7,11 @@
 
 class MCPProcessManager;
 
-class ProcessMessenger:public G4UImessenger
+class MCPProcessMessenger:public G4UImessenger
 {
 public:
-    ProcessMessenger(MCPProcessManager* pro);
-    ~ProcessMessenger();
+    MCPProcessMessenger(MCPProcessManager* pro);
+    ~MCPProcessMessenger();
     virtual void SetNewValue(G4UIcommand * cmd, G4String newValue);
 
 private:

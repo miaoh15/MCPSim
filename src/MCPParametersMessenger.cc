@@ -1,9 +1,9 @@
-#include "ParametersMessenger.hh"
+#include "MCPParametersMessenger.hh"
 #include "MCPParameters.hh"
 
 #include "G4StateManager.hh"
 
-ParametersMessenger::ParametersMessenger(MCPParameters* par)
+MCPParametersMessenger::MCPParametersMessenger(MCPParameters* par)
     :G4UImessenger(), parptr(par)
 {
     pardir = new G4UIdirectory("/mypar/");
@@ -36,7 +36,7 @@ ParametersMessenger::ParametersMessenger(MCPParameters* par)
     // CmdTrack->AvailableForStates(G4State_PreInit);
 }
 
-ParametersMessenger::~ParametersMessenger()
+MCPParametersMessenger::~MCPParametersMessenger()
 {
     delete pardir;
     delete CmdThickness;
@@ -45,7 +45,7 @@ ParametersMessenger::~ParametersMessenger()
     delete CmdZoom;
 }
 
-void ParametersMessenger::SetNewValue(G4UIcommand * cmd, G4String newValue)
+void MCPParametersMessenger::SetNewValue(G4UIcommand * cmd, G4String newValue)
 {
     if (cmd == CmdThickness)
     {

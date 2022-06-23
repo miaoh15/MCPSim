@@ -16,7 +16,7 @@ MCPParameters::MCPParameters()
 {
     fParameters = this;
     //Messenger
-    TheMessenger = new ParametersMessenger(this);
+    TheMessenger = new MCPParametersMessenger(this);
 
     // Geometry
 
