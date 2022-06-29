@@ -67,7 +67,7 @@ MCPEmProcess::MCPEmProcess(G4int ver,
   G4EmParameters* param = G4EmParameters::Instance();
   param->SetDefaults();
   param->SetVerbose(verbose);
-  param->SetMinEnergy(1e-3*CLHEP::eV);
+  param->SetMinEnergy(1e-2*CLHEP::eV);
   param->SetLowestElectronEnergy(1e-3*CLHEP::eV);
   param->SetNumberOfBinsPerDecade(20);
   param->ActivateAngularGeneratorForIonisation(true);

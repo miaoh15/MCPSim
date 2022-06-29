@@ -16,12 +16,17 @@ MCPParametersMessenger::MCPParametersMessenger(MCPParameters* par)
     CmdThickness->SetDefaultUnit("mm");
     // CmdThickness->AvailableForStates(G4State_PreInit);
 
-    CmdStrength = new G4UIcmdWithADoubleAndUnit("/mypar/electric", this);
-    CmdStrength->SetGuidance("Set Electroc Field Strength");
-    CmdStrength->SetParameterName("strength", true, false);
-    CmdStrength->SetDefaultValue(800);
-    CmdStrength->SetDefaultUnit("V/m");
+    CmdVoltage = new G4UIcmdWithADoubleAndUnit("/mypar/voltage", this);
+    CmdVoltage->SetGuidance("Set voltage");
+    CmdVoltage->SetParameterName("voltage", true, false);
+    CmdVoltage->SetDefaultValue(400);
+    CmdVoltage->SetDefaultUnit("V");
     // CmdThickness->AvailableForStates(G4State_PreInit);
+
+    CmdSpaceCharge = new G4UIcmdWithABool("/mypar/spaceCharge", this);
+    CmdSpaceCharge->SetGuidance("Set Space charge effect");
+    CmdSpaceCharge->SetParameterName("spaceCharge", true, false);
+    CmdVoltage->SetDefaultValue(false);
 
     CmdZoom = new G4UIcmdWithADouble("/mypar/zoom", this);
     CmdZoom->SetGuidance("Set Zoom Scale");
@@ -40,7 +45,8 @@ MCPParametersMessenger::~MCPParametersMessenger()
 {
     delete pardir;
     delete CmdThickness;
-    delete CmdStrength;
+    delete CmdVoltage;
+    delete CmdSpaceCharge;
     delete CmdTrack;
     delete CmdZoom;
 }
@@ -51,9 +57,13 @@ void MCPParametersMessenger::SetNewValue(G4UIcommand * cmd, G4String newValue)
     {
         parptr->SetMcpThinckness(CmdThickness->GetNewDoubleValue(newValue));
     }
-    if (cmd == CmdStrength)
+    if (cmd == CmdVoltage)
     {
-        parptr->SetFieldStrength(CmdStrength->GetNewDoubleValue(newValue));
+        parptr->SetVoltage(CmdVoltage->GetNewDoubleValue(newValue));
+    }
+    if (cmd == CmdSpaceCharge)
+    {
+        parptr->SetSpaceCharge(CmdSpaceCharge->GetNewBoolValue(newValue));
     }
     if (cmd == CmdZoom)
     {

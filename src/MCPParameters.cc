@@ -47,9 +47,11 @@ MCPParameters::MCPParameters()
     m_ElectricField = true;
     m_FieldType = "Uniform"; //Uniform - Uniform field; Map - Real field
     m_FieldMap = "";
+    m_Voltage = 400*volt;
     // m_Strength = 800/0.48*(volt/mm);
-    m_Strength = 100*(volt/m);
+    m_Strength = m_Voltage/m_MCP_thickness;
     // m_Strength /= m_zoom_in;
+    m_SpaceCharge = false;
 
     // Physics
     m_EMProcess = true;
@@ -107,14 +109,20 @@ void MCPParameters::SetZoomValue(double zoom)
     m_zoom_in = zoom;
 }
 
-void MCPParameters::SetFieldStrength(double field)
+void MCPParameters::SetVoltage(double voltage)
 {
-    m_Strength = field;
+    m_Voltage = voltage;
+    m_Strength = voltage/m_MCP_thickness;
+}
+
+void MCPParameters::SetSpaceCharge(bool spaceCharge){
+    m_SpaceCharge = (bool)spaceCharge;
 }
 
 void MCPParameters::SetMcpThinckness(double thickness)
 {
     m_MCP_thickness = thickness;
+    m_positionZ = -m_MCP_thickness/2;
 }
 
 void MCPParameters::SetMaxTrackNum(double maxtrack)

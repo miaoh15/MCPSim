@@ -1,0 +1,65 @@
+#include "MCPSpaceCharge.hh"
+
+#include "G4SystemOfUnits.hh"
+
+#include "TMath.h"
+
+MCPSpaceCharge::MCPSpaceCharge(){
+
+    parameters = MCPParameters::GetParameters();
+
+    // These data are got using MCP with 0.24 mm thickness and 3 um radius
+    double Vol[13] = {300, 350, 400, 450, 250, 275, 300, 325, 350, 375, 400, 425, 450}; // V
+    double TSEY[13] = {0.33, 0.7583, 1.477, 2.037, 1.394, 1.842, 2.337, 2.962, 3.634, 4.492, 5.466, 6.544, 7.712}; // This is the amplification
+    double Length[13] = {3.409e-3 ,3.328e-3, 3.256e-3, 3.231e-3, 3.234e-3, 3.264e-3, 3.304e-3, 3.354e-3, 3.416e-3, 3.484e-3, 3.556e-3, 3.636e-3, 3.715e-3}; // mm
+
+    double PartLength[13] = {0.12, 0.12, 0.12, 0.12, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06};
+    double WholeLen[13] = {0.48, 0.48, 0.48, 0.48, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24, 0.24};
+
+    double SEY[13];
+    double Voltage[13];
+    for(int i=0; i<13; i++){
+            Length[i] = Length[i]*mm;
+            double Times = PartLength[i]*mm/Length[i];
+            Voltage[i] = (Vol[i]*CLHEP::volt)/(WholeLen[i]*mm);
+            SEY[i] = pow(TSEY[i], 1./Times);
+    }
+
+    spSEY = new TSpline3("spSEY", Voltage, SEY, 13);
+    spLen = new TSpline3("spLen", Voltage, Length, 13);
+
+    double totalLen = parameters->m_MCP_thickness;
+    double binLen = 1e-4*mm;
+    double Nbins = totalLen/binLen;
+    double OriStrength = parameters->m_Strength;
+    const int Nbins_int = (int)Nbins;
+
+    double weight[Nbins_int];
+    double depth[Nbins_int];
+
+    double Nele = 1.;
+    double localE = OriStrength;
+
+    for(int i=0; i<Nbins; i++){
+            if(i==0) Nele = Nele*pow(spSEY->Eval(localE), 0.5*binLen/spLen->Eval(localE));
+            else Nele = Nele*pow(spSEY->Eval(localE), binLen/spLen->Eval(localE));
+            double EleDen = 1.6e-19*Nele/(pow(3.e-6,2.)*TMath::Pi());
+            localE = OriStrength-(EleDen/(8.9e-12*2.))*(volt/m);
+            depth[i] = i*binLen+0.5*binLen;
+            weight[i] = localE/OriStrength;
+            //cout<<"localE: "<<localE/(volt/m)<<"\tOriStrength: "<<OriStrength/(volt/m)<<endl;
+    }
+
+    spWeight = new TSpline3("spWeight", depth, weight, Nbins);
+
+}
+
+MCPSpaceCharge::~MCPSpaceCharge(){
+    delete spSEY;
+    delete spLen;
+    delete spWeight;
+}
+
+double MCPSpaceCharge::GetWeight(double depth){
+    return spWeight->Eval(depth);
+}

@@ -21,7 +21,8 @@ class MCPParameters
     //常用的几个变量使用Message来进行设定
     void SetZoomValue(double zoom);
     void SetMcpThinckness(double thinckness);
-    void SetFieldStrength(double field);
+    void SetVoltage(double voltage);
+    void SetSpaceCharge(bool spaceCharge);
     void SetMaxTrackNum(double maxtrack);
 
     //Messenger
@@ -55,7 +56,9 @@ class MCPParameters
     G4bool   m_ElectricField;
     G4String m_FieldType;
     G4String m_FieldMap;
+    G4double m_Voltage;
     G4double m_Strength;
+    G4bool   m_SpaceCharge;
 
     // Physics
     G4bool m_EMProcess;

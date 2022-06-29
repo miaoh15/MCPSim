@@ -4,6 +4,7 @@
 #include "MCPDetectorConstruction.hh"
 #include "MCPParameters.hh"
 #include "MCPElectricField.hh"
+#include "MCPConstantField.hh"
 #include "MCPReadout.hh"
 
 #include "G4RunManager.hh"
@@ -61,6 +62,7 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 		G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
 		G4cout << "Enter Detector construct function" << G4endl;
 		G4cout << "debug thickness: " << parameters->m_MCP_thickness << "mm" << G4endl;
+		G4cout << "debug Voltage: " << parameters->m_Voltage/volt << "V" <<G4endl;
 		G4cout << "Max track: " << parameters->m_MaxTracks << G4endl;
 		G4cout << "debug zoom: " << parameters->m_zoom_in << G4endl;
 		auto state = G4StateManager::GetStateManager();
@@ -319,6 +321,7 @@ void MCPDetectorConstruction::ConstructSDandField(){
 		G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
 		G4cout << "Enter SD and Field" << G4endl;
 		G4cout << "debug Strength: " << parameters->m_Strength / (volt/m) << "V/m" << G4endl;
+		G4cout << "debug SpaceCharge: "<< parameters->m_SpaceCharge << G4endl;
 		auto state = G4StateManager::GetStateManager();
 		G4cout << "state: " << state->GetCurrentState() << G4endl;
 		G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
@@ -333,7 +336,10 @@ void MCPDetectorConstruction::ConstructSDandField(){
 
 	G4double electric = parameters->m_Strength;
 	G4ElectricField* eleField;
-	if(parameters->m_FieldType == "Uniform") eleField = new G4UniformElectricField(G4ThreeVector(0, electric*sin(CLHEP::pi*6/180), -electric*cos(CLHEP::pi*6/180)));
+	if(parameters->m_FieldType == "Uniform"){
+		if(parameters->m_SpaceCharge == false) eleField = new G4UniformElectricField(G4ThreeVector(0, electric*sin(CLHEP::pi*6/180), -electric*cos(CLHEP::pi*6/180)));
+		else eleField = new MCPConstantField();
+	}
 	else eleField = new MCPElectricField(parameters->m_FieldMap);
 
 	//G4FieldManager* globalFieldMgr = G4TransportationManager::GetTransportationManager()->GetFieldManager();
@@ -341,9 +347,11 @@ void MCPDetectorConstruction::ConstructSDandField(){
 	worldLV->SetFieldManager(localFieldMgr, true);
 	G4EqMagElectricField* fEquation = new G4EqMagElectricField(eleField);
 	G4DormandPrince745* fStepper = new G4DormandPrince745(fEquation, 8);
+	//G4ClassicalRK4* fStepper = new G4ClassicalRK4(fEquation, 8);
 	//globalFieldMgr->SetDetectorField(eleField);
 
 	auto fIntgrDriver = new G4IntegrationDriver<G4DormandPrince745>(1e-4*mm, fStepper, 8);
+	//auto fIntgrDriver = new G4IntegrationDriver<G4ClassicalRK4>(1e-4*mm, fStepper, 8);
 	G4ChordFinder* fChordFinder = new G4ChordFinder(fIntgrDriver);
 	//globalFieldMgr->SetChordFinder(fChordFinder);
 	localFieldMgr->SetChordFinder(fChordFinder);

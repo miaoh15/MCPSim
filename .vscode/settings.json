@@ -76,7 +76,10 @@
         "polygon": "cpp",
         "bitset": "cpp",
         "regex": "cpp",
-        "file": "cpp"
+        "file": "cpp",
+        "dps": "cpp",
+        "point": "cpp",
+        "field": "cpp"
     },
     "cmake.configureOnOpen": false
 }

@@ -4,6 +4,7 @@
 #include "G4UImessenger.hh"
 #include "G4UIcmdWithADoubleAndUnit.hh"
 #include "G4UIcmdWithADouble.hh"
+#include "G4UIcmdWithABool.hh"
 #include "G4UIdirectory.hh"
 
 class MCPParameters;
@@ -19,7 +20,8 @@ private:
     MCPParameters* parptr;
     G4UIdirectory* pardir;
     G4UIcmdWithADoubleAndUnit *CmdThickness;
-    G4UIcmdWithADoubleAndUnit *CmdStrength;
+    G4UIcmdWithABool* CmdSpaceCharge;
+    G4UIcmdWithADoubleAndUnit *CmdVoltage;
     G4UIcmdWithADouble * CmdZoom;
     G4UIcmdWithADouble * CmdTrack;
 };

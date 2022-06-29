@@ -77,7 +77,7 @@ MCPElectricField::MCPElectricField(const G4String filename)
 
 void MCPElectricField::GetFieldValue(const G4double point[4], G4double *Bfield) const {
 
-    if(!CheckRange(point)) { Bfield[0]=0.0; Bfield[1]=0.0; Bfield[2]=0.0; return; }
+    if(!CheckRange(point)) { Bfield[0]=0.0; Bfield[1]=0.0; Bfield[2]=0.0; Bfield[3]=0.0; Bfield[4]=0.0; Bfield[5]=0.0; return; }
 
     double x = point[0];
     double y = point[1];
@@ -96,7 +96,10 @@ void MCPElectricField::GetFieldValue(const G4double point[4], G4double *Bfield) 
     int yindex = static_cast<int>(ydindex);
     int zindex = static_cast<int>(zdindex);
 
-    Bfield[0] =
+    Bfield[0] = 0.0;
+    Bfield[1] = 0.0;
+    Bfield[2] = 0.0;
+    Bfield[3] =
       xField[xindex  ][yindex  ][zindex  ] * (1-xlocal) * (1-ylocal) * (1-zlocal) +
       xField[xindex  ][yindex  ][zindex+1] * (1-xlocal) * (1-ylocal) *    zlocal  +
       xField[xindex  ][yindex+1][zindex  ] * (1-xlocal) *    ylocal  * (1-zlocal) +
@@ -105,7 +108,7 @@ void MCPElectricField::GetFieldValue(const G4double point[4], G4double *Bfield) 
       xField[xindex+1][yindex  ][zindex+1] *    xlocal  * (1-ylocal) *    zlocal  +
       xField[xindex+1][yindex+1][zindex  ] *    xlocal  *    ylocal  * (1-zlocal) +
       xField[xindex+1][yindex+1][zindex+1] *    xlocal  *    ylocal  *    zlocal ;
-    Bfield[1] =
+    Bfield[4] =
       yField[xindex  ][yindex  ][zindex  ] * (1-xlocal) * (1-ylocal) * (1-zlocal) +
       yField[xindex  ][yindex  ][zindex+1] * (1-xlocal) * (1-ylocal) *    zlocal  +
       yField[xindex  ][yindex+1][zindex  ] * (1-xlocal) *    ylocal  * (1-zlocal) +
@@ -114,7 +117,7 @@ void MCPElectricField::GetFieldValue(const G4double point[4], G4double *Bfield) 
       yField[xindex+1][yindex  ][zindex+1] *    xlocal  * (1-ylocal) *    zlocal  +
       yField[xindex+1][yindex+1][zindex  ] *    xlocal  *    ylocal  * (1-zlocal) +
       yField[xindex+1][yindex+1][zindex+1] *    xlocal  *    ylocal  *    zlocal ;
-    Bfield[2] =
+    Bfield[5] =
       zField[xindex  ][yindex  ][zindex  ] * (1-xlocal) * (1-ylocal) * (1-zlocal) +
       zField[xindex  ][yindex  ][zindex+1] * (1-xlocal) * (1-ylocal) *    zlocal  +
       zField[xindex  ][yindex+1][zindex  ] * (1-xlocal) *    ylocal  * (1-zlocal) +
