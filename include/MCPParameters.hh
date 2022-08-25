@@ -85,6 +85,24 @@ class MCPParameters
     G4double m_TSRho;
     G4double m_TSKappa;
 
+    // Secondary Electron Yield Parameters
+    // True Secondary Yield Function Parameters
+    G4double par_delta_ts;
+    G4double par_E_ts;
+    G4double par_s;
+    G4double par_t1, par_t2, par_t3, par_t4;
+    // Elastic Secondary Electron Yield Parameters
+    G4double par_E_e;
+    G4double par_W;
+    G4double par_p;
+    G4double par_Pe;
+    G4double par_Pe_inf;
+    // Rediff Secondary Electron Yield Parameters
+    G4double par_E_r;
+    G4double par_r;
+    G4double par_P_r;
+
+
     // Parameters for polar distribution
     G4double m_c;
 

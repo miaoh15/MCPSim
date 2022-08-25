@@ -65,7 +65,7 @@ MCPParameters::MCPParameters()
     // Parameters for SEY
 
     /* General */
-    m_LoverLambda = 1.;
+    m_LoverLambda = 0.2;
     m_Ep = m_energy;
 
     /* Elastic reflected electron */
@@ -75,8 +75,23 @@ MCPParameters::MCPParameters()
     m_RDq = 0.5;
 
     /* True secondary electron */
-    m_TSRho = 2.;
-    m_TSKappa = 3.;
+    m_TSRho = 2.5;
+    m_TSKappa = 1.5;
+    // Secondary Electron Yield Parameters
+    // True Secondary Yield Function Parameters
+    par_delta_ts = 1.885;
+    par_E_ts = 276.8;
+    par_s = 1.54;
+    // Elastic Secondary Yield Function Parameters
+    par_E_e = 0;
+    par_W = 60.86;
+    par_p = 1.0;
+    par_Pe = 0.50;
+    par_Pe_inf = 0.02;
+    // Rediff Secondary Yield Function Parameters
+    par_E_r = 0.041;
+    par_r = 0.104;
+    par_P_r = 0.20;
 
     // Parameters for polar distribution
     m_c = 1.;
