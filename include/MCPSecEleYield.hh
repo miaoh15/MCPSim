@@ -7,6 +7,7 @@
 #include "MCPParameters.hh"
 
 #include "TSpline.h"
+#include "TF1.h"
 
 using namespace std;
 
@@ -21,6 +22,14 @@ class MCPSecEleYield
     G4double GetYieldRD(G4double energy);
     G4double GetYieldTS(G4double energy);
     G4double GetTotalInitYield(G4double energy);
+    // Author: Penghuaxing
+    // Date: 2022-08-21
+    // Description: The Function of Secondary Electron Yield
+    //              Reference to: 10.1103/PhysRevSTAB.5.124404
+    G4double GetYieldER(G4double energy, bool function);
+    G4double GetYieldRD(G4double energy, bool function);
+    G4double GetYieldTS(G4double energy, bool function);
+    G4double GetYieldTSWithAngle(G4double energy, G4double theta);
 
     private:
 
@@ -37,7 +46,19 @@ class MCPSecEleYield
     TSpline3* spRDSEY;
     TSpline3* spTSSEY;
 
+    TF1 * TrueSecYieldNoAngle = nullptr;
+    TF1 * TrueSecYield = nullptr;
+    TF1 * FunElastic = nullptr;
+    TF1 * FunRediff = nullptr;
+
     MCPParameters* parameters;
+
+    static double E_Theta(double x, double E_ts = 250, double t3 = 0.7, double t4 = 1.0);
+    static double Delta_Theta(double x, double delta_ts = 2, double t1 = 0.66, double t2 = 0.8);
+    static double Rediff(double *x, double * par);
+    static double Elastic(double *x, double * par);
+    static double TrueSecond(double *x, double * par);
+    static double TrueSecondNoAngle(double *x, double * par);
 };
 
 #endif

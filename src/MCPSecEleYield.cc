@@ -1,5 +1,6 @@
 #include "MCPSecEleYield.hh"
 #include "MCPDetectorConstruction.hh"
+#include "TMath.h"
 
 using namespace std;
 
@@ -75,6 +76,18 @@ MCPSecEleYield::MCPSecEleYield(/*G4ParticleDefinition* particle*/)
         memcpy(aTSYield, &m_TSYield[0], m_TSYield.size()*sizeof(m_TSYield[0]));
         spTSSEY = new TSpline3("spTSSEY", aTSEnergy, aTSYield, m_TSEnergy.size());
     }
+    // Author: Penghuaxing
+    // Date: 2022-08-21
+    // Description: The Function of Secondary Electron Yield
+    //              Reference to: 10.1103/PhysRevSTAB.5.124404
+    TrueSecYieldNoAngle = new TF1("TrueSecNoAngle", TrueSecondNoAngle, 0, 15000, 3);
+    TrueSecYieldNoAngle->SetParameters(parameters->par_delta_ts, parameters->par_E_ts, parameters->par_s);
+    TrueSecYield = new TF1("TrueSec", TrueSecond, 0, 15000, 8);
+
+    FunElastic = new TF1("Elastic", Elastic, 0, 15000, 5);
+    FunElastic->SetParameters(parameters->par_E_e, parameters->par_W, parameters->par_p, parameters->par_Pe, parameters->par_Pe_inf);
+    FunRediff = new TF1("Rediff", Rediff, 0, 15000, 3);
+    FunRediff->SetParameters(parameters->par_E_r, parameters->par_r, parameters->par_P_r);
 }
 
 MCPSecEleYield::~MCPSecEleYield(){}
@@ -171,4 +184,107 @@ G4double MCPSecEleYield::GetYieldTS(G4double ini_energy){
 
 G4double MCPSecEleYield::GetTotalInitYield(G4double energy){
     return GetYieldER(energy)+GetYieldRD(energy)+GetYieldTS(energy);
+}
+
+double MCPSecEleYield::TrueSecondNoAngle(double *x, double *par)
+{
+    /*
+    1. \delta_{t s}\left(E_{0}, \theta_{0}\right)=\hat{\delta}\left(\theta_{0}\right) D\left[E_{0} / \hat{E}\left(\theta_{0}\right)\right]
+    2. D(x)=\frac{s x}{s-1+x^{s}}
+    3. \hat{\delta}\left(\theta_{0}\right)=\hat{\delta}_{t s}\left[1+t_{1}\left(1-\cos ^{t_{2}} \theta_{0}\right)\right] \\
+    4. \hat{E}\left(\theta_{0}\right)=\hat{E}_{t s}\left[1+t_{3}\left(1-\cos ^{t_{4}} \theta_{0}\right)\right]
+    */
+    //
+    // par[0] is \delta_{ts}
+    // par[1] is E_{ts}
+    // par[2] is s
+    double xx = x[0];
+    double term1 = xx / par[1];
+    return par[0] * par[2] * term1 / (par[2] - 1 + TMath::Power(term1, par[2]));
+}
+
+double MCPSecEleYield::Delta_Theta(double x, double delta_ts, double t1, double t2)
+{
+    return delta_ts * (1 + t1 * (1-TMath::Power(TMath::Cos(x), t2)));
+}
+
+double MCPSecEleYield::E_Theta(double x, double E_ts, double t3, double t4)
+{
+    return E_ts * ( 1+ t3*(1-TMath::Power(TMath::Cos(x), t4)));
+}
+
+double MCPSecEleYield::TrueSecond(double *x, double *par)
+{
+    /*
+    1. \delta_{t s}\left(E_{0}, \theta_{0}\right)=\hat{\delta}\left(\theta_{0}\right) D\left[E_{0} / \hat{E}\left(\theta_{0}\right)\right]
+    2. D(x)=\frac{s x}{s-1+x^{s}}
+    3. \hat{\delta}\left(\theta_{0}\right)=\hat{\delta}_{t s}\left[1+t_{1}\left(1-\cos ^{t_{2}} \theta_{0}\right)\right] \\
+    4. \hat{E}\left(\theta_{0}\right)=\hat{E}_{t s}\left[1+t_{3}\left(1-\cos ^{t_{4}} \theta_{0}\right)\right]
+    */
+    // par[0] is theta
+    // par[1] is delta_ts
+    // par[2] is E_ts
+    // par[3] is s
+    // par[4] is t1
+    // par[5] is t2
+    // par[6] is t3
+    // par[7] is t4
+    double delta_max = Delta_Theta(par[0], par[1], par[4], par[5]);
+    double E_max = E_Theta(par[0],par[2], par[6], par[7]);
+    double xx = x[0];
+    double term1 = xx / E_max;
+    return delta_max * par[3] * term1 / (par[3] - 1 + TMath::Power(term1, par[3]));
+}
+
+double MCPSecEleYield::Elastic(double *x, double *par)
+{
+    /*
+    \delta_{e}\left(E_{0}, 0\right)=P_{1, e}(\infty)+\left[\hat{P}_{1, e}-P_{1, e}(\infty)\right] e^{-\left(\left|E_{0}-\hat{E}_{e}\right| / W\right)^{p} / p}
+     */
+    // par[0] is E_e
+    // par[1] is W
+    // par[2] is p
+    // par[3] is P_{1,e}
+    // par[4] is P_{1,e}(\infty)
+    double xx = x[0];
+    double term1 = -TMath::Power(TMath::Abs(xx - par[0])/par[1], par[2]) / par[2];
+    return par[4] + (par[3] - par[4]) * TMath::Exp(term1);
+}
+
+double MCPSecEleYield::Rediff(double *x, double *par)
+{
+    /*
+     \delta_{r}\left(E_{0}, 0\right)=P_{1, r}(\infty)\left[1-e^{-\left(E_{0} / E_{r}\right)^{r}}\right]
+     */
+    // par[0] is E_r
+    // par[1] is r
+    // par[2] is P_r
+    double xx = x[0];
+    return par[2] * (1 - TMath::Exp(-TMath::Power(xx/par[0], par[1])));
+}
+
+G4double MCPSecEleYield::GetYieldER(G4double ini_energy, bool function)
+{
+    G4double energy = ini_energy/CLHEP::eV;
+    return FunElastic->Eval(energy);
+}
+
+G4double MCPSecEleYield::GetYieldRD(G4double ini_energy, bool function)
+{
+    G4double energy = ini_energy/CLHEP::eV;
+    return FunRediff->Eval(energy);
+}
+
+G4double MCPSecEleYield::GetYieldTS(G4double ini_energy, bool function)
+{
+    G4double energy = ini_energy/CLHEP::eV;
+    return TrueSecYieldNoAngle->Eval(energy);
+}
+
+G4double MCPSecEleYield::GetYieldTSWithAngle(G4double ini_energy, G4double theta)
+{
+    G4double energy = ini_energy / CLHEP::eV;
+    TrueSecYield->SetParameters(theta, parameters->par_delta_ts, parameters->par_E_ts, parameters->par_s,
+                                parameters->par_t1, parameters->par_t2, parameters->par_t3, parameters->par_t4);
+    return TrueSecYield->Eval(energy);
 }
