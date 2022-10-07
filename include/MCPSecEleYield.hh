@@ -30,6 +30,7 @@ class MCPSecEleYield
     G4double GetYieldRD(G4double energy, bool function);
     G4double GetYieldTS(G4double energy, bool function);
     G4double GetYieldTSWithAngle(G4double energy, G4double theta);
+    G4double GetYieldTSFromTotal(G4double energy, G4bool function, double theta = 0);
 
     private:
 
