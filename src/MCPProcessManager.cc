@@ -57,7 +57,7 @@ void MCPProcessManager::EndOfEventAction(){
 }
 
 void MCPProcessManager::PreUserTrackingAction(const G4Track* track){
-    fHistoManager->SetValuePre(track);
+//    fHistoManager->SetValuePre(track);
 
     if(parameters->Verbose>=3) cout<<"*****************Track*********************"<<endl;
 
@@ -77,7 +77,7 @@ void MCPProcessManager::PreUserTrackingAction(const G4Track* track){
 }
 
 void MCPProcessManager::PostUserTrackingAction(const G4Track* track){
-    fHistoManager->SetValuePost(track);
+//    fHistoManager->SetValuePost(track);
     eventid = G4RunManager::GetRunManager()->GetCurrentEvent()->GetEventID();
     //fHistoManager->FillEventID(eventid, event_random);
     //fHistoManager->Fill();
