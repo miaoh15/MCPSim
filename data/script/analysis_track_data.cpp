@@ -83,7 +83,7 @@ void show_track_message()
     vFv * track_momentum = new vFv();
     vFv * post_track_pos = new vFv();
     vFv * post_track_momentum = new vFv();
-    vint * track_id = new vint;
+    vint * track_id = new vint();
     vint * parent_id = new vint();
 
     // Set Address
@@ -161,15 +161,16 @@ void Element::AppendChildren(vector<int> &vect_child)
     }
 }
 
-void Element::SetPre4PosAnd4Momentum(double x, double y, double z, double t, double mX, double mY, double mZ, double E)
+void Element::SetPre4PosAnd4Momentum(double x, double y, double z, double t, double mX, double mY, double mZ, 
+                                     double E)
 {
     Pre4Dynamic.at(0) = x; Pre4Dynamic.at(1) = y; Pre4Dynamic.at(2) = z; Pre4Dynamic.at(3) = t;
     Pre4Dynamic.at(4) = mX; Pre4Dynamic.at(5) = mY; Pre4Dynamic.at(6) = mZ; Pre4Dynamic.at(7) = E;
-    cout << "pre 4 dymanic setting: "<< E << endl;
 }
 
 void Element::SetPost4PosAnd4Momentum(double x, double y, double z, double t, double mX, double mY, double mZ,
-                                      double E){
+                                      double E)
+{
     Post4Dynamic.at(0) = x; Post4Dynamic.at(1) = y; Post4Dynamic.at(2) = z; Post4Dynamic.at(3) = t;
     Post4Dynamic.at(4) = mX; Post4Dynamic.at(5) = mY; Post4Dynamic.at(6) = mZ; Post4Dynamic.at(7) = E;
 }
@@ -353,12 +354,12 @@ int analysis_track()
         {
             cout << "TrackID: " << item.GetSelfID() << "\t " << "Delta Z: " << item.GetDeltaPos().at(2)
                  << "\t Delta Energy: " << item.GetDeltaE() << "\t Children Num: " << item.GetChildNum()
-                 << "\t Begin Energy: "<< item.GetPre4PosAnd4Momentum().at(7) - MassOfElectron << endl;
+                 << "\t Begin Energy: "<< item.GetPre4PosAnd4Momentum().at(7) << endl;
         }
     }
 
-    double mcp_thickness = 0.16; // 单位是mm
-    auto hist1 = new TH1F("deltaZ", "deltaZ distribution", 300, -0.03, 0.08);
+    double mcp_thickness = 0.42; // 单位是mm
+    auto hist1 = new TH1F("deltaZ", "deltaZ distribution", 545, -0.03, 0.17);
     auto hist2 = new TH1F("SEY", "second electron yield", 15, 0, 15);
     auto hist3 = new TH1F("Energy", "Delta Energy distribution", 300, -100, 350);
     auto hist4 = new TH1F("Start Energy", "Start Energy", 300, 0, 150);
@@ -400,3 +401,9 @@ int analysis_track()
 
     return 0;
 }
+
+// int main()
+// {
+// 	analysis_track();
+//     return 0;
+// }
