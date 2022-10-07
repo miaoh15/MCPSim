@@ -97,7 +97,8 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
             G4double coefficient = exp(parameters->m_LoverLambda*(1-cos(theta)));
             G4double ERSampleYield = fSecEleYield->GetYieldER(energy, true);
             G4double RDSampleYield = fSecEleYield->GetYieldRD(energy, true);
-            G4double TSSampleYield = fSecEleYield->GetYieldTS(energy, true);
+//            G4double TSSampleYield = fSecEleYield->GetYieldTS(energy, true);
+            G4double TSSampleYield = fSecEleYield->GetYieldTSFromTotal(energy, true, theta);
             G4double TSInitYield = coefficient*TSSampleYield;
 
             G4double prob = random->Uniform();
@@ -281,7 +282,8 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
             G4double coefficient = exp(parameters->m_LoverLambda*(1-cos(theta)));
             G4double ERSampleYield = fSecEleYield->GetYieldER(energy, true);
             G4double RDSampleYield = fSecEleYield->GetYieldRD(energy, true);
-            G4double TSSampleYield = fSecEleYield->GetYieldTS(energy, true);
+//            G4double TSSampleYield = fSecEleYield->GetYieldTS(energy, true);
+            G4double TSSampleYield = fSecEleYield->GetYieldTSFromTotal(energy, true);
             G4double TSInitYield = coefficient*TSSampleYield;
             NSecEle = random->Poisson(TSInitYield/(1-ERSampleYield-RDSampleYield));
             cout << "**************************\nReSample Poission !!\n*******************************\n";
