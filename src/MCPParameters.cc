@@ -26,14 +26,14 @@ MCPParameters::MCPParameters()
 
 
     /* Geometry */
-    m_MCP_thickness = 0.24*mm*m_zoom_in;
-    m_MCP_radius = 5e-2*mm*m_zoom_in;
-    m_hole_radius = 3.*um*m_zoom_in;
-    m_hole_rotate = 5.5; //Unit: degree
+    m_MCP_thickness = 0.6*mm*m_zoom_in;
+    m_MCP_radius = 10e-2*mm*m_zoom_in;
+    m_hole_radius = 5*um*m_zoom_in;
+    m_hole_rotate = 10; //Unit: degree
     m_electrode_thickness = 200*nm*m_zoom_in;
     m_electrode_depth_in_hole = 3*um*m_zoom_in;
     m_electrode_thick_in_hole = 200*nm*m_zoom_in;
-    m_distance_hole = 8*um*m_zoom_in;
+    m_distance_hole = 12.5*um*m_zoom_in;
     m_angle_hole = 60.;
 
     /* Detector */
@@ -65,7 +65,7 @@ MCPParameters::MCPParameters()
     // Parameters for SEY
 
     /* General */
-    m_LoverLambda = 0.2;
+    m_LoverLambda = 0.;
     m_Ep = m_energy;
 
     /* Elastic reflected electron */
@@ -75,23 +75,30 @@ MCPParameters::MCPParameters()
     m_RDq = 0.5;
 
     /* True secondary electron */
+//    m_TSRho = 5.0/3.0;
     m_TSRho = 2.5;
     m_TSKappa = 1.5;
     // Secondary Electron Yield Parameters
-    // True Secondary Yield Function Parameters
-    par_delta_ts = 1.885;
-    par_E_ts = 276.8;
-    par_s = 1.54;
+    // True Secondary Yield or Total Secondary Yield Function Parameters
+    par_delta_ts = 2.40031;
+    par_E_ts = 243.71029;
+    par_s = 1.39341;
+//    par_s = 1.35;
+//    par_delta_ts = 2.18347;
+//    par_E_ts = 257.64276;
+//    par_s = 1.45970;
     // Elastic Secondary Yield Function Parameters
     par_E_e = 0;
-    par_W = 60.86;
+//    par_W = 60.86;
+    par_W = 60;
     par_p = 1.0;
     par_Pe = 0.50;
+//    par_Pe = 0.25;
     par_Pe_inf = 0.02;
     // Rediff Secondary Yield Function Parameters
     par_E_r = 0.041;
     par_r = 0.104;
-    par_P_r = 0.20;
+    par_P_r = 0.2;
 
     // Parameters for polar distribution
     m_c = 1.;
