@@ -83,6 +83,8 @@ MCPSecEleYield::MCPSecEleYield(/*G4ParticleDefinition* particle*/)
     TrueSecYieldNoAngle = new TF1("TrueSecNoAngle", TrueSecondNoAngle, 0, 15000, 3);
     TrueSecYieldNoAngle->SetParameters(parameters->par_delta_ts, parameters->par_E_ts, parameters->par_s);
     TrueSecYield = new TF1("TrueSec", TrueSecond, 0, 15000, 8);
+    // t1 = 0.66, t2 = 0.8, t3 = 0.7, t4 = 1.0
+    TrueSecYield->SetParameters(0, parameters->par_delta_ts, parameters->par_E_ts, parameters->par_s, 0.66, 0.8, 0.7, 1.0);
 
     FunElastic = new TF1("Elastic", Elastic, 0, 15000, 5);
     FunElastic->SetParameters(parameters->par_E_e, parameters->par_W, parameters->par_p, parameters->par_Pe, parameters->par_Pe_inf);
@@ -277,14 +279,29 @@ G4double MCPSecEleYield::GetYieldRD(G4double ini_energy, bool function)
 
 G4double MCPSecEleYield::GetYieldTS(G4double ini_energy, bool function)
 {
+    // 角度为0的时候二次电子产额曲线， 无角度参数
     G4double energy = ini_energy/CLHEP::eV;
     return TrueSecYieldNoAngle->Eval(energy);
 }
 
 G4double MCPSecEleYield::GetYieldTSWithAngle(G4double ini_energy, G4double theta)
 {
+    // 该函数是带有角度的参数的二次电子产额曲线
     G4double energy = ini_energy / CLHEP::eV;
     TrueSecYield->SetParameters(theta, parameters->par_delta_ts, parameters->par_E_ts, parameters->par_s,
                                 parameters->par_t1, parameters->par_t2, parameters->par_t3, parameters->par_t4);
     return TrueSecYield->Eval(energy);
+}
+
+G4double MCPSecEleYield::GetYieldTSFromTotal(G4double ini_energy, G4bool function, double theta)
+{
+    //该函数是从总二次电子产额曲线中扣除弹性和非弹性成分得到的真二次电子产额
+    G4double energy = ini_energy/CLHEP::eV;
+//    G4double true_yield = TrueSecYieldNoAngle->Eval(energy) - FunRediff->Eval(energy) - FunElastic->Eval(energy);
+    TrueSecYield->SetParameter(0, theta);
+    G4double true_yield = TrueSecYield->Eval(energy) - FunRediff->Eval(energy) - FunElastic->Eval(energy);
+    if(true_yield < 0)
+        return 0.0001;
+    else
+        return true_yield;
 }
