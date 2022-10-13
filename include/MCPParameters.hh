@@ -102,6 +102,9 @@ class MCPParameters
     G4double par_r;
     G4double par_P_r;
 
+    // sigmoid function parameters
+    G4double sigmoid_par1, sigmoid_par2, sigmoid_par3, sigmoid_par4, sigmoid_par5;
+
 
     // Parameters for polar distribution
     G4double m_c;
