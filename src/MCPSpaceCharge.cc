@@ -63,3 +63,10 @@ MCPSpaceCharge::~MCPSpaceCharge(){
 double MCPSpaceCharge::GetWeight(double depth){
     return spWeight->Eval(depth);
 }
+
+// sigmoid function
+double MCPSpaceCharge::GetWeightDependSigmoid(double L_D_ratio, double par1, double par2, double par3, double par4, double par5)
+{
+    double term1 = par2/(par3 + TMath::Exp(-par4 * L_D_ratio + par5));
+    return par1 - term1;
+}
