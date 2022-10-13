@@ -100,6 +100,14 @@ MCPParameters::MCPParameters()
     par_r = 0.104;
     par_P_r = 0.2;
 
+    // sigmoid function parameters
+    sigmoid_par1 = 1.0;
+    sigmoid_par2 = 8.628;
+    sigmoid_par3 = 13.775;
+    sigmoid_par4 = 0.493;
+    sigmoid_par5 = 13.205;
+
+
     // Parameters for polar distribution
     m_c = 1.;
 
