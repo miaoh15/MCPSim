@@ -124,6 +124,25 @@ double Rediff(double *x, double *par)
     return par[2] * (1 - TMath::Exp(-TMath::Power(xx/par[0], par[1])));
 }
 
+// sigmoid function
+double Sigmoid(double L_D_ratio, double par1, double par2, double par3, double par4, double par5)
+{
+    // f(x) = a - \frac{b}{c+e^{-dx+f}}
+    // the parameter in Latex f is C++ code parameter par5
+    double term1 = par2/(par3 + TMath::Exp(-par4 * L_D_ratio + par5));
+    return par1 - term1;
+}
+
+double RootTypeSigmoid(double * x, double * par)
+{
+    // f(x) = a - \frac{b}{c+e^{-dx+f}}
+    // the parameter in Latex f is C++ code parameter par5
+    double xx = x[0];
+    double term1 = par[1]/(par[2] + TMath::Exp(-par[3] * xx + par[4]));
+    return par[0] - term1;
+
+}
+
 int func()
 {
     auto TrueSecYieldNoAngle = new TF1("TrueSecNoAngle", TrueSecondNoAngle, 0, 1500, 3);
@@ -163,6 +182,15 @@ int AngleFunc()
         TrueSecYield->DrawCopy("same");
     }
 
+
+    return 0;
+}
+
+int ShowSigmoid()
+{
+    auto fun_sigmoid = new TF1("Sigmoid", RootTypeSigmoid, 0, 50, 5);
+    fun_sigmoid->SetParameters(1.0, 8.628, 13.775, 0.493, 13.205);
+    fun_sigmoid->Draw();
 
     return 0;
 }
