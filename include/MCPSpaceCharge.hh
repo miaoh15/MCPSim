@@ -13,6 +13,9 @@ class MCPSpaceCharge
 
     double GetWeight(double depth);
 
+    // 论文 Saturation in Continuous Channel Electron Multipliers 中的饱和效应
+    double GetWeightDependSigmoid(double L_D_ratio, double par1, double par2, double par3, double par4, double par5);
+
     private:
     MCPParameters* parameters;
 
