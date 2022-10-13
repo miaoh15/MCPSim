@@ -337,10 +337,27 @@ void MCPDetectorConstruction::ConstructSDandField(){
 	G4double electric = parameters->m_Strength;
 	G4ElectricField* eleField;
 	if(parameters->m_FieldType == "Uniform"){
-		if(parameters->m_SpaceCharge == false) eleField = new G4UniformElectricField(G4ThreeVector(0, electric*sin(CLHEP::pi*6/180), -electric*cos(CLHEP::pi*6/180)));
+        //
+		if(parameters->m_SpaceCharge == false) eleField = new G4UniformElectricField(G4ThreeVector(0,
+                                                                                                             electric*sin(CLHEP::pi*parameters->m_hole_rotate/180),
+                                                                                                                -electric*cos(CLHEP::pi*parameters->m_hole_rotate/180)));
 		else eleField = new MCPConstantField();
 	}
 	else eleField = new MCPElectricField(parameters->m_FieldMap);
+    fstream debug_field;
+    debug_field.open("debug_field.txt", ios::out);
+    int PointNum = 100;
+    for (int i = 0; i< PointNum; i++)
+    {
+        double Z_position =  (-parameters->m_MCP_thickness/2.0 + i*(parameters->m_MCP_thickness/PointNum));
+        debug_field << Z_position;
+        double point[4] = {0, 0, Z_position, 0};
+        double Field[6] = {0,0,0,0,0,0};
+        eleField->GetFieldValue(point, Field);
+        debug_field << "\t" << TMath::Sqrt( Field[4] * Field[4] + Field[5] * Field[5])/(CLHEP::volt/CLHEP::m) << endl;
+    }
+    debug_field.close();
+
 
 	//G4FieldManager* globalFieldMgr = G4TransportationManager::GetTransportationManager()->GetFieldManager();
 	G4FieldManager* localFieldMgr = new G4FieldManager(eleField);
