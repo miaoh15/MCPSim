@@ -102,11 +102,24 @@ MCPParameters::MCPParameters()
 
     // sigmoid function parameters
     sigmoid_par1 = 1.0;
-    sigmoid_par2 = 8.628;
-    sigmoid_par3 = 13.775;
-    sigmoid_par4 = 0.493;
-    sigmoid_par5 = 13.205;
-
+    sigmoid_par2 = 1.0;
+    sigmoid_par3 = 1.614;
+    sigmoid_par4 = 0.519;
+    sigmoid_par5 = 12.747;
+    // Vn = 1.5 parameters below
+    // 700V a: 1.000    b: 1.000   c: 5.848   d: 0.128   e:  7.279
+    // 800V a: 1.000    b: 1.000   c: 2.565   d: 0.322   e:  8.503
+    // 900V a: 1.000    b: 1.000   c: 1.950   d: 0.435   e:  10.047
+    // 1000V a: 1.000    b: 1.000   c: 1.730   d: 0.489   e:  11.464
+    // 1100V a: 1.000    b: 1.000   c: 1.614   d: 0.519   e:  12.747
+    // Vn = 0.36 parameters below
+    // 700V 1714331.203 V/m
+    // 800V 1940609.479 V/m
+    // 900V 2167371.684 V/m
+    // 1000V 2398058.492 V/m
+    // 1100V 2631329.893 V/m
+    // Parameters for saturate file
+    saturate_file = "/home/zwei/Documents/experment/900V_saturate.txt";
 
     // Parameters for polar distribution
     m_c = 1.;
@@ -143,6 +156,10 @@ void MCPParameters::SetVoltage(double voltage)
 {
     m_Voltage = voltage;
     m_Strength = voltage/m_MCP_thickness;
+}
+void MCPParameters::SetFieldStrength(double strength)
+{
+    m_Strength = strength;
 }
 
 void MCPParameters::SetSpaceCharge(bool spaceCharge){

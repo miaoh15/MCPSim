@@ -22,6 +22,7 @@ class MCPParameters
     void SetZoomValue(double zoom);
     void SetMcpThinckness(double thinckness);
     void SetVoltage(double voltage);
+    void SetFieldStrength(double strength);
     void SetSpaceCharge(bool spaceCharge);
     void SetMaxTrackNum(double maxtrack);
 
@@ -104,6 +105,9 @@ class MCPParameters
 
     // sigmoid function parameters
     G4double sigmoid_par1, sigmoid_par2, sigmoid_par3, sigmoid_par4, sigmoid_par5;
+
+    // Saturate read file path
+    G4String saturate_file;
 
 
     // Parameters for polar distribution
