@@ -4,7 +4,8 @@
 #include "TMath.h"
 #include "TF1.h"
 #include <boost/math/special_functions/gamma.hpp>
-
+#include "TSpline.h"
+#include <fstream>
 
 double CDF_true_secondary(double * x, double * par)
 {
@@ -191,6 +192,63 @@ int ShowSigmoid()
     auto fun_sigmoid = new TF1("Sigmoid", RootTypeSigmoid, 0, 50, 5);
     fun_sigmoid->SetParameters(1.0, 8.628, 13.775, 0.493, 13.205);
     fun_sigmoid->Draw();
+
+    return 0;
+}
+
+int SplineSaturate()
+{
+    std::ifstream infile;
+    infile.open("/home/zwei/Documents/experment/hello.txt", std::ios::in);
+    std::vector<double> var_x;
+    std::vector<double> var_y;
+    double tmp_x, tmp_y;
+    for (;infile>> tmp_x;)
+    {
+        infile >> tmp_y;
+        var_x.push_back(tmp_x);
+        var_y.push_back(tmp_y);
+    }
+    double * array_x = new double[var_x.size()];
+    double * array_y = new double[var_y.size()];
+    for (int i = 0; i< var_x.size(); ++i)
+    {
+        array_x[i] = var_x.at(i);
+        array_y[i] = var_y.at(i);
+    }
+    TSpline3 * sp_saturate = new TSpline3("saturate_weight", array_x, array_y, var_x.size());
+    //Debug
+    int N = 200;
+    double * debug_x = new double[N];
+    double * debug_y = new double[N];
+    std::cout << "size var x: " << var_x.size() << "\n";
+    std::cout << "size var y: " << var_y.size() << "\n";
+    for (int i=0; i< var_x.size(); ++i)
+    {
+        std::cout <<array_x[i] << "\t";
+        std::cout <<array_y[i] << "\n";
+    }
+    for (int i=0; i< N; ++i)
+    {
+        debug_x[i] = 80.0/N * i;
+        debug_y[i] = sp_saturate->Eval(debug_x[i]);
+    }
+    TGraph * gr1 = new TGraph("/home/zwei/Documents/experment/hello.txt", "%lg %lg");
+    // gr1->Draw("AP");
+    TGraph * gr2 = new TGraph(N, debug_x, debug_y);
+    // TGraph * gr2 = new TGraph(var_x.size(), array_x, array_y);
+    gr2->Draw("AP");
+    for (int i=0; i< N; ++i)
+    {
+        std::cout <<  debug_x[i] << "\t";
+        std::cout <<  debug_y[i] << "\n";
+    }
+
+
+
+
+
+
 
     return 0;
 }
