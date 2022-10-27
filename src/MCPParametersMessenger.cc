@@ -23,6 +23,12 @@ MCPParametersMessenger::MCPParametersMessenger(MCPParameters* par)
     CmdVoltage->SetDefaultUnit("V");
     // CmdThickness->AvailableForStates(G4State_PreInit);
 
+    CmdFieldStrength = new G4UIcmdWithADoubleAndUnit("/mypar/electric", this);
+    CmdFieldStrength->SetGuidance("Set Field Strength");
+    CmdFieldStrength->SetParameterName("electric", true, false);
+    CmdFieldStrength->SetDefaultValue(3e6);
+    CmdFieldStrength->SetDefaultUnit("V/m");
+
     CmdSpaceCharge = new G4UIcmdWithABool("/mypar/spaceCharge", this);
     CmdSpaceCharge->SetGuidance("Set Space charge effect");
     CmdSpaceCharge->SetParameterName("spaceCharge", true, false);
@@ -60,6 +66,10 @@ void MCPParametersMessenger::SetNewValue(G4UIcommand * cmd, G4String newValue)
     if (cmd == CmdVoltage)
     {
         parptr->SetVoltage(CmdVoltage->GetNewDoubleValue(newValue));
+    }
+    if (cmd == CmdFieldStrength)
+    {
+        parptr->SetFieldStrength(CmdFieldStrength->GetNewDoubleValue(newValue));
     }
     if (cmd == CmdSpaceCharge)
     {

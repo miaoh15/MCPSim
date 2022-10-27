@@ -22,6 +22,7 @@ private:
     G4UIcmdWithADoubleAndUnit *CmdThickness;
     G4UIcmdWithABool* CmdSpaceCharge;
     G4UIcmdWithADoubleAndUnit *CmdVoltage;
+    G4UIcmdWithADoubleAndUnit *CmdFieldStrength;
     G4UIcmdWithADouble * CmdZoom;
     G4UIcmdWithADouble * CmdTrack;
 };
