@@ -3,6 +3,7 @@
 #include "G4SystemOfUnits.hh"
 
 #include "TMath.h"
+#include <fstream>
 
 MCPSpaceCharge::MCPSpaceCharge(){
 
@@ -52,6 +53,28 @@ MCPSpaceCharge::MCPSpaceCharge(){
 
     spWeight = new TSpline3("spWeight", depth, weight, Nbins);
 
+    // Initialize another weight Function
+
+    std::ifstream saturate_file;
+    saturate_file.open(parameters->saturate_file, std::ios::in);
+    std::vector<double> var_x;
+    std::vector<double> var_y;
+    double tmp_x, tmp_y;
+    for (;saturate_file>> tmp_x;)
+    {
+        saturate_file >> tmp_y;
+        var_x.push_back(tmp_x);
+        var_y.push_back(tmp_y);
+    }
+    double * array_x = new double[var_x.size()];
+    double * array_y = new double[var_y.size()];
+    for (int i = 0; i < var_x.size(); ++i)
+    {
+        array_x[i] = var_x.at(i);
+        array_y[i] = var_y.at(i);
+    }
+
+    spSaturateWeight = new TSpline3("SaturateWeight", array_x, array_y, var_x.size());
 }
 
 MCPSpaceCharge::~MCPSpaceCharge(){
@@ -69,4 +92,9 @@ double MCPSpaceCharge::GetWeightDependSigmoid(double L_D_ratio, double par1, dou
 {
     double term1 = par2/(par3 + TMath::Exp(-par4 * L_D_ratio + par5));
     return par1 - term1;
+}
+
+double MCPSpaceCharge::GetWeightFromSpline(double L_D_ratio)
+{
+    return spSaturateWeight->Eval(L_D_ratio);
 }
