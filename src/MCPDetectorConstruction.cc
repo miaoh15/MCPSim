@@ -56,7 +56,34 @@ MCPDetectorConstruction::~MCPDetectorConstruction()
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 G4VPhysicalVolume* MCPDetectorConstruction::Construct()
-{  
+{
+
+    // Set curve MCP parameters;
+    // Diameter: 10 um;
+    // Length Diameter ratio 100: 1;
+    // Body resistant is 200 M Omega;
+    // Create needed material
+    // Get nist material manager
+    G4NistManager* nist = G4NistManager::Instance();
+    G4Material* Al = nist->FindOrBuildMaterial("G4_Al");
+
+    G4String name,symbol;
+    G4double a;  // mass of a mole;
+    G4double z;  // z=mean number of protons;
+    G4double density;
+
+    G4Element* O = new G4Element(name="Oxygen",symbol="O",z=8., a=16.00*g/mole);
+    G4Element* Si = new G4Element(name="Silicon",symbol="Si",z=14.,a=28.09*g/mole);
+    G4Material* Galactic = new G4Material("Galactic", z=1., a=1.01*g/mole,density= CLHEP::universe_mean_density,
+                                          kStateGas, 2.73*kelvin, 3.e-18*pascal);
+
+    G4Material* Silicon_dioxide = new G4Material("Emmision_Material", density=2.2*g/cm3, 2);
+    Silicon_dioxide->AddElement(Si, 1);
+    Silicon_dioxide->AddElement(O, 2);
+
+
+
+
 	if (parameters->MessengerVerbose)
 	{
 		G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
@@ -69,9 +96,7 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 		G4cout << "state: " << state->GetCurrentState() << G4endl;
 		G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
 	}
-	// Get nist material manager
-	G4NistManager* nist = G4NistManager::Instance();
-	
+
 	// Target parameters
 	//
 	G4double MCP_thickness = parameters->m_MCP_thickness;
@@ -91,29 +116,13 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 
 	G4double MCPTotal_thickness = 2.*electrode_thickness+MCP_thickness;
 
-	G4String name,symbol;
-	G4double a;  // mass of a mole;
-	G4double z;  // z=mean number of protons;  
-
-	G4Element* O = new G4Element(name="Oxygen",symbol="O",z=8., a=16.00*g/mole);
-	G4Element* Si = new G4Element(name="Silicon",symbol="Si",z=14.,a=28.09*g/mole);
 
 	// Option to switch on/off checking of volumes overlaps
 	//
 	G4bool checkOverlaps = true;
 
-	G4double density; 
 
-	// Vacuum
-	G4Material* Galactic = new G4Material("Galactic", z=1., a=1.01*g/mole,density= CLHEP::universe_mean_density,
-					kStateGas, 2.73*kelvin, 3.e-18*pascal);
-
-	G4Material* Silicon_dioxide = new G4Material("Emmision_Material", density=2.2*g/cm3, 2);
-	Silicon_dioxide->AddElement(Si, 1);
-	Silicon_dioxide->AddElement(O, 2);
-
-	G4Material* Al = nist->FindOrBuildMaterial("G4_Al");
-	//     
+	//
 	// World
 	//
 	G4double world_length = parameters->m_world_length;
