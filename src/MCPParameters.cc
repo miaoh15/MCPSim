@@ -22,7 +22,7 @@ MCPParameters::MCPParameters()
 
     /* Global Control */
     m_model_for_dev = false;
-    m_zoom_in = 1.;
+    m_zoom_in = 10000.;
 
 
     /* Geometry */
@@ -36,6 +36,15 @@ MCPParameters::MCPParameters()
     m_distance_hole = 12.5*um*m_zoom_in;
     m_angle_hole = 60.;
 
+    //**************************************************
+    // Curve Channel Parameters
+    //**************************************************
+    m_hole_radius = 3*um*m_zoom_in;
+    m_pRtor = 2 * mm * m_zoom_in;
+    m_torus_center_x = sqrt(m_pRtor*m_pRtor-m_MCP_thickness*m_MCP_thickness/4.0);
+
+
+
     /* Detector */
     m_detector_thick = 0.01*mm*m_zoom_in;
 
@@ -45,7 +54,7 @@ MCPParameters::MCPParameters()
 
     /* Electric Field */
     m_ElectricField = true;
-    m_FieldType = "Uniform"; //Uniform - Uniform field; Map - Real field
+    m_FieldType = "Curve"; //Uniform - Uniform field; Map - Real field; Curve - Curve field
     m_FieldMap = "";
     m_Voltage = 400*volt;
     // m_Strength = 800/0.48*(volt/mm);
@@ -125,7 +134,7 @@ MCPParameters::MCPParameters()
     m_c = 1.;
 
     // Simulation Settings
-    m_MaxTracks = -1;
+    m_MaxTracks = 1000;
 
     // Verbose level
     Verbose = 0; // 0-No 1-Run 2-Event 3-Track 4-Step
