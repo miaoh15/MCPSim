@@ -46,6 +46,12 @@ class MCPParameters
     G4double m_distance_hole;
     G4double m_angle_hole;
 
+    //**************************************************
+    //CurveChannel Parameters
+    //**************************************************
+    G4double m_pRtor;
+    G4double m_torus_center_x;
+
     /* Detector */
     G4double m_detector_thick;
 
