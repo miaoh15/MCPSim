@@ -65,7 +65,7 @@ void MCPPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
   G4double x, y;
   random->Circle(x,y,R);
 
-  fParticleGun->SetParticlePosition(G4ThreeVector(x,-(parameters->m_MCP_thickness/2)*tan(CLHEP::pi*parameters->m_hole_rotate/180)+y,parameters->m_positionZ));
+  fParticleGun->SetParticlePosition(G4ThreeVector(x, y,parameters->m_positionZ));
 
   if(parameters->m_model_for_dev) fParticleGun->SetParticlePosition(G4ThreeVector(0., 0., -parameters->m_detector_thick/2.-0.1*CLHEP::mm));
 
