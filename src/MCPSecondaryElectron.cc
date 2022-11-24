@@ -90,8 +90,14 @@ G4bool MCPSecondaryElectron::CheckCondition(const G4Step& step){
             G4ThreeVector position = step.GetPostStepPoint()->GetPosition();
             G4ThreeVector momentum = track->GetMomentum();
             G4double theta;
-            if(!parameters->m_model_for_dev) theta = momentum.angle(-GetNormalDirection(position));
-            else theta = momentum.angle(G4ThreeVector(0., 0., 1.));
+            if(!parameters->m_model_for_dev)
+            {
+                theta = momentum.angle(-GetNormalDirection(step.GetPostStepPoint()));
+            }
+            else
+            {
+                theta = momentum.angle(G4ThreeVector(0., 0., 1.));
+            }
 
             G4double energy = track->GetKineticEnergy();
             G4double coefficient = exp(parameters->m_LoverLambda*(1-cos(theta)));
@@ -278,7 +284,7 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
         {
             loop_num = 0;
             G4ThreeVector momentum = step->GetTrack()->GetMomentum();
-            G4double theta = momentum.angle(-GetNormalDirection(position));
+            G4double theta = momentum.angle(-GetNormalDirection(step->GetPostStepPoint()));
             G4double coefficient = exp(parameters->m_LoverLambda*(1-cos(theta)));
             G4double ERSampleYield = fSecEleYield->GetYieldER(energy, true);
             G4double RDSampleYield = fSecEleYield->GetYieldRD(energy, true);
@@ -299,9 +305,18 @@ G4ThreeVector MCPSecondaryElectron::GetNormalDirection(G4StepPoint * StepPoint)
 	auto solid = touchable->GetSolid();
 	auto worldPos = StepPoint->GetPosition();
 	auto localPos = touchable->GetHistory()->GetTopTransform().TransformPoint(worldPos);
-	auto localnormal = solid->SurfaceNormal(localPos);
-
-    return localnormal;
+	auto locNormal = solid->SurfaceNormal(localPos);
+    auto SolidRotMat = touchable->GetRotation();
+    auto SolidRotMatInv = SolidRotMat->inverse();
+    auto worldNormal = locNormal.transform(SolidRotMatInv);
+//    cout << "**************************************************" << endl;
+//    cout << "world normal: " << worldNormal << endl;
+//    cout << "world position: " << StepPoint->GetPosition() << endl;
+//    cout << "local normal: " << locNormal << endl;
+//    cout << "local position: " << localPos << endl;
+//    cout << "Solid Rotate Mat: " << *SolidRotMat << endl;
+//    cout << "**************************************************" << endl;
+    return worldNormal;
 }
 
 G4ThreeVector MCPSecondaryElectron::GetNormalDirection(G4ThreeVector x0){
@@ -310,6 +325,9 @@ G4ThreeVector MCPSecondaryElectron::GetNormalDirection(G4ThreeVector x0){
     G4ThreeVector x2 = x1+fDetConstruction->AxisDirection;
     G4double k = -((x1.x()-x0.x())*(x2.x()-x1.x())+(x1.y()-x0.y())*(x2.y()-x1.y())+(x1.z()-x0.z())*(x2.z()-x1.z()))/((x2.x()-x1.x())*(x2.x()-x1.x())+(x2.y()-x1.y())*(x2.y()-x1.y())+(x2.z()-x1.z())*(x2.z()-x1.z()));
     G4ThreeVector xN = G4ThreeVector(k*(x2.x()-x1.x())+x1.x(), k*(x2.y()-x1.y())+x1.y(), k*(x2.z()-x1.z())+x1.z());
+//    cout << "Penghuaxing************************************************** " << endl;
+//    cout << "Gointo another Normal Function !!" << endl;
+//    cout << "Penghuaxing************************************************** " << endl;
 
     return xN-x0;
 }
