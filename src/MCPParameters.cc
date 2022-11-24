@@ -22,15 +22,17 @@ MCPParameters::MCPParameters()
 
     /* Global Control */
     m_model_for_dev = false;
-    m_zoom_in = 10000.;
+    m_zoom_in =1000.;
 
 
     /* Geometry */
-    m_MCP_thickness = 0.48*mm*m_zoom_in;
+    // hole diameter 10 um
+    // length diameter ratio 100: 1
+    m_MCP_thickness = 1.0*mm*m_zoom_in;
     m_MCP_radius = 10e-2*mm*m_zoom_in;
-    m_hole_radius = 3*um*m_zoom_in;
+    m_hole_radius = 5*um*m_zoom_in;
     m_hole_rotate = 5.5; //Unit: degree
-    m_electrode_thickness = 200*nm*m_zoom_in;
+    m_electrode_thickness = 3*um*m_zoom_in;
     m_electrode_depth_in_hole = 3*um*m_zoom_in;
     m_electrode_thick_in_hole = 200*nm*m_zoom_in;
     m_distance_hole = 12.5*um*m_zoom_in;
@@ -39,7 +41,6 @@ MCPParameters::MCPParameters()
     //**************************************************
     // Curve Channel Parameters
     //**************************************************
-    m_hole_radius = 3*um*m_zoom_in;
     m_pRtor = 2 * mm * m_zoom_in;
     m_torus_center_x = sqrt(m_pRtor*m_pRtor-m_MCP_thickness*m_MCP_thickness/4.0);
 
@@ -49,14 +50,16 @@ MCPParameters::MCPParameters()
     m_detector_thick = 0.01*mm*m_zoom_in;
 
     /* World */
-    m_world_length = 1.*mm*m_zoom_in;
-    m_world_radius = 0.1*mm*m_zoom_in;
+//    m_world_length = 1.*mm*m_zoom_in;
+//    m_world_radius = 0.1*mm*m_zoom_in;
+    m_world_length = 1.5 * (m_MCP_thickness+m_electrode_thickness+m_detector_thick)*m_zoom_in;
+    m_world_radius = 1.5 * (m_MCP_radius) *m_zoom_in;
 
     /* Electric Field */
     m_ElectricField = true;
     m_FieldType = "Curve"; //Uniform - Uniform field; Map - Real field; Curve - Curve field
     m_FieldMap = "";
-    m_Voltage = 400*volt;
+    m_Voltage = 1400*volt;
     // m_Strength = 800/0.48*(volt/mm);
     m_Strength = m_Voltage/m_MCP_thickness;
     // m_Strength /= m_zoom_in;
@@ -134,7 +137,7 @@ MCPParameters::MCPParameters()
     m_c = 1.;
 
     // Simulation Settings
-    m_MaxTracks = 1000;
+    m_MaxTracks = -1;
 
     // Verbose level
     Verbose = 0; // 0-No 1-Run 2-Event 3-Track 4-Step
