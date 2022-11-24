@@ -116,10 +116,10 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 	// electrode
 	G4double electrode_thickness = parameters->m_electrode_thickness;
 	G4double electrode_hole_radius = hole_radius-parameters->m_electrode_thick_in_hole;
-	G4double electrode_depth_in_hole = parameters->m_electrode_depth_in_hole;
-    G4double pos_electrode = (electrode_thickness+electrode_depth_in_hole+MCP_thickness)/2.;
+//	G4double electrode_depth_in_hole = parameters->m_electrode_depth_in_hole;
+    G4double pos_electrode = (electrode_thickness+MCP_thickness)/2.;
 
-	G4double MCPTotal_thickness = 2.*(electrode_thickness+electrode_depth_in_hole)+MCP_thickness;
+	G4double MCPTotal_thickness = 2.*(electrode_thickness)+MCP_thickness;
 
     //Curve Parameters
     G4double torus_center = parameters->m_torus_center_x;
@@ -222,7 +222,7 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 	//**************************************************
     G4VSolid * curve_cut = new G4Torus("curve_cut", 0, parameters->m_hole_radius, parameters->m_pRtor, 0, 2*pi);
 	G4VSolid * electrodeS_pre =
-		new G4Tubs("electrode_pre", 0., MCP_radius, (electrode_thickness+electrode_depth_in_hole)/2., 0., 2*pi);
+		new G4Tubs("electrode_pre", 0., MCP_radius, (electrode_thickness)/2., 0., 2*pi);
 	G4VSolid* electrodeS_left =
 		new G4SubtractionSolid("electrode_left",electrodeS_pre, curve_cut, rotX, G4ThreeVector(torus_center,0.,pos_electrode));
 	for(int i=0; i<6; i++)
