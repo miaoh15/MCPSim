@@ -22,26 +22,27 @@ MCPParameters::MCPParameters()
 
     /* Global Control */
     m_model_for_dev = false;
-    m_zoom_in =1000.;
+    m_zoom_in = 1.;
 
 
     /* Geometry */
     // hole diameter 10 um
     // length diameter ratio 100: 1
-    m_MCP_thickness = 1.0*mm*m_zoom_in;
-    m_MCP_radius = 10e-2*mm*m_zoom_in;
-    m_hole_radius = 5*um*m_zoom_in;
+    m_MCP_thickness = 0.7 *mm*m_zoom_in;
+    m_MCP_radius = 18e-2*mm*m_zoom_in;
+    m_hole_radius = 17.5*um*m_zoom_in;
     m_hole_rotate = 5.5; //Unit: degree
     m_electrode_thickness = 3*um*m_zoom_in;
     m_electrode_depth_in_hole = 3*um*m_zoom_in;
     m_electrode_thick_in_hole = 200*nm*m_zoom_in;
-    m_distance_hole = 12.5*um*m_zoom_in;
+//    m_distance_hole = 12.5*um*m_zoom_in;
+    m_distance_hole = 3.0 * m_hole_radius;
     m_angle_hole = 60.;
 
     //**************************************************
     // Curve Channel Parameters
     //**************************************************
-    m_pRtor = 2 * mm * m_zoom_in;
+    m_pRtor = 1.5 * mm * m_zoom_in;
     m_torus_center_x = sqrt(m_pRtor*m_pRtor-m_MCP_thickness*m_MCP_thickness/4.0);
 
 
