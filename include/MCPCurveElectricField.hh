@@ -14,6 +14,7 @@
 #include "TTree.h"
 
 #include <vector>
+#include "MCPParameters.hh"
 
 using namespace std;
 
@@ -26,6 +27,7 @@ public:
 
 private:
     G4ThreeVector TorusCenter;
+    MCPParameters * parameters_ptr;
     G4double FieldStrength;
 };
 #endif //MCP_MCPCURVEELECTRICFIELD_H

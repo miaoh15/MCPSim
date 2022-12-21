@@ -15,11 +15,13 @@ using namespace std;
 
 MCPCurveElectricField::MCPCurveElectricField(const G4ThreeVector TorusCenterVector): G4ElectricField()
 {
-    auto parameters = new MCPParameters();
+    parameters_ptr = MCPParameters::GetParameters();
     TorusCenter = TorusCenterVector;
     // Torus sector center angle
-    G4double torus_theta = 2 * TMath::ASin((parameters->m_MCP_thickness/2.0)/ parameters->m_pRtor);
-    FieldStrength = parameters->m_Voltage / (parameters->m_pRtor*torus_theta);
+    G4double torus_theta = 2 * TMath::ASin((parameters_ptr->m_MCP_thickness/2.0)/parameters_ptr->m_pRtor);
+    FieldStrength = parameters_ptr->m_Voltage / (parameters_ptr->m_pRtor*torus_theta);
+    cout << "The voltage is: " << parameters_ptr->m_Voltage / volt << " Voltage"<< endl;
+    cout << "The field strength is: " << FieldStrength << endl;
 }
 
 
