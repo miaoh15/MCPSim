@@ -123,6 +123,9 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 
     //Curve Parameters
     G4double torus_center = parameters->m_torus_center_x;
+    std::cout << "***************************************************" << std::endl;
+    std::cout << "Torus center: " << torus_center << std::endl;
+    std::cout << "***************************************************" << std::endl;
 
 
 	// Option to switch on/off checking of volumes overlaps
