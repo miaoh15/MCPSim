@@ -22,15 +22,15 @@ MCPParameters::MCPParameters()
 
     /* Global Control */
     m_model_for_dev = false;
-    m_zoom_in = 1.;
+    m_zoom_in = 1000.;
 
 
     /* Geometry */
     // hole diameter 10 um
     // length diameter ratio 100: 1
-    m_MCP_thickness = 0.7 *mm*m_zoom_in;
+    m_MCP_thickness = 1.0 *mm*m_zoom_in;
     m_MCP_radius = 18e-2*mm*m_zoom_in;
-    m_hole_radius = 17.5*um*m_zoom_in;
+    m_hole_radius = 17 *um*m_zoom_in;
     m_hole_rotate = 5.5; //Unit: degree
     m_electrode_thickness = 3*um*m_zoom_in;
     m_electrode_depth_in_hole = 3*um*m_zoom_in;
@@ -60,7 +60,7 @@ MCPParameters::MCPParameters()
     m_ElectricField = true;
     m_FieldType = "Curve"; //Uniform - Uniform field; Map - Real field; Curve - Curve field
     m_FieldMap = "";
-    m_Voltage = 1400*volt;
+    m_Voltage = 300*volt;
     // m_Strength = 800/0.48*(volt/mm);
     m_Strength = m_Voltage/m_MCP_thickness;
     // m_Strength /= m_zoom_in;
