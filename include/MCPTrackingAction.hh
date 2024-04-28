@@ -10,6 +10,7 @@
 
 #include "G4UserTrackingAction.hh"
 #include "globals.hh"
+#include "G4ThreeVector.hh"
 
 class MCPTrackingAction : public G4UserTrackingAction {
 
@@ -22,6 +23,8 @@ class MCPTrackingAction : public G4UserTrackingAction {
     
     private:
         MCPProcessManager* fProcessManager;
+        G4ThreeVector DeltaTrack;
+        G4ThreeVector PreTrackPosition;
 };
 
 #endif

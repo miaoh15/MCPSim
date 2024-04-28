@@ -6,6 +6,7 @@
 #include "G4RunManager.hh"
 #include "G4Run.hh"
 #include "G4Track.hh"
+#include "G4AnalysisManager.hh"
 
 using namespace CLHEP;
 using namespace std;
@@ -19,6 +20,8 @@ MCPTrackingAction::~MCPTrackingAction(){}
 
 void MCPTrackingAction::PreUserTrackingAction(const G4Track* track){
     fProcessManager->PreUserTrackingAction(track);
+    PreTrackPosition = track->GetPosition();
+
 }
 
 void MCPTrackingAction::PostUserTrackingAction(const G4Track* track){
@@ -26,4 +29,18 @@ void MCPTrackingAction::PostUserTrackingAction(const G4Track* track){
     //if(track->GetTrackID() == 1) return;
     
     fProcessManager->PostUserTrackingAction(track);
+    DeltaTrack = track->GetPosition() - PreTrackPosition;
+
+    auto rootManager = G4AnalysisManager::Instance();
+    rootManager->FillNtupleIColumn(0, 0, track->GetTrackID());
+    rootManager->FillNtupleIColumn(0, 1, track->GetParentID());
+    rootManager->FillNtupleDColumn(0, 2, track->GetPosition().x());
+    rootManager->FillNtupleDColumn(0, 3, track->GetPosition().y());
+    rootManager->FillNtupleDColumn(0, 4, track->GetPosition().z());
+    rootManager->FillNtupleDColumn(0, 5, DeltaTrack.x());
+    rootManager->FillNtupleDColumn(0, 6, DeltaTrack.y());
+    rootManager->FillNtupleDColumn(0, 7, DeltaTrack.z());
+    rootManager->FillNtupleDColumn(0, 8,track->GetKineticEnergy());
+    rootManager->FillNtupleDColumn(0, 9,track->GetVertexKineticEnergy());
+    rootManager->AddNtupleRow(0);
 }
