@@ -13,6 +13,7 @@
 #include "TF1.h"
 #include "TGenPhaseSpace.h"
 #include <iomanip>
+#include "G4AnalysisManager.hh"
 using namespace std;
 using namespace CLHEP;
 
@@ -52,10 +53,23 @@ G4VParticleChange* MCPSecondaryElectron::PostStepDoIt(const G4Track& track, cons
             fParticleChange.ProposeTrackStatus(track.GetTrackStatus()/*fStopAndKill*/);
         }
 
+        G4int thisID = track.GetTrackID();
+        auto rootManager = G4AnalysisManager::Instance();
+        rootManager->FillNtupleIColumn(1, 0, thisID);
+        rootManager->FillNtupleIColumn(1, 1, type);
+        rootManager->AddNtupleRow(1);
+
         for(long unsigned int i=0; i<Secondary.size(); i++){
             fParticleChange.AddSecondary(Secondary.at(i));
             fParticleChange.ProposeTrackStatus(fStopAndKill);
             if(parameters->Verbose >= 3) cout<<"Secondary electron has been created !!!"<<endl;
+
+//            if (thisID == 51 || thisID == 69)
+//            {
+//                G4cout << "Find track ID: " << thisID << G4endl;
+//                G4cout << "secondary type: " << type << G4endl;
+//                G4cout << "TrackID: " << thisID + 1 + i << " Generate By " << type << "  type" << G4endl;
+//            }
         }
     }
     else{
@@ -263,7 +277,7 @@ void MCPSecondaryElectron::GetDatas(const G4Step* step){
                 //fHistoManager->FillDP(DP_tmp);
 //                cout << "Sec Particle " << i + 1 << ": " << SecEnergy / eV << endl;
             }
-            if (step->GetTrack()->GetTrackID() == 199992)
+            if (step->GetTrack()->GetTrackID() == 367 || step->GetTrack()->GetTrackID() == 372 || step->GetTrack()->GetTrackID() == 328)
             {
                 cout << "input energy: " << energy / eV << endl;
                 cout << "num secondary: " << NSecEle << endl;
