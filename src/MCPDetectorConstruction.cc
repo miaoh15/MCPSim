@@ -14,6 +14,7 @@
 #include "G4PVPlacement.hh"
 #include "G4SystemOfUnits.hh"
 #include "G4Tubs.hh"
+#include "G4Box.hh"
 #include "G4Torus.hh"
 #include "G4SubtractionSolid.hh"
 #include "G4ThreeVector.hh"
@@ -104,42 +105,209 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
     //**************************************************
 	// Target parameters
     //**************************************************
-	G4double MCP_thickness = parameters->m_MCP_thickness;
-	G4double MCP_radius = parameters->m_MCP_radius;
-	G4double hole_radius = parameters->m_hole_radius;
-	G4double hole_length = 1.5*parameters->m_MCP_thickness;
-	G4double hole_rotate = parameters->m_hole_rotate;
+// 	G4double MCP_thickness = parameters->m_MCP_thickness;
+// 	G4double MCP_radius = parameters->m_MCP_radius;
+// 	G4double hole_radius = parameters->m_hole_radius;
+// 	G4double hole_length = 1.5*parameters->m_MCP_thickness;
+// 	G4double hole_rotate = parameters->m_hole_rotate;
 
-	G4double angle_hole = parameters->m_angle_hole*pi/180.;
-	G4double distance_hole = parameters->m_distance_hole;
+// 	G4double angle_hole = parameters->m_angle_hole*pi/180.;
+// 	G4double distance_hole = parameters->m_distance_hole;
 
-	// electrode
-	G4double electrode_thickness = parameters->m_electrode_thickness;
-	G4double electrode_hole_radius = hole_radius-parameters->m_electrode_thick_in_hole;
-//	G4double electrode_depth_in_hole = parameters->m_electrode_depth_in_hole;
-    G4double pos_electrode = (electrode_thickness+MCP_thickness)/2.;
+// 	// electrode
+// 	G4double electrode_thickness = parameters->m_electrode_thickness;
+// 	G4double electrode_hole_radius = hole_radius-parameters->m_electrode_thick_in_hole;
+// //	G4double electrode_depth_in_hole = parameters->m_electrode_depth_in_hole;
+//     G4double pos_electrode = (electrode_thickness+MCP_thickness)/2.;
 
-	G4double MCPTotal_thickness = 2.*(electrode_thickness)+MCP_thickness;
+// 	G4double MCPTotal_thickness = 2.*(electrode_thickness)+MCP_thickness;
 
-    //Curve Parameters
-    G4double torus_center = parameters->m_torus_center_x;
-    std::cout << "***************************************************" << std::endl;
-    std::cout << "Torus center: " << torus_center << std::endl;
-    std::cout << "***************************************************" << std::endl;
+//     //Curve Parameters
+//     G4double torus_center = parameters->m_torus_center_x;
+//     std::cout << "***************************************************" << std::endl;
+//     std::cout << "Torus center: " << torus_center << std::endl;
+//     std::cout << "***************************************************" << std::endl;
 
 
-	// Option to switch on/off checking of volumes overlaps
-	//
+// 	// Option to switch on/off checking of volumes overlaps
+// 	//
 	G4bool checkOverlaps = true;
 
 
-	//**************************************************
-	// World
-	//**************************************************
-	G4double world_length = parameters->m_world_length;
-	G4double world_radius = parameters->m_world_radius;
+// 	//**************************************************
+// 	// World
+// 	//**************************************************
+// 	G4double world_length = parameters->m_world_length;
+// 	G4double world_radius = parameters->m_world_radius;
 	
-	G4VSolid* worldS = new G4Tubs("world", 0., world_radius, world_length/2, 0., 2*pi);
+// 	G4VSolid* worldS = new G4Tubs("world", 0., world_radius, world_length/2, 0., 2*pi);
+		
+// 	worldLV =                         
+// 		new G4LogicalVolume(worldS,
+// 							Galactic,
+// 							"World");
+									
+// 	G4VPhysicalVolume* worldPV =
+//             new G4PVPlacement(0,
+//                               G4ThreeVector(),
+//                               worldLV,
+//                               "World",
+//                               0,
+//                               false,
+//                               0,
+//                               checkOverlaps);
+
+//     //**************************************************
+//     // curve channel model
+//     //**************************************************
+
+//     //**************************************************
+//     // MCP Container
+//     //**************************************************
+// 	G4VSolid* MCPTotalS = new G4Tubs("MCPTotal",
+//                                      0.,
+//                                      MCP_radius,
+//                                      MCPTotal_thickness/2.,
+//                                      0.,
+//                                      2*pi);
+// 	G4LogicalVolume* MCPTotalLV = new G4LogicalVolume(MCPTotalS, Galactic, "MCPTotal");
+// 	new G4PVPlacement(0,
+//                       G4ThreeVector(),
+//                       MCPTotalLV,
+//                       "MCPTotal",
+//                       worldLV,
+//                       false,
+//                       0,
+//                       checkOverlaps);
+
+//     //**************************************************
+//     // Curve Channel
+//     //**************************************************
+//     G4VSolid * ChannelS = new G4Torus("ChannelS", 0, parameters->m_hole_radius, parameters->m_pRtor, 0, 2*pi);
+//     G4VSolid* MCPS_pre = new G4Tubs("MCP_pre", 0., MCP_radius, MCP_thickness/2, 0., 2*pi);
+
+//     // define rotate matrix
+//     G4RotationMatrix * rotX = new G4RotationMatrix();
+//     rotX->rotateX(pi/2.0);
+//     // Position Torus Center is sqrt(Rtor^2 - (MCP_thickness/2)^2)
+//     G4SubtractionSolid * CurveMCPS =
+//             new G4SubtractionSolid("CurveMCPS",
+//                                    MCPS_pre,
+//                                    ChannelS,
+//                                    rotX,
+//                                    G4ThreeVector(torus_center, 0, 0));
+
+
+// 	for(int i=0; i<6; i++)
+//     {
+// 		G4double angle = i*angle_hole;
+//         CurveMCPS = new G4SubtractionSolid("CurveMCPS",
+//                                            CurveMCPS,
+//                                            ChannelS,
+//                                            rotX,
+//                                            G4ThreeVector(torus_center+distance_hole*cos(angle), distance_hole*sin(angle), 0));
+// 	}
+
+// 	G4LogicalVolume* CurveMCPL=
+//             new G4LogicalVolume(CurveMCPS,
+//                                 Silicon_dioxide,
+//                                 "MCP");
+
+// 	new G4PVPlacement(0,
+//                       G4ThreeVector(),
+//                       CurveMCPL,
+//                       "MCP",
+//                       MCPTotalLV,
+//                       false,
+//                       0,
+//                       checkOverlaps);
+// 	//**************************************************
+// 	// Electrode in surface
+// 	//**************************************************
+//     G4VSolid * curve_cut = new G4Torus("curve_cut", 0, parameters->m_hole_radius, parameters->m_pRtor, 0, 2*pi);
+// 	G4VSolid * electrodeS_pre =
+// 		new G4Tubs("electrode_pre", 0., MCP_radius, (electrode_thickness)/2., 0., 2*pi);
+// 	G4VSolid* electrodeS_left =
+// 		new G4SubtractionSolid("electrode_left",electrodeS_pre, curve_cut, rotX, G4ThreeVector(torus_center,0.,pos_electrode));
+// 	for(int i=0; i<6; i++)
+//     {
+// 		G4double angle = i*angle_hole;
+//         electrodeS_left = new G4SubtractionSolid("electrode_left",
+//                                                  electrodeS_left,
+//                                                  curve_cut,
+//                                                  rotX,
+//                                                  G4ThreeVector(torus_center+distance_hole*cos(angle), distance_hole*sin(angle), pos_electrode));
+// 	}
+
+// 	G4VSolid* electrodeS_right =
+//             new G4SubtractionSolid("electrode_right",electrodeS_pre,curve_cut,rotX, G4ThreeVector(torus_center,0.,-pos_electrode));
+// 	for(int i=0; i<6; i++)
+//     {
+// 		G4double angle = i*angle_hole;
+//         electrodeS_right = new G4SubtractionSolid("electrodeS_right",
+//                                                   electrodeS_right,
+//                                                   curve_cut,
+//                                                   rotX,
+//                                                   G4ThreeVector(torus_center+distance_hole*cos(angle), distance_hole*sin(angle), -pos_electrode));
+// 	}
+
+// 	G4LogicalVolume* electrodeLV_left =
+//             new G4LogicalVolume(electrodeS_left, Al, "electrode_left");
+
+// 	new G4PVPlacement(0,
+//                       G4ThreeVector(0.,0.,-pos_electrode),
+//                       electrodeLV_left,
+//                       "electrode",
+//                       MCPTotalLV,
+//                       false,
+//                       0,
+//                       checkOverlaps);
+
+// 	G4LogicalVolume* electrodeLV_right =
+// 		new G4LogicalVolume(electrodeS_right, Al, "electrode_right");
+
+// 	new G4PVPlacement(0,
+// 					G4ThreeVector(0.,0.,pos_electrode),
+// 					electrodeLV_right,
+// 					"electrode",
+// 					MCPTotalLV,
+// 					false,
+// 					0,
+// 					checkOverlaps);
+
+
+//     //**************************************************
+//     // Detector Construction
+//     //**************************************************
+
+// 	G4double detector_thick = parameters->m_detector_thick;
+// 	G4VSolid* detectorS = new G4Tubs("detector",0., MCP_radius, detector_thick/2., 0., 2*pi);
+// 	detectorLV = new G4LogicalVolume(detectorS, Al, "detector");
+// 	new G4PVPlacement(0,
+//                       G4ThreeVector(0., 0., (MCPTotal_thickness+detector_thick)/2.),
+//                       detectorLV,
+//                       "detector",
+//                       worldLV,
+//                       false,
+//                       0,
+//                       checkOverlaps);
+
+    //**************************************************
+    // PMT Geometry parameters
+    //**************************************************
+    G4double dynode_delte_z = 10 * mm; 
+    G4double dynode_R = 10 * mm;
+    G4double dynode_width = 15 * mm;
+    G4double dynode_seq = 15 * mm;
+    G4double mesh_par = 1 * mm;
+    G4double bound_mesh_par = 20 * mm;
+    G4double delta_y = 1 * mm;
+    G4double delta_z = 1 * mm;
+    G4double space_bound = 80 * mm;
+
+    // define a box world
+    
+	G4VSolid* worldS = new G4Box("world", space_bound, space_bound, space_bound);
 		
 	worldLV =                         
 		new G4LogicalVolume(worldS,
@@ -156,140 +324,143 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
                               0,
                               checkOverlaps);
 
-    //**************************************************
-    // curve channel model
-    //**************************************************
+    // define a detector body
 
-    //**************************************************
-    // MCP Container
-    //**************************************************
-	G4VSolid* MCPTotalS = new G4Tubs("MCPTotal",
-                                     0.,
-                                     MCP_radius,
-                                     MCPTotal_thickness/2.,
-                                     0.,
-                                     2*pi);
-	G4LogicalVolume* MCPTotalLV = new G4LogicalVolume(MCPTotalS, Galactic, "MCPTotal");
-	new G4PVPlacement(0,
-                      G4ThreeVector(),
-                      MCPTotalLV,
-                      "MCPTotal",
-                      worldLV,
-                      false,
-                      0,
-                      checkOverlaps);
+    G4VSolid* detectorS = new G4Tubs("detector", 0, 15*mm, 1*mm/2.0, 0, 2*pi);
+    detectorLV = new G4LogicalVolume(detectorS, Al, "detector");
+    new G4PVPlacement(
+        0, 
+        G4ThreeVector(0, 0, -50*mm),
+        detectorLV,
+        "detector",
+        worldLV,
+        false,
+        0,
+        checkOverlaps
+    );
 
-    //**************************************************
-    // Curve Channel
-    //**************************************************
-    G4VSolid * ChannelS = new G4Torus("ChannelS", 0, parameters->m_hole_radius, parameters->m_pRtor, 0, 2*pi);
-    G4VSolid* MCPS_pre = new G4Tubs("MCP_pre", 0., MCP_radius, MCP_thickness/2, 0., 2*pi);
-
-    // define rotate matrix
-    G4RotationMatrix * rotX = new G4RotationMatrix();
-    rotX->rotateX(pi/2.0);
-    // Position Torus Center is sqrt(Rtor^2 - (MCP_thickness/2)^2)
-    G4SubtractionSolid * CurveMCPS =
-            new G4SubtractionSolid("CurveMCPS",
-                                   MCPS_pre,
-                                   ChannelS,
-                                   rotX,
-                                   G4ThreeVector(torus_center, 0, 0));
+    G4Tubs * dynodeS = new G4Tubs(
+        "dynode",
+        dynode_R,
+        dynode_R+0.1*mm,
+        dynode_width/2.0,
+        0, 
+        pi/2.0
+    );
+    G4LogicalVolume * dynodeLV = new G4LogicalVolume(
+        dynodeS,
+        Silicon_dioxide,
+        "dynode"
+    );
 
 
-	for(int i=0; i<6; i++)
+
+    G4int No;
+    for(G4int i = 0; i<=dynode_seq; ++i)
     {
-		G4double angle = i*angle_hole;
-        CurveMCPS = new G4SubtractionSolid("CurveMCPS",
-                                           CurveMCPS,
-                                           ChannelS,
-                                           rotX,
-                                           G4ThreeVector(torus_center+distance_hole*cos(angle), distance_hole*sin(angle), 0));
-	}
+        No = (int) i/4;
+        if (i%4 == 0)
+        {
+            G4ThreeVector position(0, delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2);
+            G4RotationMatrix Rot = G4RotationMatrix();
+            Rot.rotateY(pi/2.0); 
+            G4Transform3D tran = G4Transform3D(Rot, position);
+            
+            new G4PVPlacement(tran, 
+                            dynodeLV, 
+                            "stage", 
+                            worldLV, 
+                            false, 
+                            i, 
+                            checkOverlaps);
+        }
+        else if (i%4 == 1)
+        {
+            G4ThreeVector position(0, -delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R);
+            G4RotationMatrix Rot = G4RotationMatrix();
+            Rot.rotateY(-pi/2.0); 
+            Rot.rotateX(pi/2.0);
+            G4Transform3D tran = G4Transform3D(Rot, position);
+            
+            new G4PVPlacement(tran, 
+                            dynodeLV, 
+                            "stage", 
+                            worldLV, 
+                            false, 
+                            i, 
+                            checkOverlaps);
+            // position debug
+            // position = G4ThreeVector(0, 0, 1.5*cm);
+            // Rot = G4RotationMatrix();
+            // Rot.rotateY(-pi/2.0); 
+            // // Rot.rotateX(pi/2.0);
+            // tran = G4Transform3D(Rot, position);
+            
+            // G4RotationMatrix Minv = Rot.inverse();
+            
+            // new G4PVPlacement(tran,
+            //                 dynodeLV, 
+            //                 "stage", 
+            //                 worldLV, 
+            //                 false, 
+            //                 i+101, 
+            //                 checkOverlaps);
 
-	G4LogicalVolume* CurveMCPL=
-            new G4LogicalVolume(CurveMCPS,
-                                Silicon_dioxide,
-                                "MCP");
+            
+            // position = G4ThreeVector(0, 0, 1*cm);
+            // Rot = G4RotationMatrix();
+            // Rot.rotateY(-pi/2.0); 
+            // Rot.rotateX(pi/2.0);
+            // tran = G4Transform3D(Rot, position);
+            
+            // new G4PVPlacement(tran, 
+            //                 dynodeLV, 
+            //                 "stage", 
+            //                 worldLV, 
+            //                 false, 
+            //                 i+102, 
+            //                 checkOverlaps);
 
-	new G4PVPlacement(0,
-                      G4ThreeVector(),
-                      CurveMCPL,
-                      "MCP",
-                      MCPTotalLV,
-                      false,
-                      0,
-                      checkOverlaps);
-	//**************************************************
-	// Electrode in surface
-	//**************************************************
-    G4VSolid * curve_cut = new G4Torus("curve_cut", 0, parameters->m_hole_radius, parameters->m_pRtor, 0, 2*pi);
-	G4VSolid * electrodeS_pre =
-		new G4Tubs("electrode_pre", 0., MCP_radius, (electrode_thickness)/2., 0., 2*pi);
-	G4VSolid* electrodeS_left =
-		new G4SubtractionSolid("electrode_left",electrodeS_pre, curve_cut, rotX, G4ThreeVector(torus_center,0.,pos_electrode));
-	for(int i=0; i<6; i++)
-    {
-		G4double angle = i*angle_hole;
-        electrodeS_left = new G4SubtractionSolid("electrode_left",
-                                                 electrodeS_left,
-                                                 curve_cut,
-                                                 rotX,
-                                                 G4ThreeVector(torus_center+distance_hole*cos(angle), distance_hole*sin(angle), pos_electrode));
-	}
+        }
+        else if (i%4 == 2)
+        {
+            G4ThreeVector position(0, -delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R-delta_z);
+            G4RotationMatrix Rot = G4RotationMatrix();
+            Rot.rotateY(pi/2.0); 
+            Rot.rotateX(-pi/2.0);
+            G4Transform3D tran = G4Transform3D(Rot, position);
+            
+            new G4PVPlacement(tran, 
+                            dynodeLV, 
+                            "stage", 
+                            worldLV, 
+                            false, 
+                            i, 
+                            checkOverlaps);
 
-	G4VSolid* electrodeS_right =
-            new G4SubtractionSolid("electrode_right",electrodeS_pre,curve_cut,rotX, G4ThreeVector(torus_center,0.,-pos_electrode));
-	for(int i=0; i<6; i++)
-    {
-		G4double angle = i*angle_hole;
-        electrodeS_right = new G4SubtractionSolid("electrodeS_right",
-                                                  electrodeS_right,
-                                                  curve_cut,
-                                                  rotX,
-                                                  G4ThreeVector(torus_center+distance_hole*cos(angle), distance_hole*sin(angle), -pos_electrode));
-	}
-
-	G4LogicalVolume* electrodeLV_left =
-            new G4LogicalVolume(electrodeS_left, Al, "electrode_left");
-
-	new G4PVPlacement(0,
-                      G4ThreeVector(0.,0.,-pos_electrode),
-                      electrodeLV_left,
-                      "electrode",
-                      MCPTotalLV,
-                      false,
-                      0,
-                      checkOverlaps);
-
-	G4LogicalVolume* electrodeLV_right =
-		new G4LogicalVolume(electrodeS_right, Al, "electrode_right");
-
-	new G4PVPlacement(0,
-					G4ThreeVector(0.,0.,pos_electrode),
-					electrodeLV_right,
-					"electrode",
-					MCPTotalLV,
-					false,
-					0,
-					checkOverlaps);
+        }
+        else if (i%4 == 3)
+        {
+            G4ThreeVector position(0, delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-2*dynode_R-delta_z);
+            G4RotationMatrix Rot = G4RotationMatrix();
+            Rot.rotateY(-pi/2.0); 
+            G4Transform3D tran = G4Transform3D(Rot, position);
+            
+            new G4PVPlacement(tran, 
+                            dynodeLV, 
+                            "stage", 
+                            worldLV, 
+                            false, 
+                            i, 
+                            checkOverlaps);
+        
+        }
+    }
 
 
-    //**************************************************
-    // Detector Construction
-    //**************************************************
 
-	G4double detector_thick = parameters->m_detector_thick;
-	G4VSolid* detectorS = new G4Tubs("detector",0., MCP_radius, detector_thick/2., 0., 2*pi);
-	detectorLV = new G4LogicalVolume(detectorS, Al, "detector");
-	new G4PVPlacement(0,
-                      G4ThreeVector(0., 0., (MCPTotal_thickness+detector_thick)/2.),
-                      detectorLV,
-                      "detector",
-                      worldLV,
-                      false,
-                      0,
-                      checkOverlaps);
+
+        
 
     //**************************************************
     // Visual settings
@@ -297,18 +468,18 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 	G4VisAttributes* MCPTotal_visAttributes = new G4VisAttributes;
 	MCPTotal_visAttributes->SetVisibility(false);
 	MCPTotal_visAttributes->SetColor(1.,0.,0., 1);
-	MCPTotalLV->SetVisAttributes(MCPTotal_visAttributes);
+	// MCPTotalLV->SetVisAttributes(MCPTotal_visAttributes);
 
 	G4VisAttributes* MCP_visAttributes = new G4VisAttributes;
 	MCP_visAttributes->SetVisibility(true);
 	MCP_visAttributes->SetColor(1., 1., 0., 0.2);
-	CurveMCPL->SetVisAttributes(MCP_visAttributes);
+	// CurveMCPL->SetVisAttributes(MCP_visAttributes);
 
 	G4VisAttributes* ele_visAttributes = new G4VisAttributes;
 	ele_visAttributes->SetVisibility(true);
 	ele_visAttributes->SetColor(0.5, 1., 0., 0.3);
-	electrodeLV_left->SetVisAttributes(ele_visAttributes);
-	electrodeLV_right->SetVisAttributes(ele_visAttributes);
+	// electrodeLV_left->SetVisAttributes(ele_visAttributes);
+	// electrodeLV_right->SetVisAttributes(ele_visAttributes);
 
 	return worldPV;
 }
