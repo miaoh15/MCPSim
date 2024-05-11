@@ -58,8 +58,8 @@ MCPParameters::MCPParameters()
 
     /* Electric Field */
     m_ElectricField = true;
-    m_FieldType = "Curve"; //Uniform - Uniform field; Map - Real field; Curve - Curve field
-    m_FieldMap = "";
+    m_FieldType = "Uniform"; //Uniform - Uniform field; Map - Real field; Curve - Curve field
+    m_FieldMap = "/home/zwei/geant4/mcp_simulation/build/DynodeEleField.root";
     m_Voltage = 300*volt;
     // m_Strength = 800/0.48*(volt/mm);
     m_Strength = m_Voltage/m_MCP_thickness;

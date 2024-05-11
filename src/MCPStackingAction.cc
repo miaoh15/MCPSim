@@ -25,8 +25,8 @@ MCPStackingAction::~MCPStackingAction()
 G4ClassificationOfNewTrack MCPStackingAction::ClassifyNewTrack(const G4Track * aTrack)
 {
         G4ClassificationOfNewTrack classification = fUrgent;
-         if(aTrack->GetTrackID()>parameters->m_MaxTracks && parameters->m_MaxTracks>0) {
-//        if(aTrack->GetTrackID()>55) {
+        //  if(aTrack->GetTrackID()>parameters->m_MaxTracks && parameters->m_MaxTracks>0) {
+       if(aTrack->GetTrackID()>1000) {
                 classification = fWaiting;
         }
         return classification;

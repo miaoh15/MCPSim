@@ -31,6 +31,10 @@ class MCPDetectorConstruction : public G4VUserDetectorConstruction
 
 		G4LogicalVolume* worldLV;
 		G4LogicalVolume* detectorLV;
+		G4LogicalVolume* ele_field_boxLV1;
+		G4LogicalVolume* ele_field_boxLV2;
+		G4LogicalVolume* ele_field_boxLV3;
+		G4LogicalVolume* ele_field_boxLV4;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

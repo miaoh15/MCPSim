@@ -298,11 +298,11 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
     G4double dynode_delte_z = 10 * mm; 
     G4double dynode_R = 10 * mm;
     G4double dynode_width = 15 * mm;
-    G4double dynode_seq = 15 * mm;
+    G4double dynode_seq = 15;
     G4double mesh_par = 1 * mm;
     G4double bound_mesh_par = 20 * mm;
     G4double delta_y = 1 * mm;
-    G4double delta_z = 1 * mm;
+    G4double delta_z = 2*delta_y;
     G4double space_bound = 80 * mm;
 
     // define a box world
@@ -339,6 +339,8 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
         checkOverlaps
     );
 
+    // Define PMT dynode
+
     G4Tubs * dynodeS = new G4Tubs(
         "dynode",
         dynode_R,
@@ -353,6 +355,48 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
         "dynode"
     );
 
+    G4Tubs * dynode_sideS = new G4Tubs(
+        "dynode",
+        0,
+        dynode_R+0.1*mm,
+        0.1*mm/2.0,
+        0, 
+        pi/2.0
+    );
+    G4LogicalVolume * dynode_sideLV = new G4LogicalVolume(
+        dynode_sideS,
+        Silicon_dioxide,
+        "dynode_side"
+    );
+
+    // Define electron field Box
+
+    G4Box * ele_field_boxS = new G4Box(
+        "ele_field1",
+        dynode_width/2.0,
+        dynode_R/2.0, 
+        delta_z/2.0
+    );
+    ele_field_boxLV1 = new G4LogicalVolume(
+        ele_field_boxS,
+        Galactic,
+        "ele_field1"
+    );
+    ele_field_boxLV2 = new G4LogicalVolume(
+        ele_field_boxS,
+        Galactic,
+        "ele_field2"
+    );
+    ele_field_boxLV3 = new G4LogicalVolume(
+        ele_field_boxS,
+        Galactic,
+        "ele_field3"
+    );
+    ele_field_boxLV4 = new G4LogicalVolume(
+        ele_field_boxS,
+        Galactic,
+        "ele_field4"
+    );
 
 
     G4int No;
@@ -362,9 +406,18 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
         if (i%4 == 0)
         {
             G4ThreeVector position(0, delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2);
+            G4ThreeVector position_side1(dynode_width/2. + 0.1*mm/2., delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2);
+            G4ThreeVector position_side2(-dynode_width/2.-0.1*mm/2., delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2);
+            G4ThreeVector ele_position(0, 0, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R/2.);
             G4RotationMatrix Rot = G4RotationMatrix();
+            G4RotationMatrix eleRot = G4RotationMatrix();
             Rot.rotateY(pi/2.0); 
+            eleRot.rotateX(pi/2.);
+
             G4Transform3D tran = G4Transform3D(Rot, position);
+            G4Transform3D tran_side1 = G4Transform3D(Rot, position_side1);
+            G4Transform3D tran_side2 = G4Transform3D(Rot, position_side2);
+            G4Transform3D tran_ele = G4Transform3D(eleRot, ele_position);
             
             new G4PVPlacement(tran, 
                             dynodeLV, 
@@ -373,14 +426,64 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
                             false, 
                             i, 
                             checkOverlaps);
+            new G4PVPlacement(tran_side1, 
+                            dynode_sideLV, 
+                            "stage_side", 
+                            worldLV, 
+                            false, 
+                            i, 
+                            checkOverlaps);
+            new G4PVPlacement(tran_side2, 
+                            dynode_sideLV, 
+                            "stage_side", 
+                            worldLV, 
+                            false, 
+                            i + dynode_seq, 
+                            checkOverlaps);
+            new G4PVPlacement(tran_ele, 
+                            ele_field_boxLV1, 
+                            "field", 
+                            worldLV, 
+                            false, 
+                            i , 
+                            checkOverlaps);
+        
         }
         else if (i%4 == 1)
         {
             G4ThreeVector position(0, -delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R);
+            G4ThreeVector position_side1((dynode_width+0.1*mm)/2., -delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R);
+            G4ThreeVector position_side2(-(dynode_width+0.1*mm)/2., -delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R);
+            G4ThreeVector ele_position(0, -delta_y-dynode_R/2.0, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R-delta_z/2.0);
             G4RotationMatrix Rot = G4RotationMatrix();
+            G4RotationMatrix eleRot = G4RotationMatrix();
             Rot.rotateY(-pi/2.0); 
             Rot.rotateX(pi/2.0);
             G4Transform3D tran = G4Transform3D(Rot, position);
+            G4Transform3D tran_side1 = G4Transform3D(Rot, position_side1);
+            G4Transform3D tran_side2 = G4Transform3D(Rot, position_side2);
+            G4Transform3D tran_ele = G4Transform3D(eleRot, ele_position);
+            new G4PVPlacement(tran_ele, 
+                            ele_field_boxLV2, 
+                            "field", 
+                            worldLV, 
+                            false, 
+                            i , 
+                            checkOverlaps);
+            new G4PVPlacement(tran_side1, 
+                            dynode_sideLV, 
+                            "stage_side", 
+                            worldLV, 
+                            false, 
+                            i, 
+                            checkOverlaps);
+            new G4PVPlacement(tran_side2, 
+                            dynode_sideLV, 
+                            "stage_side", 
+                            worldLV, 
+                            false, 
+                            i + dynode_seq, 
+                            checkOverlaps);
             
             new G4PVPlacement(tran, 
                             dynodeLV, 
@@ -389,46 +492,44 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
                             false, 
                             i, 
                             checkOverlaps);
-            // position debug
-            // position = G4ThreeVector(0, 0, 1.5*cm);
-            // Rot = G4RotationMatrix();
-            // Rot.rotateY(-pi/2.0); 
-            // // Rot.rotateX(pi/2.0);
-            // tran = G4Transform3D(Rot, position);
-            
-            // G4RotationMatrix Minv = Rot.inverse();
-            
-            // new G4PVPlacement(tran,
-            //                 dynodeLV, 
-            //                 "stage", 
-            //                 worldLV, 
-            //                 false, 
-            //                 i+101, 
-            //                 checkOverlaps);
-
-            
-            // position = G4ThreeVector(0, 0, 1*cm);
-            // Rot = G4RotationMatrix();
-            // Rot.rotateY(-pi/2.0); 
-            // Rot.rotateX(pi/2.0);
-            // tran = G4Transform3D(Rot, position);
-            
-            // new G4PVPlacement(tran, 
-            //                 dynodeLV, 
-            //                 "stage", 
-            //                 worldLV, 
-            //                 false, 
-            //                 i+102, 
-            //                 checkOverlaps);
 
         }
         else if (i%4 == 2)
         {
             G4ThreeVector position(0, -delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R-delta_z);
+            G4ThreeVector position_side1((dynode_width+0.1*mm)/2., -delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R-delta_z);
+            G4ThreeVector position_side2(-(dynode_width+0.1*mm)/2., -delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R-delta_z);
+            G4ThreeVector ele_position(0, 0, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R-delta_z-dynode_R/2.0);
             G4RotationMatrix Rot = G4RotationMatrix();
+            G4RotationMatrix eleRot = G4RotationMatrix();
             Rot.rotateY(pi/2.0); 
             Rot.rotateX(-pi/2.0);
+            eleRot.rotateX(pi/2.0);
             G4Transform3D tran = G4Transform3D(Rot, position);
+            G4Transform3D tran_side1 = G4Transform3D(Rot, position_side1);
+            G4Transform3D tran_side2 = G4Transform3D(Rot, position_side2);
+            G4Transform3D tran_ele = G4Transform3D(eleRot, ele_position);
+            new G4PVPlacement(tran_ele, 
+                            ele_field_boxLV3, 
+                            "field", 
+                            worldLV, 
+                            false, 
+                            i , 
+                            checkOverlaps);
+            new G4PVPlacement(tran_side1, 
+                            dynode_sideLV, 
+                            "stage_side", 
+                            worldLV, 
+                            false, 
+                            i, 
+                            checkOverlaps);
+            new G4PVPlacement(tran_side2, 
+                            dynode_sideLV, 
+                            "stage_side", 
+                            worldLV, 
+                            false, 
+                            i + dynode_seq, 
+                            checkOverlaps);
             
             new G4PVPlacement(tran, 
                             dynodeLV, 
@@ -442,9 +543,37 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
         else if (i%4 == 3)
         {
             G4ThreeVector position(0, delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-2*dynode_R-delta_z);
+            G4ThreeVector position_side1((dynode_width+0.1*mm)/2., delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-2*dynode_R-delta_z);
+            G4ThreeVector position_side2(-(dynode_width+0.1*mm)/2., delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-2*dynode_R-delta_z);
+            G4ThreeVector ele_position(0, delta_y+dynode_R/2.0, 5*dynode_R-No*(dynode_R+delta_z)*2-2*dynode_R-delta_z-delta_z/2.);
             G4RotationMatrix Rot = G4RotationMatrix();
+            G4RotationMatrix eleRot = G4RotationMatrix();
             Rot.rotateY(-pi/2.0); 
             G4Transform3D tran = G4Transform3D(Rot, position);
+            G4Transform3D tran_side1 = G4Transform3D(Rot, position_side1);
+            G4Transform3D tran_side2 = G4Transform3D(Rot, position_side2);
+            G4Transform3D tran_ele = G4Transform3D(eleRot, ele_position);
+            new G4PVPlacement(tran_ele, 
+                            ele_field_boxLV4, 
+                            "field", 
+                            worldLV, 
+                            false, 
+                            i , 
+                            checkOverlaps);
+            new G4PVPlacement(tran_side1, 
+                            dynode_sideLV, 
+                            "stage_side", 
+                            worldLV, 
+                            false, 
+                            i, 
+                            checkOverlaps);
+            new G4PVPlacement(tran_side2, 
+                            dynode_sideLV, 
+                            "stage_side", 
+                            worldLV, 
+                            false, 
+                            i + dynode_seq, 
+                            checkOverlaps);
             
             new G4PVPlacement(tran, 
                             dynodeLV, 
@@ -472,8 +601,12 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 
 	G4VisAttributes* MCP_visAttributes = new G4VisAttributes;
 	MCP_visAttributes->SetVisibility(true);
-	MCP_visAttributes->SetColor(1., 1., 0., 0.2);
-	// CurveMCPL->SetVisAttributes(MCP_visAttributes);
+	MCP_visAttributes->SetColor(1., 0., 1., 0.9);
+ele_field_boxLV1->SetVisAttributes(MCP_visAttributes);
+ele_field_boxLV2->SetVisAttributes(MCP_visAttributes);
+ele_field_boxLV3->SetVisAttributes(MCP_visAttributes);
+ele_field_boxLV4->SetVisAttributes(MCP_visAttributes);
+
 
 	G4VisAttributes* ele_visAttributes = new G4VisAttributes;
 	ele_visAttributes->SetVisibility(true);
@@ -507,15 +640,26 @@ void MCPDetectorConstruction::ConstructSDandField(){
 	if(parameters->m_ElectricField)
     {
         G4double electric = parameters->m_Strength;
-        G4ElectricField* eleField;
+        G4double EleFieldValue = (200*volt)/(2*mm);
+        G4ElectricField* eleField1 = nullptr;
+        G4ElectricField* eleField2 = nullptr;
+        G4ElectricField* eleField3 = nullptr;
+        G4ElectricField* eleField4 = nullptr;
+        G4ElectricField* eleField = nullptr;
         //**************************************************
         // Set electric field
         //**************************************************
         if(parameters->m_FieldType == "Uniform")
         {
-            if(parameters->m_SpaceCharge == false) eleField = new G4UniformElectricField(G4ThreeVector(0,
-                                                                                                                 electric*sin(CLHEP::pi*parameters->m_hole_rotate/180),
-                                                                                                                 -electric*cos(CLHEP::pi*parameters->m_hole_rotate/180)));
+            if(parameters->m_SpaceCharge == false) 
+            {
+            // eleField = new G4UniformElectricField(G4ThreeVector(0, electric*sin(CLHEP::pi*parameters->m_hole_rotate/180), -electric*cos(CLHEP::pi*parameters->m_hole_rotate/180)));
+                eleField1 = new G4UniformElectricField(G4ThreeVector(0, EleFieldValue, 0)); 
+                eleField2 = new G4UniformElectricField(G4ThreeVector(0, 0, EleFieldValue));
+                eleField3 = new G4UniformElectricField(G4ThreeVector(0, -EleFieldValue, 0));
+                eleField4 = new G4UniformElectricField(G4ThreeVector(0, 0, EleFieldValue));
+            }
+
             else eleField = new MCPConstantField();
         }
         else if(parameters->m_FieldType == "Curve")
@@ -530,41 +674,86 @@ void MCPDetectorConstruction::ConstructSDandField(){
         //**************************************************
         // debug electric field
         //**************************************************
-        fstream debug_field;
-        debug_field.open("debug_field.txt", ios::out);
-        int PointNum = 50;
-        G4double x_point, z_point;
-        for (int i = 0; i< PointNum; i++)
-        {
-            z_point = - parameters->m_MCP_thickness / 2 + i * parameters->m_MCP_thickness / PointNum;
-            x_point = -sqrt(parameters->m_pRtor*parameters->m_pRtor-z_point*z_point) + parameters->m_torus_center_x;
-            double point[4] = {x_point, 0, z_point, 0};
-            double Field[6] = {0,0,0,0,0,0};
-            eleField->GetFieldValue(point, Field);
-            debug_field << point[0] << "\t" << point[1] << "\t" << point[2] << "\t";
-            debug_field << "\t" << Field[3] << "\t" << Field[4] << "\t" << Field[5] << endl;
-        }
-        debug_field.close();
+        // fstream debug_field;
+        // debug_field.open("debug_field.txt", ios::out);
+        // int PointNum = 50;
+        // G4double x_point, z_point;
+        // for (int i = 0; i< PointNum; i++)
+        // {
+        //     z_point = - parameters->m_MCP_thickness / 2 + i * parameters->m_MCP_thickness / PointNum;
+        //     x_point = -sqrt(parameters->m_pRtor*parameters->m_pRtor-z_point*z_point) + parameters->m_torus_center_x;
+        //     double point[4] = {x_point, 0, z_point, 0};
+        //     double Field[6] = {0,0,0,0,0,0};
+        //     eleField->GetFieldValue(point, Field);
+        //     debug_field << point[0] << "\t" << point[1] << "\t" << point[2] << "\t";
+        //     debug_field << "\t" << Field[3] << "\t" << Field[4] << "\t" << Field[5] << endl;
+        // }
+        // debug_field.close();
 
 
         //G4FieldManager* globalFieldMgr = G4TransportationManager::GetTransportationManager()->GetFieldManager();
-        G4FieldManager* localFieldMgr = new G4FieldManager(eleField);
-        worldLV->SetFieldManager(localFieldMgr, true);
-        G4EqMagElectricField* fEquation = new G4EqMagElectricField(eleField);
-        G4DormandPrince745* fStepper = new G4DormandPrince745(fEquation, 8);
+        // G4FieldManager* localFieldMgr = new G4FieldManager(eleField);
+        G4FieldManager * localFieldMgr1 = new G4FieldManager(eleField1);            
+        G4FieldManager * localFieldMgr2 = new G4FieldManager(eleField2);            
+        G4FieldManager * localFieldMgr3 = new G4FieldManager(eleField3);            
+        G4FieldManager * localFieldMgr4 = new G4FieldManager(eleField4);            
+        vector<G4FieldManager*> fieldMgrList;
+        fieldMgrList.push_back(localFieldMgr1);
+        fieldMgrList.push_back(localFieldMgr2);
+        fieldMgrList.push_back(localFieldMgr3);
+        fieldMgrList.push_back(localFieldMgr4);
+
+            ele_field_boxLV1->SetFieldManager(fieldMgrList.at(0), true);
+            ele_field_boxLV2->SetFieldManager(fieldMgrList.at(1), true);
+            ele_field_boxLV3->SetFieldManager(fieldMgrList.at(2), true);
+            ele_field_boxLV4->SetFieldManager(fieldMgrList.at(3), true);
+        
+
+        // worldLV->SetFieldManager(localFieldMgr, true);
         //G4ClassicalRK4* fStepper = new G4ClassicalRK4(fEquation, 8);
         //globalFieldMgr->SetDetectorField(eleField);
+        G4EqMagElectricField*   fEquation1 = new G4EqMagElectricField(eleField1);
+        G4DormandPrince745*     fStepper1 = new G4DormandPrince745(fEquation1, 8);
+        auto                    fIntgrDriver1 = new G4IntegrationDriver<G4DormandPrince745>(1e-4*mm, fStepper1, 8);
+        G4ChordFinder*          fChordFinder1 = new G4ChordFinder(fIntgrDriver1);
 
-        auto fIntgrDriver = new G4IntegrationDriver<G4DormandPrince745>(1e-4*mm, fStepper, 8);
+        G4EqMagElectricField*   fEquation2 = new G4EqMagElectricField(eleField2);
+        G4DormandPrince745*     fStepper2 = new G4DormandPrince745(fEquation2, 8);
+        auto                    fIntgrDriver2 = new G4IntegrationDriver<G4DormandPrince745>(1e-4*mm, fStepper2, 8);
+        G4ChordFinder*          fChordFinder2 = new G4ChordFinder(fIntgrDriver2);
+
+        G4EqMagElectricField*   fEquation3 = new G4EqMagElectricField(eleField3);
+        G4DormandPrince745*     fStepper3 = new G4DormandPrince745(fEquation3, 8);
+        auto                    fIntgrDriver3 = new G4IntegrationDriver<G4DormandPrince745>(1e-4*mm, fStepper3, 8);
+        G4ChordFinder*          fChordFinder3 = new G4ChordFinder(fIntgrDriver3);
+
+        G4EqMagElectricField*   fEquation4 = new G4EqMagElectricField(eleField4);
+        G4DormandPrince745*     fStepper4 = new G4DormandPrince745(fEquation4, 8);
+        auto                    fIntgrDriver4 = new G4IntegrationDriver<G4DormandPrince745>(1e-4*mm, fStepper4, 8);
+        G4ChordFinder*          fChordFinder4 = new G4ChordFinder(fIntgrDriver4);
         //auto fIntgrDriver = new G4IntegrationDriver<G4ClassicalRK4>(1e-4*mm, fStepper, 8);
-        G4ChordFinder* fChordFinder = new G4ChordFinder(fIntgrDriver);
         //globalFieldMgr->SetChordFinder(fChordFinder);
-        localFieldMgr->SetChordFinder(fChordFinder);
 
         //globalFieldMgr->GetChordFinder()->SetDeltaChord(1e-7*mm);
-        localFieldMgr->GetChordFinder()->SetDeltaChord(1e-5*mm);
-        localFieldMgr->SetDeltaOneStep(1e-4*mm);
-        localFieldMgr->SetDeltaIntersection(1e-5*mm);
+            fieldMgrList.at(0)->SetChordFinder(fChordFinder1);
+            fieldMgrList.at(0)->GetChordFinder()->SetDeltaChord(1e-5*mm);
+            fieldMgrList.at(0)->SetDeltaOneStep(1e-4*mm);
+            fieldMgrList.at(0)->SetDeltaIntersection(1e-5*mm);
+
+            fieldMgrList.at(1)->SetChordFinder(fChordFinder2);
+            fieldMgrList.at(1)->GetChordFinder()->SetDeltaChord(1e-5*mm);
+            fieldMgrList.at(1)->SetDeltaOneStep(1e-4*mm);
+            fieldMgrList.at(1)->SetDeltaIntersection(1e-5*mm);
+
+            fieldMgrList.at(2)->SetChordFinder(fChordFinder3);
+            fieldMgrList.at(2)->GetChordFinder()->SetDeltaChord(1e-5*mm);
+            fieldMgrList.at(2)->SetDeltaOneStep(1e-4*mm);
+            fieldMgrList.at(2)->SetDeltaIntersection(1e-5*mm);
+
+            fieldMgrList.at(3)->SetChordFinder(fChordFinder4);
+            fieldMgrList.at(3)->GetChordFinder()->SetDeltaChord(1e-5*mm);
+            fieldMgrList.at(3)->SetDeltaOneStep(1e-4*mm);
+            fieldMgrList.at(3)->SetDeltaIntersection(1e-5*mm);
 	}
 }
 
