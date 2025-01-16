@@ -600,19 +600,19 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 	// MCPTotalLV->SetVisAttributes(MCPTotal_visAttributes);
 
 	G4VisAttributes* MCP_visAttributes = new G4VisAttributes;
-	MCP_visAttributes->SetVisibility(true);
+	MCP_visAttributes->SetVisibility(false);
 	MCP_visAttributes->SetColor(1., 0., 1., 0.9);
-ele_field_boxLV1->SetVisAttributes(MCP_visAttributes);
-ele_field_boxLV2->SetVisAttributes(MCP_visAttributes);
-ele_field_boxLV3->SetVisAttributes(MCP_visAttributes);
-ele_field_boxLV4->SetVisAttributes(MCP_visAttributes);
+    ele_field_boxLV1->SetVisAttributes(MCP_visAttributes);
+    ele_field_boxLV2->SetVisAttributes(MCP_visAttributes);
+    ele_field_boxLV3->SetVisAttributes(MCP_visAttributes);
+    ele_field_boxLV4->SetVisAttributes(MCP_visAttributes);
 
 
 	G4VisAttributes* ele_visAttributes = new G4VisAttributes;
 	ele_visAttributes->SetVisibility(true);
 	ele_visAttributes->SetColor(0.5, 1., 0., 0.3);
-	// electrodeLV_left->SetVisAttributes(ele_visAttributes);
-	// electrodeLV_right->SetVisAttributes(ele_visAttributes);
+    dynodeLV->SetVisAttributes(ele_visAttributes);
+	dynode_sideLV->SetVisAttributes(ele_visAttributes);
 
 	return worldPV;
 }
