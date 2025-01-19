@@ -33,6 +33,7 @@ void MCPProcessManager::BeginOfRunAction(const G4Run* aRun){
         auto state = G4StateManager::GetStateManager();
         G4cout << "state: " << state->GetCurrentState() << G4endl;
         G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
+        parameters->PrintTableFormat();
     }
     // 设置这个run的随机数id为0到1000000000之间任意整数
     event_random = random->GetRandomROOT()->Integer(100000000);

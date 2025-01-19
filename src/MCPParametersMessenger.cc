@@ -61,7 +61,7 @@ void MCPParametersMessenger::SetNewValue(G4UIcommand * cmd, G4String newValue)
 {
     if (cmd == CmdThickness)
     {
-        parptr->SetMcpThinckness(CmdThickness->GetNewDoubleValue(newValue));
+        parptr->SetMCPThinckness(CmdThickness->GetNewDoubleValue(newValue));
     }
     if (cmd == CmdVoltage)
     {
@@ -73,7 +73,7 @@ void MCPParametersMessenger::SetNewValue(G4UIcommand * cmd, G4String newValue)
     }
     if (cmd == CmdSpaceCharge)
     {
-        parptr->SetSpaceCharge(CmdSpaceCharge->GetNewBoolValue(newValue));
+        // parptr->SetSpaceCharge(CmdSpaceCharge->GetNewBoolValue(newValue));
     }
     if (cmd == CmdZoom)
     {
@@ -81,6 +81,6 @@ void MCPParametersMessenger::SetNewValue(G4UIcommand * cmd, G4String newValue)
     }
     if (cmd == CmdTrack)
     {
-        parptr->SetMaxTrackNum(CmdTrack->GetNewDoubleValue(newValue));
+        parptr->SetMaxTracks(CmdTrack->GetNewDoubleValue(newValue));
     }
 }
