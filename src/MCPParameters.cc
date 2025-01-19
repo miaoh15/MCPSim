@@ -10,6 +10,13 @@
 
 #include "G4StateManager.hh"
 
+#include "VariadicTable.h"
+
+#include <iostream>
+#include <iomanip>
+#include <sstream>
+#include <string>
+
 MCPParameters* MCPParameters::fParameters = 0;
 
 MCPParameters::MCPParameters()
@@ -74,6 +81,8 @@ MCPParameters::MCPParameters()
     m_particle = "e-";
     m_energy = 100*eV;
     m_positionZ = -m_MCP_thickness/2;
+    m_position = G4ThreeVector(0.25*mm, 0.1*mm, 3.14*mm);
+    m_direction = G4ThreeVector(2, 5, 1);
 
     // Parameters for SEY
 
@@ -160,35 +169,80 @@ MCPParameters::~MCPParameters(){
     delete TheMessenger;
 }
 
-void MCPParameters::SetZoomValue(double zoom)
+
+std::string MCPParameters::float2str(double value, int precision)
 {
-    m_zoom_in = zoom;
+    std::ostringstream oss;
+    oss << std::scientific << std::setprecision(precision) << value;
+    return oss.str();
+}
+std::string MCPParameters::G4Vector2str(G4ThreeVector value, double the_unit, int precision)
+{
+    std::ostringstream oss;
+    oss << "{ " 
+        << std::scientific << std::setprecision(precision) << value.getX()/the_unit << ", "
+        << std::scientific << std::setprecision(precision) << value.getY()/the_unit << ", "
+        << std::scientific << std::setprecision(precision) << value.getZ()/the_unit
+        << " }";
+    return oss.str();
 }
 
-void MCPParameters::SetVoltage(double voltage)
+std::string MCPParameters::bool2str(bool value)
 {
-    m_Voltage = voltage;
-    m_Strength = voltage/m_MCP_thickness;
-}
-void MCPParameters::SetFieldStrength(double strength)
-{
-    m_Strength = strength;
+    return value? "true" : "false";
 }
 
-void MCPParameters::SetSpaceCharge(bool spaceCharge){
-    m_SpaceCharge = (bool)spaceCharge;
+
+void MCPParameters::PrintTableFormat()
+{
+    VariadicTable<std::string, std::string, std::string> vt({"Parameter", "Value", "Unit"}, 30);
+    vt.addRow("Model for Dev", "Hello", "");
+    vt.addRow("Zoom Value",std::to_string(m_zoom_in) , "None");
+    vt.addRow("MCP Thickness", float2str(m_MCP_thickness/mm), "mm");
+    vt.addRow("MCP Radius", float2str(m_MCP_radius/mm), "mm");
+    vt.addRow("Hole Radius", float2str(m_hole_radius/um), "um");
+    vt.addRow("Hole Rotate", float2str(m_hole_rotate/degree), "degree");
+    vt.addRow("Electrode Thickness", float2str(m_electrode_thickness/um), "um");
+    vt.addRow("Electrode Depth in Hole", float2str(m_electrode_depth_in_hole/um), "um");
+    vt.addRow("Electrode Thick in Hole", float2str(m_electrode_thick_in_hole/nm), "nm");
+    vt.addRow("Distance Hole", float2str(m_distance_hole/um), "um");
+    vt.addRow("Angle Hole", float2str(m_angle_hole/degree), "degree");
+    // vt.addRow("pRtor", std::to_string(m_pRtor/m_zoom_in), "mm");
+    // vt.addRow("Torus Center X", std::to_string(m_torus_center_x/m_zoom_in), "mm");
+    // vt.addRow("Detector Thick", std::to_string(m_detector_thick/m_zoom_in), "mm");
+    vt.addRow("World Length", float2str(m_world_length/mm), "mm");
+    vt.addRow("World Radius", float2str(m_world_radius/mm), "mm");
+    vt.addRow("Electric Field",bool2str(m_ElectricField), "None");
+    vt.addRow("Field Type", m_FieldType, "None");
+    vt.addRow("Field Map", m_FieldMap, "None");
+    vt.addRow("Voltage", float2str(m_Voltage/volt), "V");
+    vt.addRow("Strength", float2str(m_Strength/(volt/m)), "V/m");
+    // vt.addRow("Space Charge", std::to_string(m_SpaceCharge), "");
+    vt.addRow("EM Process", bool2str(m_EMProcess), "");
+    vt.addRow("EM Option", std::to_string(m_EMOption), "");
+    vt.addRow("Particle", m_particle, "");
+    vt.addRow("Energy", float2str(m_energy/keV), "keV");
+    vt.addRow("Position Z", float2str(m_positionZ/mm), "mm");
+    vt.addRow("Particle Gun Position", G4Vector2str(G4ThreeVector(m_position), mm, 3), "mm");
+    vt.addRow("Particle Gun Direction", G4Vector2str(G4ThreeVector(m_direction.unit()), 1, 3), "None");
+    // gun positin
+    // gun firection
+    vt.addRow("Max Tracks", std::to_string(m_MaxTracks), "");
+    vt.addRow("Verbose", std::to_string(Verbose), "");
+    vt.addRow("Messenger Verbose", bool2str(MessengerVerbose), "");
+    vt.print(std::cout);
 }
 
-void MCPParameters::SetMcpThinckness(double thickness)
-{
-    m_MCP_thickness = thickness;
-    m_positionZ = -m_MCP_thickness/2;
-}
+// void MCPParameters::SetSpaceCharge(bool spaceCharge){
+//     m_SpaceCharge = (bool)spaceCharge;
+// }
 
-void MCPParameters::SetMaxTrackNum(double maxtrack)
-{
-    m_MaxTracks = maxtrack;
-}
+// void MCPParameters::SetMcpThinckness(double thickness)
+// {
+//     m_MCP_thickness = thickness;
+//     m_positionZ = -m_MCP_thickness/2;
+// }
+
 
 MCPParameters* MCPParameters::GetParameters(){
     if(!fParameters){
