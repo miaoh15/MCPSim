@@ -6,6 +6,7 @@
 
 #include "globals.hh"
 #include "MCPParametersMessenger.hh"
+#include "G4SystemOfUnits.hh"
 
 using namespace std;
 
@@ -18,13 +19,52 @@ class MCPParameters
 
     static MCPParameters* GetParameters();
 
-    //常用的几个变量使用Message来进行设定
-    void SetZoomValue(double zoom);
-    void SetMcpThinckness(double thinckness);
-    void SetVoltage(double voltage);
-    void SetFieldStrength(double strength);
-    void SetSpaceCharge(bool spaceCharge);
-    void SetMaxTrackNum(double maxtrack);
+    // Set parameters value methods:
+    //* Geometry Parameters *//
+    /* Global Control */
+    inline void SetZoomValue(double zoom) {m_zoom_in = zoom;}
+
+    /* MCP Parameters */
+    inline void SetMCPThinckness(double thinckness) {m_MCP_thickness = thinckness;}
+    inline void SetMCPRadius(double radius) {m_MCP_radius = radius;}
+    inline void SetHoleRadius(double radius) {m_hole_radius = radius;}
+    inline void SetHoleRotate(double rotate) {m_hole_rotate = rotate;}
+    inline void SetElectrodeThickness(double thickness) {m_electrode_thickness = thickness;}
+    inline void SetElectrodeDepthInHole(double depth) {m_electrode_depth_in_hole = depth;}
+    inline void SetElectrodeThickInHole(double thick) {m_electrode_thick_in_hole = thick;}
+    inline void SetDistanceHole(double distance) {m_distance_hole = distance;}
+    inline void SetAngleHole(double angle) {m_angle_hole = angle;}
+    /* World Parameters */
+    inline void SetWorldLength(double length) {m_world_length = length;}
+    inline void SetWorldRadius(double radius) {m_world_radius = radius;}
+
+    //* Electric Field *//
+    inline void SetElectricField(bool electricField) {m_ElectricField - electricField;}
+    inline void SetFieldType(G4String fieldType) {m_FieldType = fieldType;}
+    inline void SetFieldMap(G4String fieldMap) {fieldMap = m_FieldMap;}
+    inline void SetVoltage(double voltage) {
+        m_Voltage = voltage;
+        m_Strength = voltage/m_distance_hole;}
+    inline void SetFieldStrength(double strength) {m_Strength = strength;}
+    inline void SetElectricFieldDirection(G4ThreeVector direction) {m_EleDirection = direction;}
+
+    //* Physics Select *//
+    inline void SetEMProcess(bool emProcess) {m_EMProcess = emProcess;}
+    inline void SetEMOption(G4int emOption) {m_EMOption = emOption;}
+
+    //* Particle Gun *//
+    inline void SetParticleGun(G4String particle) {m_particle = particle;}
+    inline void SetEnergy(double energy) {m_energy = energy;}
+    inline void SetPosition(G4ThreeVector position) {m_position = position;}
+    inline void SetPositionZ(double positionZ) {m_positionZ = positionZ;}
+    inline void SetDirection(G4ThreeVector direction) {m_direction = direction;}
+    // void SetPositionZ(double positionZ);
+
+    //* Simulation Settings *//
+    inline void SetMaxTracks(G4int maxTracks) {m_MaxTracks = maxTracks;}
+
+    void PrintTableFormat();
+
 
     //Messenger
     MCPParametersMessenger* TheMessenger;
@@ -60,12 +100,13 @@ class MCPParameters
     G4double m_world_radius;
 
     /* Electric Field */
-    G4bool   m_ElectricField;
-    G4String m_FieldType;
-    G4String m_FieldMap;
-    G4double m_Voltage;
-    G4double m_Strength;
-    G4bool   m_SpaceCharge;
+    G4bool          m_ElectricField;
+    G4String        m_FieldType;
+    G4String        m_FieldMap;
+    G4double        m_Voltage;
+    G4double        m_Strength;
+    G4ThreeVector   m_EleDirection;
+    G4bool          m_SpaceCharge;
 
     // Physics
     G4bool m_EMProcess;
@@ -74,6 +115,8 @@ class MCPParameters
     // Particle Gun
     G4String m_particle;
     G4double m_energy;
+    G4ThreeVector m_position;
+    G4ThreeVector m_direction;
     G4double m_positionZ;
 
     // Parameters for SEY
@@ -130,6 +173,11 @@ class MCPParameters
     G4String ERYield;
     G4String RDYield;
     G4String TSYield;
+
+    // Some tools static member functions
+    static std::string float2str(double value, int precision = 2);
+    static std::string G4Vector2str(G4ThreeVector value, double the_unit = mm, int precision = 3);
+    static std::string bool2str(bool value);
 
     private:
 
