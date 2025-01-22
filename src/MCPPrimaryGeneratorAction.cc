@@ -14,6 +14,7 @@
 #include "G4ParticleDefinition.hh"
 #include "Randomize.hh"
 #include "G4SystemOfUnits.hh"
+#include "G4GeneralParticleSource.hh"
 
 #include "TF1.h"
 #include "TRandom.h"
@@ -27,9 +28,14 @@ MCPPrimaryGeneratorAction::MCPPrimaryGeneratorAction()
   parameters = MCPParameters::GetParameters();
 
   random = MCPRandomSvc::GetRandomSvc()->GetRandomROOT();
-
   G4int n_particle = 1;
-  fParticleGun  = new G4ParticleGun(n_particle);
+  particle_type = true;
+  if (particle_type) {
+    fParticleGun  = new G4ParticleGun(n_particle);
+  }
+  else {
+    fParticleSource = new G4GeneralParticleSource();
+  }
 
   // default particle kinematic
   G4ParticleTable* particleTable = G4ParticleTable::GetParticleTable();
@@ -45,7 +51,10 @@ MCPPrimaryGeneratorAction::MCPPrimaryGeneratorAction()
 
 MCPPrimaryGeneratorAction::~MCPPrimaryGeneratorAction()
 {
-  delete fParticleGun;
+  if (fParticleGun)
+    delete fParticleGun;
+  if (fParticleSource)
+    delete fParticleSource;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -53,7 +62,6 @@ MCPPrimaryGeneratorAction::~MCPPrimaryGeneratorAction()
 void MCPPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
   if(parameters->m_model_for_dev){
-
     G4double theta = random->Uniform(-CLHEP::pi/2., CLHEP::pi/2.);
   }
   
@@ -63,8 +71,11 @@ void MCPPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 
   fParticleGun->SetParticlePosition(G4ThreeVector(0, 1.0*cm, 7 * cm));
 
+  if(particle_type)
+    fParticleGun->GeneratePrimaryVertex(anEvent);
+  else
+    fParticleSource->GeneratePrimaryVertex(anEvent);
 
-  fParticleGun->GeneratePrimaryVertex(anEvent);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
