@@ -113,6 +113,7 @@ class MCPParameters
     G4int m_EMOption;
 
     // Particle Gun
+    G4String m_source_type;
     G4String m_particle;
     G4double m_energy;
     G4ThreeVector m_position;
