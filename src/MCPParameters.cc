@@ -78,6 +78,7 @@ MCPParameters::MCPParameters()
     m_EMOption = -1;
 
     // Particle Gun
+    m_source_type = "GPS"; // default is GUN, also can be set to "GPS"
     m_particle = "e-";
     m_energy = 100*eV;
     m_positionZ = -m_MCP_thickness/2;

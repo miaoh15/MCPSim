@@ -38,7 +38,6 @@ class MCPPrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction
     G4GeneralParticleSource* fParticleSource; // pointer to G4 particle source class
     TRandom* random;
     MCPParameters* parameters;
-    bool particle_type = true;
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

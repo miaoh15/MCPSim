@@ -22,29 +22,29 @@
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
 MCPPrimaryGeneratorAction::MCPPrimaryGeneratorAction()
-: G4VUserPrimaryGeneratorAction(),
-  fParticleGun(0)
+: G4VUserPrimaryGeneratorAction(), fParticleGun(nullptr), fParticleSource(nullptr)
 {
   parameters = MCPParameters::GetParameters();
 
   random = MCPRandomSvc::GetRandomSvc()->GetRandomROOT();
   G4int n_particle = 1;
-  particle_type = true;
-  if (particle_type) {
-    fParticleGun  = new G4ParticleGun(n_particle);
-  }
-  else {
-    fParticleSource = new G4GeneralParticleSource();
-  }
 
   // default particle kinematic
   G4ParticleTable* particleTable = G4ParticleTable::GetParticleTable();
   G4String particleName = parameters->m_particle;
   G4ParticleDefinition* particle
     = particleTable->FindParticle(particleName);
-  fParticleGun->SetParticleDefinition(particle);
-  fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0.,0.,1.));
-  fParticleGun->SetParticleEnergy(parameters->m_energy);
+
+  if (parameters->m_source_type == "Gun") {
+    fParticleGun  = new G4ParticleGun(n_particle);
+    fParticleGun->SetParticleDefinition(particle);
+    fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0.,0.,1.));
+    fParticleGun->SetParticleEnergy(parameters->m_energy);
+  }
+  if (parameters->m_source_type == "GPS") {
+    fParticleSource = new G4GeneralParticleSource();
+  }
+
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -61,19 +61,23 @@ MCPPrimaryGeneratorAction::~MCPPrimaryGeneratorAction()
 
 void MCPPrimaryGeneratorAction::GeneratePrimaries(G4Event* anEvent)
 {
+    G4cout << "2 Penghuaxing Using General Particle Source" << G4endl;
   if(parameters->m_model_for_dev){
     G4double theta = random->Uniform(-CLHEP::pi/2., CLHEP::pi/2.);
   }
   
   G4double preEnergy = random->Uniform(0., 10000.)*CLHEP::eV;
-  fParticleGun->SetParticleEnergy(preEnergy);
-  fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0, 0, -1));
+  if (fParticleGun)
+  {
+    fParticleGun->SetParticleEnergy(preEnergy);
+    fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0, 0, -1));
 
-  fParticleGun->SetParticlePosition(G4ThreeVector(0, 1.0*cm, 7 * cm));
+    fParticleGun->SetParticlePosition(G4ThreeVector(0, 1.0*cm, 7 * cm));
+  }
 
-  if(particle_type)
+  if(parameters->m_source_type == "Gun")
     fParticleGun->GeneratePrimaryVertex(anEvent);
-  else
+  if(parameters->m_source_type == "GPS")
     fParticleSource->GeneratePrimaryVertex(anEvent);
 
 }
