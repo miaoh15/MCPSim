@@ -39,6 +39,9 @@
 
 #include "MCPCurveElectricField.hh"
 
+#include "TestGeo.hh"
+#include "MCPFieldSetup.hh"
+
 using namespace CLHEP;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -69,6 +72,7 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
     // Create needed material
     //00000000000000000000000000000000000000000000000000
 
+/*
     // Get nist material manager
     G4NistManager* nist = G4NistManager::Instance();
     G4Material* Al = nist->FindOrBuildMaterial("G4_Al");
@@ -615,9 +619,13 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 	dynode_sideLV->SetVisAttributes(ele_visAttributes);
 
 	return worldPV;
+    */
+   det = new TestGeo();
+   return det->GetWorldPL();
 }
 
 void MCPDetectorConstruction::ConstructSDandField(){
+    /*
     //**************************************************
     // print some information about parameters
     //**************************************************
@@ -755,6 +763,10 @@ void MCPDetectorConstruction::ConstructSDandField(){
             fieldMgrList.at(3)->SetDeltaOneStep(1e-4*mm);
             fieldMgrList.at(3)->SetDeltaIntersection(1e-5*mm);
 	}
+    */
+    auto fieldsetting = new MCPFieldSetup();
+    fieldsetting->SetLocalFieldValue(G4ThreeVector(0, 1e3*volt/m, 0));
+    det->GetDetectorLV("geo1")->SetFieldManager(fieldsetting->GetLocalFieldManager(), true);
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......

@@ -13,6 +13,7 @@ class G4LogicalVolume;
 class G4MagInt_Driver;
 class G4ChordFinder;
 class MCPParameters;
+class TestGeo;
 
 /// Detector construction class to define materials and geometry.
 
@@ -35,6 +36,9 @@ class MCPDetectorConstruction : public G4VUserDetectorConstruction
 		G4LogicalVolume* ele_field_boxLV2;
 		G4LogicalVolume* ele_field_boxLV3;
 		G4LogicalVolume* ele_field_boxLV4;
+		TestGeo*  det;
+
+
 };
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
