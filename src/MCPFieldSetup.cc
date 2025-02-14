@@ -75,8 +75,10 @@ MCPFieldSetup::MCPFieldSetup(bool globalField)
    fElectricField(0),
    fLocalElectricField(0),
    fStepper(0),
-   fLocalStepper(0)
+   fLocalStepper(0),
+   fMessenger(0)
 {
+  fMessenger = new MCPFieldMessenger(this);
   fElectricField = new G4UniformElectricField(G4ThreeVector(1.0 * volt/cm, 0.0, 0.0));
   fLocalElectricField = new G4UniformElectricField(G4ThreeVector(1.0* volt/cm, 0.0, 0.0));
 
@@ -100,6 +102,7 @@ MCPFieldSetup::MCPFieldSetup(bool globalField)
 
 MCPFieldSetup::~MCPFieldSetup()
 {
+  delete fMessenger;
   delete fElectricField;
   delete fLocalElectricField;
   delete fChordFinder;

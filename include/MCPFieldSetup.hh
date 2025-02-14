@@ -42,6 +42,8 @@
 #include "G4UniformElectricField.hh"
 #include "G4EqMagElectricField.hh"
 #include "G4IntegrationDriver.hh"
+#include "G4SystemOfUnits.hh"
+#include "MCPFieldMessenger.hh"
 
 class G4FieldManager;
 class G4ChordFinder;
@@ -112,6 +114,8 @@ protected:
   G4double fEpsilonMin;
   G4double fEpsilonMax;
   G4double fDeltaIntersection;
+
+  MCPFieldMessenger*      fMessenger;
 
 
 
