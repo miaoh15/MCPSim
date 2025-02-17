@@ -34,6 +34,7 @@ class MCPParameters
     inline void SetElectrodeThickInHole(double thick) {m_electrode_thick_in_hole = thick;}
     inline void SetDistanceHole(double distance) {m_distance_hole = distance;}
     inline void SetAngleHole(double angle) {m_angle_hole = angle;}
+	inline void SetTorusRadius(double radius) {m_pRtor = radius; m_torus_center_x = sqrt(m_pRtor*m_pRtor-m_MCP_thickness*m_MCP_thickness/4.0);}
     /* World Parameters */
     inline void SetWorldLength(double length) {m_world_length = length;}
     inline void SetWorldRadius(double radius) {m_world_radius = radius;}
@@ -53,7 +54,8 @@ class MCPParameters
     inline void SetEMOption(G4int emOption) {m_EMOption = emOption;}
 
     //* Particle Gun *//
-    inline void SetParticleGun(G4String particle) {m_particle = particle;}
+    inline void SetSourceType(G4String sourceType) {m_source_type = sourceType;}
+    inline void SetParticle(G4String particle) {m_particle = particle;}
     inline void SetEnergy(double energy) {m_energy = energy;}
     inline void SetPosition(G4ThreeVector position) {m_position = position;}
     inline void SetPositionZ(double positionZ) {m_positionZ = positionZ;}

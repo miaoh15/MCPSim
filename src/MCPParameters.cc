@@ -98,7 +98,6 @@ MCPParameters::MCPParameters()
     m_RDq = 0.5;
 
     /* True secondary electron */
-//    m_TSRho = 5.0/3.0;
     m_TSRho = 2.5;
     m_TSKappa = 1.5;
     // Secondary Electron Yield Parameters
@@ -106,17 +105,11 @@ MCPParameters::MCPParameters()
     par_delta_ts = 2.40031;
     par_E_ts = 243.71029;
     par_s = 1.39341;
-//    par_s = 1.35;
-//    par_delta_ts = 2.18347;
-//    par_E_ts = 257.64276;
-//    par_s = 1.45970;
     // Elastic Secondary Yield Function Parameters
     par_E_e = 0;
-//    par_W = 60.86;
     par_W = 60;
     par_p = 1.0;
     par_Pe = 0.50;
-//    par_Pe = 0.25;
     par_Pe_inf = 0.02;
     // Rediff Secondary Yield Function Parameters
     par_E_r = 0.041;
