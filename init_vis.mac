@@ -11,6 +11,8 @@
 #
 # Initialize kernel
 /run/initialize
+
+/control/execute geotest.mac
 #
 # Visualization setting
 /control/execute vis.mac
