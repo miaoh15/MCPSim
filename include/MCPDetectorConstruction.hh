@@ -34,6 +34,9 @@ class G4MagInt_Driver;
 class G4ChordFinder;
 class MCPParameters;
 class TestGeo;
+class MCPGeoListManager;
+class PMTGeo;
+class MCPDetectorMessenger;
 
 /// Detector construction class to define materials and geometry.
 
@@ -44,19 +47,20 @@ class MCPDetectorConstruction : public G4VUserDetectorConstruction
 		virtual ~MCPDetectorConstruction();
 
 		virtual G4VPhysicalVolume* Construct();
+		void UpdateGeometry(MCPGeoListManager* geo_manager = nullptr);
 		virtual void ConstructSDandField();
 		G4ThreeVector AxisDirection;
 	
 	private:
 		MCPParameters* parameters;
 
-		G4LogicalVolume* worldLV;
-		G4LogicalVolume* detectorLV;
-		G4LogicalVolume* ele_field_boxLV1;
-		G4LogicalVolume* ele_field_boxLV2;
-		G4LogicalVolume* ele_field_boxLV3;
-		G4LogicalVolume* ele_field_boxLV4;
+		bool NeedReConstruct;
+
 		TestGeo*  det;
+		PMTGeo* pmt;
+
+		MCPGeoListManager* geo_manager;
+		MCPDetectorMessenger* fmessenger;
 
 
 };

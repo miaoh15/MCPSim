@@ -62,6 +62,16 @@
 #include "TestGeo.hh"
 #include "MCPFieldSetup.hh"
 
+#include "G4GeometryManager.hh"
+#include "G4PhysicalVolumeStore.hh"
+#include "G4LogicalVolumeStore.hh"
+#include "G4SolidStore.hh"
+#include "G4ReflectionFactory.hh"
+
+#include "PMTGeo.hh"
+#include "MCPGeoListManager.hh"
+
+#include "MCPDetectorMessenger.hh"
 using namespace CLHEP;
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -70,9 +80,17 @@ MCPDetectorConstruction::MCPDetectorConstruction()
 : G4VUserDetectorConstruction()
 { 
 	parameters = MCPParameters::GetParameters();
+    
 	AxisDirection = G4ThreeVector(0.,0.,parameters->m_MCP_thickness);
 	AxisDirection.rotateX(-CLHEP::pi*parameters->m_hole_rotate/180);
 	if(parameters->Verbose >= 1) cout<<"AxisDirection: "<<AxisDirection.y()<<","<<AxisDirection.z()<<endl;
+
+    NeedReConstruct = false;
+    geo_manager = MCPGeoListManager::GetInstance();
+    fmessenger = new MCPDetectorMessenger(this);
+    
+
+    std::cout << "Penghuaxing Detector Construction is called" << std::endl;
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
@@ -82,566 +100,41 @@ MCPDetectorConstruction::~MCPDetectorConstruction()
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
 
+
 G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 {
-    //00000000000000000000000000000000000000000000000000
-    // Set curve MCP parameters;
-    // Diameter: 10 um;
-    // Length Diameter ratio 100: 1;
-    // Body resistant is 200 M Omega;
-    // Create needed material
-    //00000000000000000000000000000000000000000000000000
+  G4NistManager* nist = G4NistManager::Instance();
+  G4Material* material = nist->FindOrBuildMaterial("G4_AIR");
+    G4GeometryManager::GetInstance()->OpenGeometry();
 
-/*
-    // Get nist material manager
-    G4NistManager* nist = G4NistManager::Instance();
-    G4Material* Al = nist->FindOrBuildMaterial("G4_Al");
+    // G4PhysicalVolumeStore::GetInstance()->Clean();
+    // G4LogicalVolumeStore::GetInstance()->Clean();
+    // G4SolidStore::GetInstance()->Clean();
+    // G4ReflectionFactory::Instance()->Clean();
+    // Clean old geometry, if any
+    //
 
-    G4String name,symbol;
-    G4double a;  // mass of a mole;
-    G4double z;  // z=mean number of protons;
-    G4double density;
-
-    G4Element* O = new G4Element(name="Oxygen",symbol="O",z=8., a=16.00*g/mole);
-    G4Element* Si = new G4Element(name="Silicon",symbol="Si",z=14.,a=28.09*g/mole);
-    G4Material* Galactic = new G4Material("Galactic", z=1., a=1.01*g/mole,density= CLHEP::universe_mean_density,
-                                          kStateGas, 2.73*kelvin, 3.e-18*pascal);
-
-    G4Material* Silicon_dioxide = new G4Material("Emmision_Material", density=2.2*g/cm3, 2);
-    Silicon_dioxide->AddElement(Si, 1);
-    Silicon_dioxide->AddElement(O, 2);
-
-
-
-
-	if (parameters->MessengerVerbose)
-	{
-		G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-		G4cout << "Enter Detector construct function" << G4endl;
-		G4cout << "debug thickness: " << parameters->m_MCP_thickness << "mm" << G4endl;
-		G4cout << "debug Voltage: " << parameters->m_Voltage/volt << "V" <<G4endl;
-		G4cout << "Max track: " << parameters->m_MaxTracks << G4endl;
-		G4cout << "debug zoom: " << parameters->m_zoom_in << G4endl;
-		auto state = G4StateManager::GetStateManager();
-		G4cout << "state: " << state->GetCurrentState() << G4endl;
-		G4cout << "//////////////////////////////////////////////////////////////////////" << G4endl;
-	}
-    //**************************************************
-	// Target parameters
-    //**************************************************
-// 	G4double MCP_thickness = parameters->m_MCP_thickness;
-// 	G4double MCP_radius = parameters->m_MCP_radius;
-// 	G4double hole_radius = parameters->m_hole_radius;
-// 	G4double hole_length = 1.5*parameters->m_MCP_thickness;
-// 	G4double hole_rotate = parameters->m_hole_rotate;
-
-// 	G4double angle_hole = parameters->m_angle_hole*pi/180.;
-// 	G4double distance_hole = parameters->m_distance_hole;
-
-// 	// electrode
-// 	G4double electrode_thickness = parameters->m_electrode_thickness;
-// 	G4double electrode_hole_radius = hole_radius-parameters->m_electrode_thick_in_hole;
-// //	G4double electrode_depth_in_hole = parameters->m_electrode_depth_in_hole;
-//     G4double pos_electrode = (electrode_thickness+MCP_thickness)/2.;
-
-// 	G4double MCPTotal_thickness = 2.*(electrode_thickness)+MCP_thickness;
-
-//     //Curve Parameters
-//     G4double torus_center = parameters->m_torus_center_x;
-//     std::cout << "***************************************************" << std::endl;
-//     std::cout << "Torus center: " << torus_center << std::endl;
-//     std::cout << "***************************************************" << std::endl;
-
-
-// 	// Option to switch on/off checking of volumes overlaps
-// 	//
-	G4bool checkOverlaps = true;
-
-
-// 	//**************************************************
-// 	// World
-// 	//**************************************************
-// 	G4double world_length = parameters->m_world_length;
-// 	G4double world_radius = parameters->m_world_radius;
-	
-// 	G4VSolid* worldS = new G4Tubs("world", 0., world_radius, world_length/2, 0., 2*pi);
-		
-// 	worldLV =                         
-// 		new G4LogicalVolume(worldS,
-// 							Galactic,
-// 							"World");
-									
-// 	G4VPhysicalVolume* worldPV =
-//             new G4PVPlacement(0,
-//                               G4ThreeVector(),
-//                               worldLV,
-//                               "World",
-//                               0,
-//                               false,
-//                               0,
-//                               checkOverlaps);
-
-//     //**************************************************
-//     // curve channel model
-//     //**************************************************
-
-//     //**************************************************
-//     // MCP Container
-//     //**************************************************
-// 	G4VSolid* MCPTotalS = new G4Tubs("MCPTotal",
-//                                      0.,
-//                                      MCP_radius,
-//                                      MCPTotal_thickness/2.,
-//                                      0.,
-//                                      2*pi);
-// 	G4LogicalVolume* MCPTotalLV = new G4LogicalVolume(MCPTotalS, Galactic, "MCPTotal");
-// 	new G4PVPlacement(0,
-//                       G4ThreeVector(),
-//                       MCPTotalLV,
-//                       "MCPTotal",
-//                       worldLV,
-//                       false,
-//                       0,
-//                       checkOverlaps);
-
-//     //**************************************************
-//     // Curve Channel
-//     //**************************************************
-//     G4VSolid * ChannelS = new G4Torus("ChannelS", 0, parameters->m_hole_radius, parameters->m_pRtor, 0, 2*pi);
-//     G4VSolid* MCPS_pre = new G4Tubs("MCP_pre", 0., MCP_radius, MCP_thickness/2, 0., 2*pi);
-
-//     // define rotate matrix
-//     G4RotationMatrix * rotX = new G4RotationMatrix();
-//     rotX->rotateX(pi/2.0);
-//     // Position Torus Center is sqrt(Rtor^2 - (MCP_thickness/2)^2)
-//     G4SubtractionSolid * CurveMCPS =
-//             new G4SubtractionSolid("CurveMCPS",
-//                                    MCPS_pre,
-//                                    ChannelS,
-//                                    rotX,
-//                                    G4ThreeVector(torus_center, 0, 0));
-
-
-// 	for(int i=0; i<6; i++)
-//     {
-// 		G4double angle = i*angle_hole;
-//         CurveMCPS = new G4SubtractionSolid("CurveMCPS",
-//                                            CurveMCPS,
-//                                            ChannelS,
-//                                            rotX,
-//                                            G4ThreeVector(torus_center+distance_hole*cos(angle), distance_hole*sin(angle), 0));
-// 	}
-
-// 	G4LogicalVolume* CurveMCPL=
-//             new G4LogicalVolume(CurveMCPS,
-//                                 Silicon_dioxide,
-//                                 "MCP");
-
-// 	new G4PVPlacement(0,
-//                       G4ThreeVector(),
-//                       CurveMCPL,
-//                       "MCP",
-//                       MCPTotalLV,
-//                       false,
-//                       0,
-//                       checkOverlaps);
-// 	//**************************************************
-// 	// Electrode in surface
-// 	//**************************************************
-//     G4VSolid * curve_cut = new G4Torus("curve_cut", 0, parameters->m_hole_radius, parameters->m_pRtor, 0, 2*pi);
-// 	G4VSolid * electrodeS_pre =
-// 		new G4Tubs("electrode_pre", 0., MCP_radius, (electrode_thickness)/2., 0., 2*pi);
-// 	G4VSolid* electrodeS_left =
-// 		new G4SubtractionSolid("electrode_left",electrodeS_pre, curve_cut, rotX, G4ThreeVector(torus_center,0.,pos_electrode));
-// 	for(int i=0; i<6; i++)
-//     {
-// 		G4double angle = i*angle_hole;
-//         electrodeS_left = new G4SubtractionSolid("electrode_left",
-//                                                  electrodeS_left,
-//                                                  curve_cut,
-//                                                  rotX,
-//                                                  G4ThreeVector(torus_center+distance_hole*cos(angle), distance_hole*sin(angle), pos_electrode));
-// 	}
-
-// 	G4VSolid* electrodeS_right =
-//             new G4SubtractionSolid("electrode_right",electrodeS_pre,curve_cut,rotX, G4ThreeVector(torus_center,0.,-pos_electrode));
-// 	for(int i=0; i<6; i++)
-//     {
-// 		G4double angle = i*angle_hole;
-//         electrodeS_right = new G4SubtractionSolid("electrodeS_right",
-//                                                   electrodeS_right,
-//                                                   curve_cut,
-//                                                   rotX,
-//                                                   G4ThreeVector(torus_center+distance_hole*cos(angle), distance_hole*sin(angle), -pos_electrode));
-// 	}
-
-// 	G4LogicalVolume* electrodeLV_left =
-//             new G4LogicalVolume(electrodeS_left, Al, "electrode_left");
-
-// 	new G4PVPlacement(0,
-//                       G4ThreeVector(0.,0.,-pos_electrode),
-//                       electrodeLV_left,
-//                       "electrode",
-//                       MCPTotalLV,
-//                       false,
-//                       0,
-//                       checkOverlaps);
-
-// 	G4LogicalVolume* electrodeLV_right =
-// 		new G4LogicalVolume(electrodeS_right, Al, "electrode_right");
-
-// 	new G4PVPlacement(0,
-// 					G4ThreeVector(0.,0.,pos_electrode),
-// 					electrodeLV_right,
-// 					"electrode",
-// 					MCPTotalLV,
-// 					false,
-// 					0,
-// 					checkOverlaps);
-
-
-//     //**************************************************
-//     // Detector Construction
-//     //**************************************************
-
-// 	G4double detector_thick = parameters->m_detector_thick;
-// 	G4VSolid* detectorS = new G4Tubs("detector",0., MCP_radius, detector_thick/2., 0., 2*pi);
-// 	detectorLV = new G4LogicalVolume(detectorS, Al, "detector");
-// 	new G4PVPlacement(0,
-//                       G4ThreeVector(0., 0., (MCPTotal_thickness+detector_thick)/2.),
-//                       detectorLV,
-//                       "detector",
-//                       worldLV,
-//                       false,
-//                       0,
-//                       checkOverlaps);
-
-    //**************************************************
-    // PMT Geometry parameters
-    //**************************************************
-    G4double dynode_delte_z = 10 * mm; 
-    G4double dynode_R = 10 * mm;
-    G4double dynode_width = 15 * mm;
-    G4double dynode_seq = 15;
-    G4double mesh_par = 1 * mm;
-    G4double bound_mesh_par = 20 * mm;
-    G4double delta_y = 1 * mm;
-    G4double delta_z = 2*delta_y;
-    G4double space_bound = 80 * mm;
-
-    // define a box world
-    
-	G4VSolid* worldS = new G4Box("world", space_bound, space_bound, space_bound);
-		
-	worldLV =                         
-		new G4LogicalVolume(worldS,
-							Galactic,
-							"World");
-									
-	G4VPhysicalVolume* worldPV =
-            new G4PVPlacement(0,
-                              G4ThreeVector(),
-                              worldLV,
-                              "World",
-                              0,
-                              false,
-                              0,
-                              checkOverlaps);
-
-    // define a detector body
-
-    G4VSolid* detectorS = new G4Tubs("detector", 0, 15*mm, 1*mm/2.0, 0, 2*pi);
-    detectorLV = new G4LogicalVolume(detectorS, Al, "detector");
-    new G4PVPlacement(
-        0, 
-        G4ThreeVector(0, 0, -50*mm),
-        detectorLV,
-        "detector",
-        worldLV,
-        false,
-        0,
-        checkOverlaps
-    );
-
-    // Define PMT dynode
-
-    G4Tubs * dynodeS = new G4Tubs(
-        "dynode",
-        dynode_R,
-        dynode_R+0.1*mm,
-        dynode_width/2.0,
-        0, 
-        pi/2.0
-    );
-    G4LogicalVolume * dynodeLV = new G4LogicalVolume(
-        dynodeS,
-        Silicon_dioxide,
-        "dynode"
-    );
-
-    G4Tubs * dynode_sideS = new G4Tubs(
-        "dynode",
-        0,
-        dynode_R+0.1*mm,
-        0.1*mm/2.0,
-        0, 
-        pi/2.0
-    );
-    G4LogicalVolume * dynode_sideLV = new G4LogicalVolume(
-        dynode_sideS,
-        Silicon_dioxide,
-        "dynode_side"
-    );
-
-    // Define electron field Box
-
-    G4Box * ele_field_boxS = new G4Box(
-        "ele_field1",
-        dynode_width/2.0,
-        dynode_R/2.0, 
-        delta_z/2.0
-    );
-    ele_field_boxLV1 = new G4LogicalVolume(
-        ele_field_boxS,
-        Galactic,
-        "ele_field1"
-    );
-    ele_field_boxLV2 = new G4LogicalVolume(
-        ele_field_boxS,
-        Galactic,
-        "ele_field2"
-    );
-    ele_field_boxLV3 = new G4LogicalVolume(
-        ele_field_boxS,
-        Galactic,
-        "ele_field3"
-    );
-    ele_field_boxLV4 = new G4LogicalVolume(
-        ele_field_boxS,
-        Galactic,
-        "ele_field4"
-    );
-
-
-    G4int No;
-    for(G4int i = 0; i<=dynode_seq; ++i)
+    // pmt = new PMTGeo();
+    // return pmt->GetWorldPL();
+    if (NeedReConstruct)
     {
-        No = (int) i/4;
-        if (i%4 == 0)
-        {
-            G4ThreeVector position(0, delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2);
-            G4ThreeVector position_side1(dynode_width/2. + 0.1*mm/2., delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2);
-            G4ThreeVector position_side2(-dynode_width/2.-0.1*mm/2., delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2);
-            G4ThreeVector ele_position(0, 0, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R/2.);
-            G4RotationMatrix Rot = G4RotationMatrix();
-            G4RotationMatrix eleRot = G4RotationMatrix();
-            Rot.rotateY(pi/2.0); 
-            eleRot.rotateX(pi/2.);
+        std::cout << "Re construction process!!!!!!!!!" << std::endl;
+        geo_manager->VerboseGeometryList();
+        geo_manager->VerbosePhysicalList();
+        geo_manager->VerboseLogicalList();
 
-            G4Transform3D tran = G4Transform3D(Rot, position);
-            G4Transform3D tran_side1 = G4Transform3D(Rot, position_side1);
-            G4Transform3D tran_side2 = G4Transform3D(Rot, position_side2);
-            G4Transform3D tran_ele = G4Transform3D(eleRot, ele_position);
-            
-            new G4PVPlacement(tran, 
-                            dynodeLV, 
-                            "stage", 
-                            worldLV, 
-                            false, 
-                            i, 
-                            checkOverlaps);
-            new G4PVPlacement(tran_side1, 
-                            dynode_sideLV, 
-                            "stage_side", 
-                            worldLV, 
-                            false, 
-                            i, 
-                            checkOverlaps);
-            new G4PVPlacement(tran_side2, 
-                            dynode_sideLV, 
-                            "stage_side", 
-                            worldLV, 
-                            false, 
-                            i + dynode_seq, 
-                            checkOverlaps);
-            new G4PVPlacement(tran_ele, 
-                            ele_field_boxLV1, 
-                            "field", 
-                            worldLV, 
-                            false, 
-                            i , 
-                            checkOverlaps);
-        
-        }
-        else if (i%4 == 1)
-        {
-            G4ThreeVector position(0, -delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R);
-            G4ThreeVector position_side1((dynode_width+0.1*mm)/2., -delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R);
-            G4ThreeVector position_side2(-(dynode_width+0.1*mm)/2., -delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R);
-            G4ThreeVector ele_position(0, -delta_y-dynode_R/2.0, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R-delta_z/2.0);
-            G4RotationMatrix Rot = G4RotationMatrix();
-            G4RotationMatrix eleRot = G4RotationMatrix();
-            Rot.rotateY(-pi/2.0); 
-            Rot.rotateX(pi/2.0);
-            G4Transform3D tran = G4Transform3D(Rot, position);
-            G4Transform3D tran_side1 = G4Transform3D(Rot, position_side1);
-            G4Transform3D tran_side2 = G4Transform3D(Rot, position_side2);
-            G4Transform3D tran_ele = G4Transform3D(eleRot, ele_position);
-            new G4PVPlacement(tran_ele, 
-                            ele_field_boxLV2, 
-                            "field", 
-                            worldLV, 
-                            false, 
-                            i , 
-                            checkOverlaps);
-            new G4PVPlacement(tran_side1, 
-                            dynode_sideLV, 
-                            "stage_side", 
-                            worldLV, 
-                            false, 
-                            i, 
-                            checkOverlaps);
-            new G4PVPlacement(tran_side2, 
-                            dynode_sideLV, 
-                            "stage_side", 
-                            worldLV, 
-                            false, 
-                            i + dynode_seq, 
-                            checkOverlaps);
-            
-            new G4PVPlacement(tran, 
-                            dynodeLV, 
-                            "stage", 
-                            worldLV, 
-                            false, 
-                            i, 
-                            checkOverlaps);
-
-        }
-        else if (i%4 == 2)
-        {
-            G4ThreeVector position(0, -delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R-delta_z);
-            G4ThreeVector position_side1((dynode_width+0.1*mm)/2., -delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R-delta_z);
-            G4ThreeVector position_side2(-(dynode_width+0.1*mm)/2., -delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R-delta_z);
-            G4ThreeVector ele_position(0, 0, 5*dynode_R-No*(dynode_R+delta_z)*2-dynode_R-delta_z-dynode_R/2.0);
-            G4RotationMatrix Rot = G4RotationMatrix();
-            G4RotationMatrix eleRot = G4RotationMatrix();
-            Rot.rotateY(pi/2.0); 
-            Rot.rotateX(-pi/2.0);
-            eleRot.rotateX(pi/2.0);
-            G4Transform3D tran = G4Transform3D(Rot, position);
-            G4Transform3D tran_side1 = G4Transform3D(Rot, position_side1);
-            G4Transform3D tran_side2 = G4Transform3D(Rot, position_side2);
-            G4Transform3D tran_ele = G4Transform3D(eleRot, ele_position);
-            new G4PVPlacement(tran_ele, 
-                            ele_field_boxLV3, 
-                            "field", 
-                            worldLV, 
-                            false, 
-                            i , 
-                            checkOverlaps);
-            new G4PVPlacement(tran_side1, 
-                            dynode_sideLV, 
-                            "stage_side", 
-                            worldLV, 
-                            false, 
-                            i, 
-                            checkOverlaps);
-            new G4PVPlacement(tran_side2, 
-                            dynode_sideLV, 
-                            "stage_side", 
-                            worldLV, 
-                            false, 
-                            i + dynode_seq, 
-                            checkOverlaps);
-            
-            new G4PVPlacement(tran, 
-                            dynodeLV, 
-                            "stage", 
-                            worldLV, 
-                            false, 
-                            i, 
-                            checkOverlaps);
-
-        }
-        else if (i%4 == 3)
-        {
-            G4ThreeVector position(0, delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-2*dynode_R-delta_z);
-            G4ThreeVector position_side1((dynode_width+0.1*mm)/2., delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-2*dynode_R-delta_z);
-            G4ThreeVector position_side2(-(dynode_width+0.1*mm)/2., delta_y, 5*dynode_R-No*(dynode_R+delta_z)*2-2*dynode_R-delta_z);
-            G4ThreeVector ele_position(0, delta_y+dynode_R/2.0, 5*dynode_R-No*(dynode_R+delta_z)*2-2*dynode_R-delta_z-delta_z/2.);
-            G4RotationMatrix Rot = G4RotationMatrix();
-            G4RotationMatrix eleRot = G4RotationMatrix();
-            Rot.rotateY(-pi/2.0); 
-            G4Transform3D tran = G4Transform3D(Rot, position);
-            G4Transform3D tran_side1 = G4Transform3D(Rot, position_side1);
-            G4Transform3D tran_side2 = G4Transform3D(Rot, position_side2);
-            G4Transform3D tran_ele = G4Transform3D(eleRot, ele_position);
-            new G4PVPlacement(tran_ele, 
-                            ele_field_boxLV4, 
-                            "field", 
-                            worldLV, 
-                            false, 
-                            i , 
-                            checkOverlaps);
-            new G4PVPlacement(tran_side1, 
-                            dynode_sideLV, 
-                            "stage_side", 
-                            worldLV, 
-                            false, 
-                            i, 
-                            checkOverlaps);
-            new G4PVPlacement(tran_side2, 
-                            dynode_sideLV, 
-                            "stage_side", 
-                            worldLV, 
-                            false, 
-                            i + dynode_seq, 
-                            checkOverlaps);
-            
-            new G4PVPlacement(tran, 
-                            dynodeLV, 
-                            "stage", 
-                            worldLV, 
-                            false, 
-                            i, 
-                            checkOverlaps);
-        
-        }
+        // std::cout << "Re construction detector" << std::endl;
+        // pmt = new PMTGeo();
+        // return pmt->GetWorldPL();
+        return geo_manager->GetPlacement("world");
     }
-
-
-
-
-        
-
-    //**************************************************
-    // Visual settings
-    //**************************************************
-	G4VisAttributes* MCPTotal_visAttributes = new G4VisAttributes;
-	MCPTotal_visAttributes->SetVisibility(false);
-	MCPTotal_visAttributes->SetColor(1.,0.,0., 1);
-	// MCPTotalLV->SetVisAttributes(MCPTotal_visAttributes);
-
-	G4VisAttributes* MCP_visAttributes = new G4VisAttributes;
-	MCP_visAttributes->SetVisibility(false);
-	MCP_visAttributes->SetColor(1., 0., 1., 0.9);
-    ele_field_boxLV1->SetVisAttributes(MCP_visAttributes);
-    ele_field_boxLV2->SetVisAttributes(MCP_visAttributes);
-    ele_field_boxLV3->SetVisAttributes(MCP_visAttributes);
-    ele_field_boxLV4->SetVisAttributes(MCP_visAttributes);
-
-
-	G4VisAttributes* ele_visAttributes = new G4VisAttributes;
-	ele_visAttributes->SetVisibility(true);
-	ele_visAttributes->SetColor(0.5, 1., 0., 0.3);
-    dynodeLV->SetVisAttributes(ele_visAttributes);
-	dynode_sideLV->SetVisAttributes(ele_visAttributes);
-
-	return worldPV;
-    */
-   det = new TestGeo();
-   return det->GetWorldPL();
+    else
+    {
+        // pmt = new PMTGeo();
+        // return pmt->GetWorldPL();
+        det = new TestGeo();
+        return det->GetWorldPL();
+    }
 }
 
 void MCPDetectorConstruction::ConstructSDandField(){
@@ -784,9 +277,15 @@ void MCPDetectorConstruction::ConstructSDandField(){
             fieldMgrList.at(3)->SetDeltaIntersection(1e-5*mm);
 	}
     */
-    auto fieldsetting = new MCPFieldSetup();
-    fieldsetting->SetLocalFieldValue(G4ThreeVector(0, 1e3*volt/m, 0));
-    det->GetDetectorLV("geo1")->SetFieldManager(fieldsetting->GetLocalFieldManager(), true);
+//    pmt->ConstructSDandField();
+}
+
+void MCPDetectorConstruction::UpdateGeometry(MCPGeoListManager* new_geo)
+{
+    NeedReConstruct = true;
+    // G4RunManager::GetRunManager()->GeometryHasBeenModified();
+    // G4RunManager::GetRunManager()->ReinitializeGeometry();
+    G4RunManager::GetRunManager()->DefineWorldVolume(Construct());
 }
 
 //....oooOO0OOooo........oooOO0OOooo........oooOO0OOooo........oooOO0OOooo......
