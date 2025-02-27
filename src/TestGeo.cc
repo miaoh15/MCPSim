@@ -24,16 +24,22 @@
 #include "G4VPVParameterisation.hh"
 #include "G4PVPlacement.hh"
 
-
+#include "MCPGeoListManager.hh"
 
 TestGeo::TestGeo():worldLV(nullptr), worldPL(nullptr)
 {
     logicalVolumesList.clear();
     materialsList.clear();
     ConstructMaterials();
-    auto worldSL = new G4Box("world", 10*m, 10*m, 10*m);
-    worldLV = new G4LogicalVolume(worldSL, GetMaterial("G4_Galactic"), "world");
-    worldPL = new G4PVPlacement(0, G4ThreeVector(), worldLV, "world", 0, false, 0, true);
+    auto worldSL = new G4Box("defaultworld", 10*m, 10*m, 10*m);
+    worldLV = new G4LogicalVolume(worldSL, GetMaterial("G4_Galactic"), "defaultworld");
+    worldPL = new G4PVPlacement(0, G4ThreeVector(), worldLV, "defaultworld", 0, false, 0, true);
+    // geoListManager = MCPGeoListManager::GetInstance();
+    // geoListManager->InsertAGeometry("world", "0");
+    // geoListManager->InsertSolid(worldSL);
+    // geoListManager->InsertLogical(worldLV);
+    // geoListManager->InsertPhysical(worldPL);
+
     ConstructDetector();
 }
 
@@ -57,15 +63,15 @@ void TestGeo::ConstructMaterials()
 
 void TestGeo::ConstructDetector()
 {
-    auto geo1 = new G4Tubs("geo1", 0, 2*m, 1*m, 0, CLHEP::twopi);
-    auto geo1LV = new G4LogicalVolume(geo1, GetMaterial("G4_Galactic"), "geo1");
-    auto geo1PV = new G4PVPlacement(0, G4ThreeVector(0,0, -2*m), geo1LV, "geo1", worldLV, false, 0, true);
+    // auto geo1 = new G4Tubs("geo1", 0, 2*m, 1*m, 0, CLHEP::twopi);
+    // auto geo1LV = new G4LogicalVolume(geo1, GetMaterial("G4_Galactic"), "geo1");
+    // auto geo1PV = new G4PVPlacement(0, G4ThreeVector(0,0, -2*m), geo1LV, "geo1", worldLV, false, 0, true);
 
-    auto geo2 = new G4Sphere("geo2", 0, 2*m, 0, CLHEP::twopi, 0, CLHEP::pi);
-    auto geo2LV = new G4LogicalVolume(geo2, GetMaterial("G4_AIR"), "geo2");
-    auto geo2PV = new G4PVPlacement(0, G4ThreeVector(0, 0, 2*m), geo2LV, "geo2", worldLV, false, 0, true);
-    logicalVolumesList.push_back(geo1LV);
-    logicalVolumesList.push_back(geo2LV);
+    // auto geo2 = new G4Sphere("geo2", 0, 2*m, 0, CLHEP::twopi, 0, CLHEP::pi);
+    // auto geo2LV = new G4LogicalVolume(geo2, GetMaterial("G4_AIR"), "geo2");
+    // auto geo2PV = new G4PVPlacement(0, G4ThreeVector(0, 0, 2*m), geo2LV, "geo2", worldLV, false, 0, true);
+    // logicalVolumesList.push_back(geo1LV);
+    // logicalVolumesList.push_back(geo2LV);
 
 }   
 

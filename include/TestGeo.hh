@@ -38,7 +38,7 @@
 #include "G4PVPlacement.hh"
 
 
-
+class MCPGeoListManager;
 typedef std::vector<G4LogicalVolume*> ListOfLogicalVolumes;
 typedef std::vector<G4Material*> ListOfMaterials;
 
@@ -49,6 +49,9 @@ class TestGeo {
         G4PVPlacement * worldPL;
         ListOfLogicalVolumes logicalVolumesList;
         ListOfMaterials materialsList;
+        MCPGeoListManager* geoListManager;
+
+
         void ConstructMaterials();
         void ConstructDetector();
 
