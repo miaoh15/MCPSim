@@ -64,6 +64,7 @@ set(MCP_SCRIPTS
   run2.mac
   vis.mac
   geotest.mac
+  gpstest.mac
   data/SEY/Elastic.txt
   data/SEY/Rediff.txt
   data/SEY/True.txt
