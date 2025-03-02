@@ -1,12 +1,13 @@
-
 /MCPGeo/world/initialize Box
 /MCPGeo/world/daughter/name Hello
 /MCPGeo/world/daughter/insert Box
+/MCPGeo/world/Material G4_Galactic
 /MCPGeo/Hello/geometry/setXLength 50 cm
 /MCPGeo/Hello/geometry/setYLength 30 cm
 /MCPGeo/Hello/geometry/setZLength 40 cm
 /MCPGeo/Hello/Transformation 10 0 0 cm
 /MCPGeo/Hello/Rotation 30 0 0 deg
+/MCPGeo/Hello/Material G4_AIR
 /MCPGeo/Hello/daughter/name Bye
 /MCPGeo/Hello/daughter/insert Box
 /MCPGeo/Bye/Rotation 0 30 0 deg
@@ -15,6 +16,7 @@
 /MCPGeo/Bye/geometry/setZLength 20 cm
 /MCPGeo/Bye/Transformation 0 0 0 cm
 /MCPGeo/Bye/Rotation 0 45 0 deg
+/MCPGeo/Bye/Material G4_Fe
 /MCPGeo/update asasa
 
 
