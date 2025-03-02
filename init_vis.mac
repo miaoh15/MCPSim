@@ -13,6 +13,7 @@
 /run/initialize
 
 /control/execute geotest.mac
+/control/execute gpstest.mac
 #
 # Visualization setting
 /control/execute vis.mac
