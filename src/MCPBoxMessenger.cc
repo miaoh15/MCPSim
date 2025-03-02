@@ -119,10 +119,15 @@ void MCPBoxMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
         auto tmp_lv = fListManager->GetLogical(mName);
         auto tmp_mat = mat_man->FindOrBuildMaterial(newValue);
         if (tmp_mat && tmp_lv)
+        {
+            std::cout << "Penghuaxing Material " << newValue << "Setting Successed\n";
             tmp_lv->SetMaterial(tmp_mat);
+        }
         else
+        {
             std::cout << "Material not found or logical volume not found\n";
             tmp_lv->SetMaterial(G4NistManager::Instance()->FindOrBuildMaterial("G4_AIR"));
+        }
     }
 
 }

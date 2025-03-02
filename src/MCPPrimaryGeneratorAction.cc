@@ -56,12 +56,14 @@ MCPPrimaryGeneratorAction::MCPPrimaryGeneratorAction()
     = particleTable->FindParticle(particleName);
 
   if (parameters->m_source_type == "Gun") {
+    std::cout << "Penghuaxing Using Particle Gun"<< std::endl;
     fParticleGun  = new G4ParticleGun(n_particle);
     fParticleGun->SetParticleDefinition(particle);
     fParticleGun->SetParticleMomentumDirection(G4ThreeVector(0.,0.,1.));
     fParticleGun->SetParticleEnergy(parameters->m_energy);
   }
   if (parameters->m_source_type == "GPS") {
+    std::cout << "Penghuaxing Using General Particle Source" << std::endl;
     fParticleSource = new G4GeneralParticleSource();
   }
 

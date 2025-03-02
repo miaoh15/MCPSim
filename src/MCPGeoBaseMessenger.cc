@@ -16,7 +16,7 @@
 
 #include "MCPGeoListManager.hh"
 #include "MCPBoxMessenger.hh"
-// #include "MCPSphereMessenger.hh"
+#include "MCPSphereMessenger.hh"
 
 MCPGeoBaseMessenger::MCPGeoBaseMessenger(G4String name, MCPGeoListManager* listManager,G4bool createDirectory)
 : mName(name),
@@ -58,6 +58,11 @@ MCPGeoBaseMessenger::~MCPGeoBaseMessenger()
 {
     if (pDir)
         delete pDir;
+    delete pCreateGeoCmd;
+    delete pInsertGeoCmd;
+    delete fPosCmd;
+    delete fRotCmd;
+    delete fMatCmd;
 }
 
 void MCPGeoBaseMessenger::SetNewValue(G4UIcommand* command, G4String newValue)
@@ -101,21 +106,21 @@ void MCPGeoBaseMessenger::CreateChildGeo(G4UIcommand* command, G4String newValue
         }
         if(newValue == "Sphere")
         {
-            // if (mChildGeoName != ""){
-            //     auto man = G4NistManager::Instance();
-            //     sl = new G4Sphere(mChildGeoName, 0, 0, 0, CLHEP::twopi, 0, CLHEP::pi);
-            //     lv = new G4LogicalVolume(sl, man->FindOrBuildMaterial("G4_AIR"), mChildGeoName);
-            //     auto motherlv = fListManager->GetLogical(mName);
-            //     pv = new G4PVPlacement(0, G4ThreeVector(), lv, mChildGeoName, motherlv, false, 0, true);
-            //     fListManager->InsertSolid(sl);
-            //     fListManager->InsertLogical(lv);
-            //     fListManager->InsertPlacement(pv);
-            //     fListManager->InsertMessenger(new MCPSphereMessenger(mChildGeoName, fListManager));
-            //     std::cout << "Sphere created" << std::endl;
-            //     fListManager->VerboseGeometryList();
-            //     fListManager->VerboseMessengerList();
-            //     fListManager->VerboseSolidList();
-            // }
+            if (mChildGeoName != ""){
+                auto man = G4NistManager::Instance();
+                sl = new G4Sphere(mChildGeoName, 0, 0, 0, CLHEP::twopi, 0, CLHEP::pi);
+                lv = new G4LogicalVolume(sl, man->FindOrBuildMaterial("G4_AIR"), mChildGeoName);
+                auto motherlv = fListManager->GetLogical(mName);
+                pv = new G4PVPlacement(0, G4ThreeVector(), lv, mChildGeoName, motherlv, false, 0, true);
+                fListManager->InsertSolid(sl);
+                fListManager->InsertLogical(lv);
+                fListManager->InsertPlacement(pv);
+                fListManager->InsertMessenger(new MCPSphereMessenger(mChildGeoName, fListManager));
+                std::cout << "Sphere created" << std::endl;
+                fListManager->VerboseGeometryList();
+                fListManager->VerboseMessengerList();
+                fListManager->VerboseSolidList();
+            }
 
         }
         if(newValue == "Tubs")

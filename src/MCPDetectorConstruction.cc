@@ -127,6 +127,7 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
         // pmt = new PMTGeo();
         // return pmt->GetWorldPL();
         return geo_manager->GetPlacement("world");
+        G4GeometryManager::GetInstance()->CloseGeometry();
     }
     else
     {
@@ -134,6 +135,7 @@ G4VPhysicalVolume* MCPDetectorConstruction::Construct()
         // return pmt->GetWorldPL();
         det = new TestGeo();
         return det->GetWorldPL();
+        G4GeometryManager::GetInstance()->CloseGeometry();
     }
 }
 
@@ -283,8 +285,8 @@ void MCPDetectorConstruction::ConstructSDandField(){
 void MCPDetectorConstruction::UpdateGeometry(MCPGeoListManager* new_geo)
 {
     NeedReConstruct = true;
-    // G4RunManager::GetRunManager()->GeometryHasBeenModified();
-    // G4RunManager::GetRunManager()->ReinitializeGeometry();
+    G4RunManager::GetRunManager()->GeometryHasBeenModified();
+    G4RunManager::GetRunManager()->ReinitializeGeometry();
     G4RunManager::GetRunManager()->DefineWorldVolume(Construct());
 }
 
