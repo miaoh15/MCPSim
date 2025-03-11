@@ -13,8 +13,8 @@
 /gps/pos/halfx 2 cm
 /gps/pos/halfy 2 cm
 /gps/ene/type Lin
-/gps/ene/min 2 MeV
-/gps/ene/max 10 MeV
+/gps/ene/min 100 eV
+/gps/ene/max 500 eV
 /gps/ene/gradient 1
 /gps/ene/intercept 1
 
