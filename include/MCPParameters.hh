@@ -98,6 +98,7 @@ class MCPParameters
     G4double m_zoom_in;
 
     /* Geometry */
+    G4String m_geometry_group;
     G4double m_MCP_thickness;
     G4double m_MCP_radius;
     G4double m_hole_radius;

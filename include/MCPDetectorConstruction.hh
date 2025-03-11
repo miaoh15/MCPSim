@@ -54,7 +54,7 @@ class MCPDetectorConstruction : public G4VUserDetectorConstruction
 	private:
 		MCPParameters* parameters;
 
-		bool NeedReConstruct;
+		G4String GeoGroup;
 
 		TestGeo*  det;
 		PMTGeo* pmt;

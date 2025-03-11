@@ -85,7 +85,7 @@ MCPDetectorConstruction::MCPDetectorConstruction()
 	AxisDirection.rotateX(-CLHEP::pi*parameters->m_hole_rotate/180);
 	if(parameters->Verbose >= 1) cout<<"AxisDirection: "<<AxisDirection.y()<<","<<AxisDirection.z()<<endl;
 
-    NeedReConstruct = false;
+
     geo_manager = MCPGeoListManager::GetInstance();
     fmessenger = new MCPDetectorMessenger(this);
     
@@ -104,38 +104,36 @@ MCPDetectorConstruction::~MCPDetectorConstruction()
 G4VPhysicalVolume* MCPDetectorConstruction::Construct()
 {
   G4NistManager* nist = G4NistManager::Instance();
-  G4Material* material = nist->FindOrBuildMaterial("G4_AIR");
+  G4Material* default_material = nist->FindOrBuildMaterial("G4_AIR");
     G4GeometryManager::GetInstance()->OpenGeometry();
 
-    // G4PhysicalVolumeStore::GetInstance()->Clean();
-    // G4LogicalVolumeStore::GetInstance()->Clean();
-    // G4SolidStore::GetInstance()->Clean();
-    // G4ReflectionFactory::Instance()->Clean();
-    // Clean old geometry, if any
-    //
-
-    // pmt = new PMTGeo();
-    // return pmt->GetWorldPL();
-    if (NeedReConstruct)
+    if (parameters->m_geometry_group == "Command")
     {
-        std::cout << "Re construction process!!!!!!!!!" << std::endl;
+        std::cout << "Penghuaxing: Re construction process!!!!!!!!!" << std::endl;
         geo_manager->VerboseGeometryList();
         geo_manager->VerbosePhysicalList();
         geo_manager->VerboseLogicalList();
 
         // std::cout << "Re construction detector" << std::endl;
-        // pmt = new PMTGeo();
-        // return pmt->GetWorldPL();
         return geo_manager->GetPlacement("world");
         G4GeometryManager::GetInstance()->CloseGeometry();
     }
-    else
+    else if (parameters->m_geometry_group == "Test")
     {
-        // pmt = new PMTGeo();
-        // return pmt->GetWorldPL();
         det = new TestGeo();
         return det->GetWorldPL();
-        G4GeometryManager::GetInstance()->CloseGeometry();
+    }
+    else if (parameters->m_geometry_group == "PMT")
+    {
+        pmt = new PMTGeo();
+        return pmt->GetWorldPL();
+    }
+    else
+    {
+        auto world = new G4Box("world", 10*m, 10*m, 10*m);
+        auto worldLV = new G4LogicalVolume(world, default_material, "world");
+        auto worldPL = new G4PVPlacement(0, G4ThreeVector(), worldLV, "world", nullptr, false, 0, true);
+        return worldPL;
     }
 }
 
@@ -284,7 +282,7 @@ void MCPDetectorConstruction::ConstructSDandField(){
 
 void MCPDetectorConstruction::UpdateGeometry(MCPGeoListManager* new_geo)
 {
-    NeedReConstruct = true;
+    parameters->m_geometry_group = "Command";
     G4RunManager::GetRunManager()->GeometryHasBeenModified();
     G4RunManager::GetRunManager()->ReinitializeGeometry();
     G4RunManager::GetRunManager()->DefineWorldVolume(Construct());

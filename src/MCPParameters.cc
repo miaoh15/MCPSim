@@ -53,8 +53,11 @@ MCPParameters::MCPParameters()
 
 
     /* Geometry */
+
+
     // hole diameter 10 um
     // length diameter ratio 100: 1
+    m_geometry_group = "Test"; // Do not set this parameter to "Command".
     m_MCP_thickness = 1.0 *mm*m_zoom_in;
     m_MCP_radius = 18e-2*mm*m_zoom_in;
     m_hole_radius = 17 *um*m_zoom_in;
