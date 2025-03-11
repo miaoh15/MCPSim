@@ -33,6 +33,7 @@
 
 #include "MCPProcessMessenger.hh"
 
+class G4Run;
 class MCPRandomSvc;
 
 class MCPProcessManager{
